@@ -191,7 +191,7 @@ The example is a micro warung makan checked on 30 November 2026. It shows all th
       "nilai": "mikro",
       "dasar": "omzet",
       "teks": "Hasil penjualan tahunan Rp600.000.000 tidak lebih dari Rp2.000.000.000",
-      "sumber": { "id": "pp7_ps35_4", "dokumen": "PP 7/2021", "pasal": "Pasal 35 ayat (4)" }
+      "sumber": { "id": "pp7_ps35_5", "dokumen": "PP 7/2021", "pasal": "Pasal 35 ayat (5)" }
     }
   },
   "kegiatan": [
@@ -279,7 +279,7 @@ The example is a micro warung makan checked on 30 November 2026. It shows all th
           "jenis": "belum_berlaku",
           "kegiatan": null,
           "langkah": [
-            { "teks": "Skala mikro menurut hasil penjualan tahunan", "sumber": { "id": "pp7_ps35_4", "dokumen": "PP 7/2021", "pasal": "Pasal 35 ayat (4)" } },
+            { "teks": "Skala mikro menurut hasil penjualan tahunan", "sumber": { "id": "pp7_ps35_5", "dokumen": "PP 7/2021", "pasal": "Pasal 35 ayat (5)" } },
             { "teks": "Masa penahapan wajib halal untuk usaha mikro dan kecil berakhir 17 Oktober 2028", "sumber": { "id": "pp42_ps160_perubahan_2026", "dokumen": "PP 42/2024 sebagaimana diubah", "pasal": "Pasal 160" } }
           ]
         }
