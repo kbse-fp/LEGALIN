@@ -106,7 +106,7 @@ Key: (Kode, Skala). A missing row is meaningful: the combination is not listed i
 | Predicate | Fields | Key | Notes |
 | --- | --- | --- | --- |
 | `pb_umku/4` | Kode, Skala, Dokumen, Ref | (Kode, Skala, Dokumen) | Always applies to that KBLI and scale |
-| `pb_umku_bersyarat/5` | Kode, Skala, Dokumen, Kondisi, Ref | (Kode, Dokumen) | Applies only when `jawaban(U, Kondisi, ya)`; Skala may be `_` for all scales |
+| `pb_umku_bersyarat/5` | Kode, Skala, Dokumen, Kondisi, Ref | (Kode, Skala, Dokumen) | Applies only when `jawaban(U, Kondisi, ya)`; Skala may be `_` for all scales. One row per scale when the annex lists the permit for some scales only (SKPL on 56101, SPP-IRT on 10710) |
 
 ### `persyaratan_dasar/1`: basic requirements (Pasal 12)
 
@@ -129,7 +129,24 @@ jadwal_halal(menengah, date(2024,10,17), pp42_ps160).
 jadwal_halal(besar,    date(2024,10,17), pp42_ps160).
 ```
 
-The micro and small dates changed from 17 October 2026 to 17 October 2028 with the October 2026 amendment of PP 42/2024. Confirm the amendment's number on JDIH and record it in `sumber/3`.
+The micro and small dates changed from 17 October 2026 to 17 October 2028 with PP 40/2026 (amending PP 42/2024, set 14 October 2026).
+
+### `jadwal_halal_jasa/3` and `kelompok_jasa/1`: service products (PP 40/2026 Pasal 160 ayat (1a))
+
+PP 40/2026 added Pasal 160 ayat (1a): the halal obligation for *produk jasa* for food, drink and slaughtered products (except slaughter services) starts on 18 October 2028. Team decision: food and drink service (KBLI 56: restaurants, warung, cafes, caterers) counts as such a service, so its phase-in ends on 17 October 2028 at every scale. Processed-food industry (KBLI 10) keeps `jadwal_halal/3`.
+
+```prolog
+jadwal_halal_jasa(mikro,    date(2028,10,17), pp42_ps160_perubahan_2026).
+jadwal_halal_jasa(kecil,    date(2028,10,17), pp42_ps160_perubahan_2026).
+jadwal_halal_jasa(menengah, date(2028,10,17), pp42_ps160_1a_2026).
+jadwal_halal_jasa(besar,    date(2028,10,17), pp42_ps160_1a_2026).
+
+kelompok_jasa(penyediaan_makanan).
+kelompok_jasa(penyediaan_minuman).
+kelompok_jasa(jasa_boga).
+```
+
+`kelompok_jasa/1` also decides who can use the Pasal 13 shared-building exemption, which applies to *pelaku usaha perdagangan/jasa*. The halal rule picks `jadwal_halal_jasa` when the activity's `kbli/4` group is in `kelompok_jasa/1`, otherwise `jadwal_halal`.
 
 ### `butuh_info/2`: what must be known before deciding a document
 
@@ -143,8 +160,10 @@ Key: Dokumen. Every document in `dokumen/3` has exactly one row. An attribute th
 ```prolog
 butuh_info(nib,               [kegiatan, skala]).
 butuh_info(kkpr,              [kegiatan, gedung_bersama_berizin]).
-butuh_info(sertifikat_halal,  [skala_kemudahan, produk_wajib_halal]).
-butuh_info(spp_irt,           [kegiatan, diproduksi_industri_rumah_tangga]).
+butuh_info(sertifikat_halal,  [kegiatan, skala_kemudahan, produk_wajib_halal]).
+butuh_info(spp_irt,           [kegiatan, skala, diproduksi_industri_rumah_tangga]).
+
+% all 15 rows are in kb/domain/ui.pl
 ```
 
 ### `dokumen/3` and `pertanyaan/3`: display data for the frontend
@@ -212,7 +231,7 @@ Prolog does not enforce constraints when facts are loaded, so `tests/test_kb_int
 
 | ID | Constraint |
 | --- | --- |
-| C1 | Every `Ref` in `risiko_kbli`, `pb_umku`, `pb_umku_bersyarat`, and `jadwal_halal` exists in `sumber/3` |
+| C1 | Every `Ref` in `risiko_kbli`, `pb_umku`, `pb_umku_bersyarat`, `jadwal_halal`, and `jadwal_halal_jasa` exists in `sumber/3` |
 | C2 | Every `Kode` in `risiko_kbli`, `pb_umku`, and `pb_umku_bersyarat` exists as a `kbli2020` code |
 | C3 | Every `konversi_kbli` row links an existing `kbli2025` code to an existing `kbli2020` code |
 | C4 | A `kbli2025` code has exactly one row if its pattern is `satu_satu` and at least two if `pecah` |
@@ -220,9 +239,10 @@ Prolog does not enforce constraints when facts are loaded, so `tests/test_kb_int
 | C6 | Scale, risk, pattern, and category values come from the allowed sets in `schema.pl` |
 | C7 | `ambang_skala` has 8 rows, and within each criterion the bounds increase from `mikro` to `menengah` |
 | C8 | `izin_risiko` gives `nib` for all four risk levels |
-| C9 | `jadwal_halal` has exactly one row per scale |
+| C9 | `jadwal_halal` and `jadwal_halal_jasa` each have exactly one row per scale |
 | C10 | Every document produced by any `wajib_karena/3` clause has a `dokumen/3` row and a `butuh_info/2` row |
 | C13 | Every attribute in `butuh_info/2` is `kegiatan`, `skala`, `skala_kemudahan`, or exists in `pertanyaan/3` |
+| C14 | Every group in `kelompok_jasa/1` is used by at least one `kbli/4` row |
 | C11 | Every `Kondisi` in `pb_umku_bersyarat` exists in `pertanyaan/3` |
 | C12 | Every ID in `sumber/3` appears in `docs/sources.csv`, and the reverse |
 
@@ -242,20 +262,22 @@ SWI-Prolog indexes clauses automatically. It always indexes the first argument a
 
 ## Size
 
-From proposal Table 6, before the display predicates and test profiles:
+As entered and verified on 2026-11-30 (proposal Table 6 updated to match), before the display predicates and test profiles:
 
 | Group | Facts |
 | --- | --- |
-| `kbli` (codes in scope) | 13 |
+| `kbli` (13 Lampiran codes + 10 KBLI 2025 codes) | 23 |
 | `risiko_kbli` | 37 |
-| `pb_umku` | 32 |
-| `pb_umku_bersyarat` | 3 |
-| `konversi_kbli` | 11 |
+| `pb_umku` | 41 |
+| `pb_umku_bersyarat` | 6 |
+| `konversi_kbli` | 14 |
 | `ambang_skala` | 8 |
 | `izin_risiko` | 7 |
 | `persyaratan_dasar` | 4 |
 | `jadwal_halal` | 4 |
-| **Total** | **119** |
+| `jadwal_halal_jasa` | 4 |
+| `kelompok_jasa` | 3 |
+| **Total** | **151** |
 
 `dokumen/3` (15 rows), `pertanyaan/3` (5), `butuh_info/2` (15), `mulai_operasi/2` (4), and `sumber/3` add to this. The course minimum is 50.
 
