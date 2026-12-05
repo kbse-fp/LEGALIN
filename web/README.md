@@ -51,9 +51,10 @@ web/
 │   │   ├── errors.ts       #   ApiError (message ready to show)
 │   │   └── mock/           #   example data for dev:mock and tests
 │   ├── components/         # shared components from DESIGN_SYSTEM.md, one folder each:
-│   │                       #   AppShell, Button, Callout, Field, MoneyInput,
-│   │                       #   StatusStamp, TriStateQuestion
+│   │                       #   AppShell, Button, Callout, Field, Hero, MoneyInput,
+│   │                       #   Ornament, StatusStamp, TriStateQuestion
 │   ├── features/           # one folder per screen area, each with an index.ts
+│   │   ├── intro/          #   hero content and the legal basis list
 │   │   ├── profile/        #   form, its reducer (profileState.ts), KBLI picker, field ids
 │   │   ├── results/        #   ledger, rows, reason chains, citations, missing-info callout
 │   │   └── compare/        #   two profiles side by side and the change list
