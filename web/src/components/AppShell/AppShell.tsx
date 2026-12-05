@@ -5,13 +5,16 @@ import styles from "./AppShell.module.css";
 
 export interface NavItem {
   label: string;
+  /** Link target, such as "#/periksa". */
+  href: string;
   active: boolean;
-  onSelect: () => void;
 }
 
 export interface AppShellProps {
-  /** Views in the header, such as "Pemeriksaan" and "Bandingkan profil". */
+  /** Pages in the header: Beranda, Pemeriksaan, Bandingkan. */
   nav?: NavItem[];
+  /** Where the logo leads; the home page. */
+  homeHref?: string;
   /** Full-width opening above the page content. */
   hero?: ReactNode;
   children: ReactNode;
@@ -22,7 +25,7 @@ export interface AppShellProps {
  * the views, an optional full-width hero, the page content, and a footer with
  * the disclaimer.
  */
-export function AppShell({ nav = [], hero, children }: AppShellProps) {
+export function AppShell({ nav = [], homeHref = "#/", hero, children }: AppShellProps) {
   return (
     <div className={styles.page}>
       <a className={styles.lewati} href="#konten">
@@ -30,7 +33,7 @@ export function AppShell({ nav = [], hero, children }: AppShellProps) {
       </a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <span className={styles.brand}>
+          <a href={homeHref} className={styles.brand} aria-label="LEGALIN, ke beranda">
             <span className={styles.mark} aria-hidden="true">
               <Scale size={20} strokeWidth={1.75} />
             </span>
@@ -38,19 +41,18 @@ export function AppShell({ nav = [], hero, children }: AppShellProps) {
               <span className={styles.brandName}>LEGALIN</span>
               <span className={styles.brandTag}>Perizinan usaha makanan dan minuman</span>
             </span>
-          </span>
+          </a>
           {nav.length > 0 && (
-            <nav aria-label="Tampilan" className={styles.nav}>
+            <nav aria-label="Halaman" className={styles.nav}>
               {nav.map((item) => (
-                <button
+                <a
                   key={item.label}
-                  type="button"
+                  href={item.href}
                   className={styles.navItem}
                   aria-current={item.active ? "page" : undefined}
-                  onClick={item.onSelect}
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
             </nav>
           )}

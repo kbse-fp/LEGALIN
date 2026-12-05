@@ -41,6 +41,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand:focus-visible {
+  outline-color: var(--color-accent-on-primary);
 }
 
 .mark {
@@ -81,14 +87,14 @@
 }
 
 .navItem {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
-  border: 0;
   border-radius: var(--radius-control);
-  background: none;
   color: var(--color-on-primary-muted);
   font-weight: 600;
-  cursor: pointer;
   position: relative;
 }
 

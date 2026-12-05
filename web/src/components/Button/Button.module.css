@@ -74,3 +74,7 @@
 .ghostLight:focus-visible {
   outline-color: var(--color-accent-on-primary);
 }
+
+.link {
+  text-decoration: none;
+}

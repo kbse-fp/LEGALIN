@@ -7,7 +7,13 @@
 
 const KOLOM = Array.from({ length: 8 }, (_, i) => 452 + i * 76);
 
-export function HeroIllustration({ className }: { className?: string }) {
+export interface HeroIllustrationProps {
+  className?: string;
+  /** Leaves out the section sign and book on the left, for short headers where they would sit behind text. */
+  ringkas?: boolean;
+}
+
+export function HeroIllustration({ className, ringkas = false }: HeroIllustrationProps) {
   return (
     <svg
       className={className}
@@ -73,22 +79,24 @@ export function HeroIllustration({ className }: { className?: string }) {
       </g>
 
       {/* Section sign over an open law book */}
-      <g fill="none" stroke="currentColor" strokeWidth="1.75" opacity="0.32">
-        <text
-          x="214"
-          y="318"
-          textAnchor="middle"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontSize="190"
-          fill="currentColor"
-          stroke="none"
-        >
-          §
-        </text>
-        <path d="M112 392 Q162 366 214 382 Q266 366 316 392 V446 Q266 420 214 436 Q162 420 112 446 Z" />
-        <line x1="214" y1="382" x2="214" y2="436" />
-        <path d="M130 400 Q168 384 200 394 M130 414 Q168 398 200 408 M228 394 Q260 384 298 400 M228 408 Q260 398 298 414" />
-      </g>
+      {!ringkas && (
+        <g fill="none" stroke="currentColor" strokeWidth="1.75" opacity="0.32">
+          <text
+            x="214"
+            y="318"
+            textAnchor="middle"
+            fontFamily="Georgia, 'Times New Roman', serif"
+            fontSize="190"
+            fill="currentColor"
+            stroke="none"
+          >
+            §
+          </text>
+          <path d="M112 392 Q162 366 214 382 Q266 366 316 392 V446 Q266 420 214 436 Q162 420 112 446 Z" />
+          <line x1="214" y1="382" x2="214" y2="436" />
+          <path d="M130 400 Q168 384 200 394 M130 414 Q168 398 200 408 M228 394 Q260 384 298 400 M228 408 Q260 398 298 414" />
+        </g>
+      )}
 
       {/* Laurel line along the bottom */}
       <g fill="none" stroke="currentColor" strokeWidth="1.25" opacity="0.2">

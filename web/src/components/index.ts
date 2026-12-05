@@ -7,6 +7,7 @@ export * from "./Field";
 export * from "./Hero";
 export * from "./MoneyInput";
 export * from "./Ornament";
+export * from "./PageHeader";
 export * from "./PageSection";
 export * from "./StatusStamp";
 export * from "./Stepper";
