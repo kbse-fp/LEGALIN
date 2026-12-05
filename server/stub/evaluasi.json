@@ -1,0 +1,180 @@
+{
+  "tanggal_periksa": "2026-11-30",
+  "skala": {
+    "usaha": {
+      "nilai": "mikro",
+      "dasar": "modal",
+      "teks": "Modal Rp200.000.000 tidak lebih dari Rp1.000.000.000",
+      "sumber": {
+        "id": "pp7_ps35_3",
+        "dokumen": "PP 7/2021",
+        "pasal": "Pasal 35 ayat (3)"
+      }
+    },
+    "kemudahan": {
+      "nilai": "mikro",
+      "dasar": "omzet",
+      "teks": "Hasil penjualan tahunan Rp600.000.000 tidak lebih dari Rp2.000.000.000",
+      "sumber": {
+        "id": "pp7_ps35_5",
+        "dokumen": "PP 7/2021",
+        "pasal": "Pasal 35 ayat (5)"
+      }
+    }
+  },
+  "kegiatan": [
+    {
+      "versi_input": "kbli2020",
+      "kode_input": "56102",
+      "kode_lampiran": "56102",
+      "judul": "Warung/Rumah Makan",
+      "status": "tercantum",
+      "risiko": "menengah_rendah",
+      "sumber": {
+        "id": "lamp_IL_14",
+        "dokumen": "PP 28/2025",
+        "pasal": "Lampiran I.L No. 14"
+      },
+      "mulai_operasi": "Setelah NIB terbit dan pernyataan mandiri disampaikan melalui OSS"
+    }
+  ],
+  "dokumen": [
+    {
+      "id": "nib",
+      "nama": "Nomor Induk Berusaha (NIB)",
+      "kategori": "pb_berbasis_risiko",
+      "status": "wajib",
+      "alasan": [
+        {
+          "jenis": "via_risiko",
+          "kegiatan": "56102",
+          "langkah": [
+            {
+              "teks": "Skala usaha mikro",
+              "sumber": {
+                "id": "pp7_ps35_3",
+                "dokumen": "PP 7/2021",
+                "pasal": "Pasal 35 ayat (3)"
+              }
+            },
+            {
+              "teks": "Tingkat risiko menengah rendah untuk KBLI 56102 skala mikro",
+              "sumber": {
+                "id": "lamp_IL_14",
+                "dokumen": "PP 28/2025",
+                "pasal": "Lampiran I.L No. 14"
+              }
+            },
+            {
+              "teks": "Risiko menengah rendah mewajibkan NIB",
+              "sumber": {
+                "id": "pp28_ps131_1",
+                "dokumen": "PP 28/2025",
+                "pasal": "Pasal 131 ayat (1)"
+              }
+            }
+          ]
+        }
+      ],
+      "info_kurang": [],
+      "catatan": []
+    },
+    {
+      "id": "hsp",
+      "nama": "Label Higiene Sanitasi Pangan (HSP)",
+      "kategori": "pb_umku",
+      "status": "wajib",
+      "alasan": [
+        {
+          "jenis": "pb_umku",
+          "kegiatan": "56102",
+          "langkah": [
+            {
+              "teks": "KBLI 56102 skala mikro memerlukan Label HSP",
+              "sumber": {
+                "id": "lamp_IL_14",
+                "dokumen": "PP 28/2025",
+                "pasal": "Lampiran I.L No. 14"
+              }
+            }
+          ]
+        }
+      ],
+      "info_kurang": [],
+      "catatan": []
+    },
+    {
+      "id": "slhs",
+      "nama": "Sertifikat Laik Higiene Sanitasi (SLHS)",
+      "kategori": "pb_umku",
+      "status": "tidak_wajib",
+      "alasan": [
+        {
+          "jenis": "tidak_ada_aturan_pemicu",
+          "kegiatan": null,
+          "langkah": []
+        }
+      ],
+      "info_kurang": [],
+      "catatan": []
+    },
+    {
+      "id": "kkpr",
+      "nama": "Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR)",
+      "kategori": "persyaratan_dasar",
+      "status": "belum_dapat_ditentukan",
+      "alasan": [],
+      "info_kurang": [
+        {
+          "atribut": "gedung_bersama_berizin",
+          "teks": "Apakah usaha Anda berada di gedung bersama yang pengelolanya sudah memiliki persyaratan dasar?",
+          "sumber": {
+            "id": "pp28_ps13",
+            "dokumen": "PP 28/2025",
+            "pasal": "Pasal 12 dan 13"
+          }
+        }
+      ],
+      "catatan": []
+    },
+    {
+      "id": "sertifikat_halal",
+      "nama": "Sertifikat Halal",
+      "kategori": "halal",
+      "status": "tidak_wajib",
+      "alasan": [
+        {
+          "jenis": "belum_berlaku",
+          "kegiatan": null,
+          "langkah": [
+            {
+              "teks": "Skala mikro menurut hasil penjualan tahunan",
+              "sumber": {
+                "id": "pp7_ps35_5",
+                "dokumen": "PP 7/2021",
+                "pasal": "Pasal 35 ayat (5)"
+              }
+            },
+            {
+              "teks": "Masa penahapan wajib halal untuk usaha mikro dan kecil berakhir 17 Oktober 2028",
+              "sumber": {
+                "id": "pp42_ps160_perubahan_2026",
+                "dokumen": "PP 42/2024 sebagaimana diubah",
+                "pasal": "Pasal 160"
+              }
+            }
+          ]
+        }
+      ],
+      "info_kurang": [],
+      "catatan": [
+        "Kewajiban berlaku mulai 18 Oktober 2028."
+      ]
+    }
+  ],
+  "ringkasan": {
+    "wajib": 3,
+    "tidak_wajib": 8,
+    "belum_dapat_ditentukan": 4
+  }
+}
