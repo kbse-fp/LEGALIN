@@ -20,7 +20,7 @@ body {
   font-size: var(--text-base);
   line-height: var(--leading-base);
   color: var(--color-ink);
-  background: var(--color-paper);
+  background: var(--color-canvas);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -35,22 +35,35 @@ figure {
   margin: 0;
 }
 
+/* Headings are set in the serif, like the titles of a regulation. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
+}
+
 h1 {
   font-size: var(--text-2xl);
   line-height: var(--leading-2xl);
-  font-weight: 700;
+  font-weight: 650;
 }
 
 h2 {
   font-size: var(--text-xl);
   line-height: var(--leading-xl);
-  font-weight: 700;
+  font-weight: 650;
 }
 
 h3 {
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
   font-weight: 600;
+}
+
+::selection {
+  background: var(--status-wajib-tint);
 }
 
 button,
@@ -63,6 +76,12 @@ textarea {
 
 a {
   color: var(--color-primary);
+}
+
+/* Native radios and checkboxes in the brand navy. */
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--color-primary);
 }
 
 /* Visible focus on every interactive element. */

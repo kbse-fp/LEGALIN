@@ -1,24 +1,36 @@
 /* Design tokens. Source of truth: docs/DESIGN_SYSTEM.md ("Tokens file").
-   Change a value there first, then here. Components use only these
-   variables, never raw hex values or pixel sizes. */
+   Change a value there first, then here. Components use these variables,
+   never raw hex values. Every text colour meets WCAG AA on its background. */
 
 :root {
-  --color-ink: #1a2233;
-  --color-ink-muted: #5b6475;
+  /* Ink and paper: navy ink on a cream page, white sheets for documents and inputs. */
+  --color-ink: #1b2333;
+  --color-ink-muted: #5a6172;
+  --color-canvas: #f7f3ea;
   --color-paper: #ffffff;
-  --color-surface: #f4f6f9;
-  --color-line: #d5dae3;
-  --color-primary: #2b4c9b;
-  --color-primary-strong: #1f3a7a;
+  --color-surface: #efe8d9;
+  --color-line: #e0d7c4;
+  --color-line-strong: #c9bda3;
 
-  --status-wajib: #2b4c9b;
-  --status-wajib-tint: #e8eefa;
-  --status-tidak: #276b43;
-  --status-tidak-tint: #e6f4ec;
-  --status-belum: #9a5b00;
-  --status-belum-tint: #fdf1dc;
-  --status-error: #b3261e;
-  --status-error-tint: #fbeaea;
+  /* Navy: brand, primary actions, focus; also the Wajib stamp. */
+  --color-primary: #1f2e4d;
+  --color-primary-strong: #142039;
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: #e9e3d3;
+
+  /* Gold: ornaments only (rules, dividers, icons on navy). Never carries meaning. */
+  --color-accent: #a8823a;
+  --color-accent-strong: #7a5a1e;
+  --color-accent-on-primary: #d9b970;
+
+  --status-wajib: #1f2e4d;
+  --status-wajib-tint: #e4e9f2;
+  --status-tidak: #256641;
+  --status-tidak-tint: #e3f1e8;
+  --status-belum: #874f00;
+  --status-belum-tint: #faebd3;
+  --status-error: #a3241c;
+  --status-error-tint: #f8e6e4;
 
   --font-sans: "Plus Jakarta Sans Variable", "Segoe UI", Roboto, Arial, sans-serif;
   --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
@@ -35,6 +47,8 @@
   --leading-xl: 1.875rem;
   --text-2xl: 1.75rem;
   --leading-2xl: 2.25rem;
+  --text-display: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --leading-display: 1.12;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -49,8 +63,12 @@
   --radius-control: 6px;
   --radius-panel: 10px;
 
-  --shadow-raised: 0 4px 16px rgb(26 34 51 / 0.12);
+  /* Sheets sit on the page like paper on a desk; dialogs and the mobile bar float. */
+  --shadow-sheet: 0 1px 2px rgb(27 35 51 / 0.06), 0 8px 24px rgb(27 35 51 / 0.06);
+  --shadow-raised: 0 4px 16px rgb(27 35 51 / 0.12);
   --focus-ring: 2px solid var(--color-primary);
+
+  --content-max: 1200px;
 
   /* Documentation only: @media rules use the literal values 640px and 960px. */
   --bp-sm: 640px;
