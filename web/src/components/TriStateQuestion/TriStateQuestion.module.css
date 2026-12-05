@@ -40,7 +40,7 @@
 
 .segment:has(.radio:checked) {
   background: var(--color-primary);
-  color: var(--color-paper);
+  color: var(--color-on-primary);
 }
 
 .segment:has(.radio:focus-visible) {

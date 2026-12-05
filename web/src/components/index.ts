@@ -4,6 +4,8 @@ export * from "./AppShell";
 export * from "./Button";
 export * from "./Callout";
 export * from "./Field";
+export * from "./Hero";
 export * from "./MoneyInput";
+export * from "./Ornament";
 export * from "./StatusStamp";
 export * from "./TriStateQuestion";

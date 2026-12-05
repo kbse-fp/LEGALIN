@@ -4,59 +4,169 @@
   flex-direction: column;
 }
 
+/* ---------------------------------------------------------------- header */
+
 .header {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-bottom: 3px solid var(--color-accent);
+}
+
+.headerInner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-5);
-  border-bottom: 1px solid var(--color-line);
+  flex-wrap: wrap;
 }
 
 .brand {
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.body {
-  flex: 1;
+.mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-accent-on-primary);
+  border-radius: 50%;
+  color: var(--color-accent-on-primary);
+}
+
+.brandText {
   display: flex;
   flex-direction: column;
 }
 
+.brandName {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.brandTag {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  color: var(--color-on-primary-muted);
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.navItem {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-on-primary-muted);
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+
+.navItem:hover {
+  color: var(--color-on-primary);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.navItem[aria-current="page"] {
+  color: var(--color-on-primary);
+}
+
+.navItem[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: 4px;
+  height: 2px;
+  background: var(--color-accent-on-primary);
+}
+
+.navItem:focus-visible {
+  outline-color: var(--color-accent-on-primary);
+}
+
+/* ------------------------------------------------------------- workspace */
+
+.body {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
 .aside {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-sheet);
   padding: var(--space-5);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-line);
 }
 
 .main {
-  padding: var(--space-5);
   min-width: 0;
 }
 
 @media (min-width: 960px) {
-  .body {
-    flex-direction: row;
-    align-items: flex-start;
+  .dua {
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
   }
 
-  /* The form column stays in view while the results scroll. */
+  /* The form stays in view while the results scroll. */
   .aside {
     position: sticky;
-    top: 0;
-    flex: 0 0 400px;
-    max-height: 100vh;
+    top: var(--space-4);
+    max-height: calc(100vh - 2 * var(--space-4));
     overflow-y: auto;
-    border-bottom: 0;
-    border-right: 1px solid var(--color-line);
   }
+}
 
-  .main {
-    flex: 1;
-    padding: var(--space-6);
-  }
+/* ---------------------------------------------------------------- footer */
+
+.footer {
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.footerInner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footerBrand {
+  font-family: var(--font-serif);
+  letter-spacing: 0.08em;
+  color: var(--color-accent-on-primary);
+  font-weight: 650;
+}
+
+.footerMeta {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
 }

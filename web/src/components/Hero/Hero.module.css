@@ -1,0 +1,62 @@
+.hero {
+  border-bottom: 1px solid var(--color-line);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 31px,
+      rgb(168 130 58 / 0.07) 31px,
+      rgb(168 130 58 / 0.07) 32px
+    );
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-7);
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .inner {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+.teks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+.eyebrow {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-accent-strong);
+}
+
+.judul {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  color: var(--color-ink-muted);
+  max-width: 58ch;
+}
+
+.aside {
+  min-width: 0;
+}

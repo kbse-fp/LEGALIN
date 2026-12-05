@@ -19,7 +19,7 @@
 
 .primary {
   background: var(--color-primary);
-  color: var(--color-paper);
+  color: var(--color-on-primary);
 }
 
 .primary:hover:not(:disabled),
