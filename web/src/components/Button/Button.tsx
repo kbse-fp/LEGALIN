@@ -1,10 +1,13 @@
 import type { ButtonHTMLAttributes } from "react";
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "secondary" | "text";
+export type ButtonVariant = "primary" | "secondary" | "text" | "accent" | "ghostLight";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** primary: one per view; secondary: other actions; text: inline links like "Isi sekarang". */
+  /**
+   * primary: one per view; secondary: other actions; text: inline links.
+   * accent and ghostLight are for use on maroon (the hero): gold fill, or a light outline.
+   */
   variant?: ButtonVariant;
 }
 

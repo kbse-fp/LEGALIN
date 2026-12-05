@@ -22,3 +22,7 @@
   transform: rotate(45deg);
   border: 1px solid currentColor;
 }
+
+.onPrimary {
+  color: var(--color-accent-on-primary);
+}
