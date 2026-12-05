@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Status } from "../../api/types";
 import { StatusStamp } from "./StatusStamp";
-import { statusLabel } from "./statusLook";
+import { STATUS_LOOK, statusLabel } from "./statusLook";
 
 const CASES: [Status, string][] = [
   ["wajib", "Wajib"],
@@ -13,14 +13,19 @@ const CASES: [Status, string][] = [
 describe("StatusStamp", () => {
   it.each(CASES)("shows the word for %s as text, not only colour", (status, label) => {
     render(<StatusStamp status={status} />);
-    const stamp = screen.getByText(label);
-    expect(stamp.dataset.status).toBe(status);
+    expect(screen.getByText(label).closest("[data-status]")?.getAttribute("data-status")).toBe(
+      status,
+    );
     expect(statusLabel(status)).toBe(label);
   });
 
-  it("hides the icon from screen readers", () => {
+  it("gives every status a different mark shape", () => {
+    const bentuk = new Set(Object.values(STATUS_LOOK).map((l) => l.tanda));
+    expect(bentuk.size).toBe(3);
+  });
+
+  it("hides the mark from screen readers", () => {
     const { container } = render(<StatusStamp status="wajib" />);
-    const icon = container.querySelector("svg");
-    expect(icon?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
   });
 });
