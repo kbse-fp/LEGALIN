@@ -51,12 +51,13 @@ web/
 │   │   ├── errors.ts       #   ApiError (message ready to show)
 │   │   └── mock/           #   example data for dev:mock and tests
 │   ├── components/         # shared components from DESIGN_SYSTEM.md, one folder each:
-│   │                       #   AppShell, Button, Callout, Field, Hero, MoneyInput,
-│   │                       #   Ornament, StatusStamp, TriStateQuestion
+│   │                       #   AppShell, Button, Callout, Field, Hero (with the
+│   │                       #   HeroIllustration SVG), MoneyInput, Ornament,
+│   │                       #   PageSection, StatusStamp, Stepper, TriStateQuestion
 │   ├── features/           # one folder per screen area, each with an index.ts
-│   │   ├── intro/          #   hero content and the legal basis list
-│   │   ├── profile/        #   form, its reducer (profileState.ts), KBLI picker, field ids
-│   │   ├── results/        #   ledger, rows, reason chains, citations, missing-info callout
+│   │   ├── intro/          #   hero content, how it works, the legal basis band
+│   │   ├── profile/        #   Wizard (steps/), ProfileForm, LengkapiData, state, short question copy
+│   │   ├── results/        #   result certificate, status filter, ledger, reasons, infoKurang.ts
 │   │   └── compare/        #   two profiles side by side and the change list
 │   ├── hooks/useRequest.ts # one API call at a time; a newer call wins
 │   ├── styles/
