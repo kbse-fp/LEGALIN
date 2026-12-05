@@ -64,9 +64,12 @@ Each layer only calls the one below it. The frontend never sees predicate names,
 | `kb/rules/halal.pl` | Halal obligation by date | `wajib_karena/3` (halal clauses), `belum_berlaku/3` |
 | `kb/rules/status.pl` | The three statuses | `diketahui/2`, `atribut_relevan/3`, `info_kurang/3`, `status/4` |
 | `kb/explain.pl` | Builds the step-by-step reason chain with references | `penjelasan/3` |
-| `server/main.pl` | Entry point, command-line options, static files in demo mode | `main/0` |
-| `server/api.pl` | HTTP handlers for every endpoint | `handle_evaluasi/1`, `handle_bandingkan/1`, … |
-| `server/json_io.pl` | Validates JSON input, converts it to case facts, converts results to dicts | `profil_dari_json/3`, `hasil_ke_json/2` |
+| `server/main.pl` | Entry point, command-line options (`--port`, `--static`), static files in demo mode | `main/0` |
+| `server/api.pl` | One prefix handler on `/api/`: routing, method check, body size limit, JSON errors | `server_start/2`, `layani/2` |
+| `server/json_io.pl` | Validates a request profile and converts it to case facts | `profil_dari_json/5` |
+| `server/hasil.pl` | Loads the case, calls `status/4` and `penjelasan/3`, builds the result dict; stub answer when the rules are not loaded | `evaluasi_json/4`, `bandingkan_json/3` |
+| `server/referensi.pl` | KBLI list, questions, sources (with URL and access date from `docs/sources.csv`), health, rule mode | `kbli_json/2`, `sumber_json/2`, `mode_aturan/1` |
+| `server/errors.pl` | The `api_error/4` term and its JSON body | `gagal/3`, `error_ke_json/3` |
 
 `wajib_karena/3` is declared `discontiguous` and `multifile` so that `kewajiban.pl` and `halal.pl` can both add clauses to it.
 
@@ -74,11 +77,12 @@ Each layer only calls the one below it. The frontend never sees predicate names,
 
 | Folder | Responsibility |
 | --- | --- |
-| `web/src/api/` | `client.ts` (fetch wrapper with error mapping) and `types.ts` (TypeScript types that mirror API.md) |
+| `web/src/api/` | `client.ts` (fetch wrapper with error mapping), `errors.ts` (`ApiError`), `types.ts` (TypeScript types that mirror API.md), and `mock/` (example data for `npm run dev:mock` and tests) |
 | `web/src/features/profile/` | The business profile form: KBLI picker, capital and sales inputs, yes/no/unknown questions, check date |
 | `web/src/features/results/` | The results ledger: scale and risk summary, one row per document with its status, reason chain, and missing data |
 | `web/src/features/compare/` | Two profiles side by side and the list of changed documents |
-| `web/src/components/` | Shared components from DESIGN_SYSTEM.md (status stamp, field, segmented control, callout) |
+| `web/src/components/` | Shared components from DESIGN_SYSTEM.md (app shell, status stamp, button, field, money input, tri-state question, callout) |
+| `web/src/hooks/` | `useRequest`: runs one API call at a time and keeps the latest result |
 | `web/src/styles/` | `tokens.css` with the design tokens, and global styles |
 
 State stays local to each feature with `useReducer`. There is no global store, because the only shared state is the current profile and its result, which `App.tsx` holds and passes down.
@@ -96,7 +100,7 @@ sequenceDiagram
     U->>W: Fills profile, presses "Periksa kewajiban"
     W->>W: Client-side validation
     W->>H: POST /api/evaluasi (JSON)
-    H->>J: profil_dari_json(Dict, Id, Facts)
+    H->>J: profil_dari_json(Dict, Id, Prefix, Facts, Tanggal)
     alt invalid input
         J-->>H: error(validation, Field)
         H-->>W: 400 with error code and field
@@ -106,7 +110,7 @@ sequenceDiagram
             C->>S: status(Id, Doc, Status, Alasan)
             S->>S: penjelasan(Id, Doc, Steps)
         end
-        H->>J: hasil_ke_json(Results, Json)
+        H->>H: evaluasi_json/4 builds the result dict (server/hasil.pl)
         H-->>W: 200 with statuses and reason chains
     end
     W-->>U: Results ledger

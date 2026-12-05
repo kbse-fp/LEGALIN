@@ -67,7 +67,7 @@ node --version
 ```bash
 git clone <repository-url> legalin
 cd legalin
-cd web && npm install && cd ..
+make web-install   # or: cd web && npm ci
 ```
 
 There is no database to create and nothing to configure for a local run. The knowledge base is loaded from `kb/` when the server starts.
@@ -85,6 +85,10 @@ make web
 ```
 
 Open http://localhost:5173. The Vite dev server forwards every `/api` request to port 8080, so the browser never makes a cross-origin call.
+
+To work on the frontend without the Prolog server, run `cd web && npm run dev:mock`: the app then uses example data from `web/src/api/mock/`.
+
+Until `kb/rules/` is loaded, the API runs in **stub mode**: `/api/evaluasi` returns the example from API.md and `/api/health` reports `"mode_aturan": "stub"`. The reference endpoints (`/api/kbli`, `/api/pertanyaan`, `/api/sumber/{id}`) always read the real knowledge base. See [server/README.md](server/README.md).
 
 ### Demo build (one process)
 
@@ -138,11 +142,13 @@ Every rule change must ship with its test, and `make test` must pass before a br
 | Target | What it does |
 | --- | --- |
 | `make api` | Starts the API server on `PORT` (default 8080) |
+| `make web-install` | Installs the exact frontend dependencies (`npm ci` in `web/`) |
 | `make web` | Starts the Vite dev server on port 5173 |
 | `make build` | Builds the frontend into `web/dist` |
 | `make run` | Serves `web/dist` and the API from one Prolog process |
-| `make test` | Runs all plunit test suites |
+| `make test` | Runs all plunit test suites (`test-kb` and `test-api`) |
 | `make test-kb` | Runs only the knowledge base integrity tests |
+| `make test-api` | Runs only the HTTP API tests (starts the server on a free port) |
 | `make test-web` | Runs the frontend tests |
 | `make lint` | Lints and format-checks the frontend |
 
@@ -161,7 +167,11 @@ legalin/
 ├── server/
 │   ├── main.pl            # entry point, options, static file serving
 │   ├── api.pl             # routes and handlers
-│   └── json_io.pl         # JSON to case facts, results to JSON
+│   ├── json_io.pl         # request validation, JSON to case facts
+│   ├── hasil.pl           # runs the rules, builds the result JSON
+│   ├── referensi.pl       # KBLI list, questions, sources, health
+│   ├── errors.pl          # the API error term and its JSON body
+│   └── stub/              # example answer used until kb/rules/ is loaded
 ├── web/                   # React + Vite frontend
 ├── tests/                 # plunit suites, case files, cq_queries.pl, cases.md
 ├── docs/                  # project documentation and sources.csv
@@ -181,6 +191,9 @@ legalin/
 | [API.md](docs/API.md) | Endpoints, request and response formats, errors |
 | [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Colors, typography, spacing, components, and copy rules |
 | [ROADMAP.md](docs/ROADMAP.md) | Phases, milestones, priorities, and ownership |
+| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | How to extend the app: recipes for a new document, question, endpoint, or component |
+| [server/README.md](server/README.md) | API server modules, running, and testing |
+| [web/README.md](web/README.md) | Frontend layout, conventions, and scripts |
 | `docs/sources.csv` | Source register: every reference ID with its document, article, URL, and access date |
 
 ## Knowledge sources
