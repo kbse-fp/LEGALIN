@@ -1,13 +1,31 @@
-import { ArrowDown, BookOpenText, FileSearch, GitCompareArrows, ListChecks } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  BookOpenText,
+  Building2,
+  ClipboardCheck,
+  FileBadge,
+  FileSearch,
+  GitCompareArrows,
+  ListChecks,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "../../api/client";
-import { Button, Hero, PageSection, type HeroStat } from "../../components";
+import type { Status } from "../../api/types";
+import {
+  ButtonLink,
+  Hero,
+  Ornament,
+  PageSection,
+  StatusStamp,
+  type HeroStat,
+} from "../../components";
 import { DASAR_HUKUM } from "./dasarHukum";
 import styles from "./Intro.module.css";
 
 export interface IntroProps {
-  onMulai: () => void;
-  onBandingkan: () => void;
+  hrefPeriksa: string;
+  hrefBandingkan: string;
 }
 
 /** Number of regulation facts in the knowledge base, from GET /api/health. */
@@ -26,8 +44,8 @@ function useJumlahFakta(): number | null {
   return jumlah;
 }
 
-/** The hero of the check page: what LEGALIN is, and the way in. */
-export function Intro({ onMulai, onBandingkan }: IntroProps) {
+/** The home page hero: what LEGALIN is, and the way in. */
+export function Intro({ hrefPeriksa, hrefBandingkan }: IntroProps) {
   const fakta = useJumlahFakta();
   const stats: HeroStat[] = [
     ...(fakta !== null ? [{ nilai: String(fakta), label: "fakta dari teks peraturan" }] : []),
@@ -42,14 +60,14 @@ export function Intro({ onMulai, onBandingkan }: IntroProps) {
       lead="Ketahui izin apa saja yang wajib dimiliki warung, kafe, katering, atau usaha roti Anda, lengkap dengan pasal peraturan yang menjadi dasarnya."
       actions={
         <>
-          <Button variant="accent" onClick={onMulai}>
+          <ButtonLink variant="accent" href={hrefPeriksa}>
             Mulai pemeriksaan
-            <ArrowDown size={18} aria-hidden="true" />
-          </Button>
-          <Button variant="ghostLight" onClick={onBandingkan}>
+            <ArrowRight size={18} aria-hidden="true" />
+          </ButtonLink>
+          <ButtonLink variant="ghostLight" href={hrefBandingkan}>
             <GitCompareArrows size={18} aria-hidden="true" />
             Bandingkan dua profil
-          </Button>
+          </ButtonLink>
         </>
       }
       stats={stats}
@@ -75,23 +93,124 @@ const CARA = [
   },
 ];
 
-/** "Cara kerja": three short steps, shown above the check. */
+/** "Cara kerja": three numbered cards. */
 export function CaraKerja() {
   return (
-    <ol className={styles.cara}>
-      {CARA.map(({ Icon, judul, teks }, i) => (
-        <li key={judul} className={styles.caraItem}>
-          <span className={styles.caraNomor} aria-hidden="true">
-            {["I", "II", "III"][i]}
-          </span>
-          <span className={styles.caraIkon} aria-hidden="true">
-            <Icon size={22} strokeWidth={1.5} />
-          </span>
-          <h3 className={styles.caraJudul}>{judul}</h3>
-          <p className={styles.caraTeks}>{teks}</p>
-        </li>
-      ))}
-    </ol>
+    <PageSection
+      id="cara-kerja"
+      eyebrow="CARA KERJA"
+      title="Tiga langkah menuju kepastian"
+      tone="paper"
+    >
+      <ol className={styles.kartu3}>
+        {CARA.map(({ Icon, judul, teks }, i) => (
+          <li key={judul} className={styles.cara}>
+            <span className={styles.romawi} aria-hidden="true">
+              {["I", "II", "III"][i]}
+            </span>
+            <span className={styles.ikonBulat} aria-hidden="true">
+              <Icon size={22} strokeWidth={1.5} />
+            </span>
+            <h3 className={styles.kartuJudul}>{judul}</h3>
+            <p className={styles.kartuTeks}>{teks}</p>
+          </li>
+        ))}
+      </ol>
+    </PageSection>
+  );
+}
+
+/* Definitions from README.md ("What it does"). */
+const STATUS: { status: Status; teks: string }[] = [
+  {
+    status: "wajib",
+    teks: "Ada aturan yang mewajibkan dokumen ini untuk usaha Anda. Pasal yang mewajibkannya ditampilkan.",
+  },
+  {
+    status: "belum_dapat_ditentukan",
+    teks: "Masih ada data yang belum diketahui. LEGALIN menyebutkan apa yang perlu dilengkapi, tanpa menebak.",
+  },
+  {
+    status: "tidak_wajib",
+    teks: "Semua data yang dibutuhkan sudah diketahui, dan tidak ada aturan yang mewajibkan dokumen ini.",
+  },
+];
+
+/** The three statuses, explained with their stamps. */
+export function TigaStatus() {
+  return (
+    <PageSection
+      id="tiga-status"
+      eyebrow="JAWABAN"
+      title="Tiga status, tanpa tebakan"
+      intro="Setiap dokumen mendapat satu dari tiga status. Jika data belum cukup, LEGALIN mengatakannya terus terang."
+    >
+      <ul className={styles.kartu3}>
+        {STATUS.map(({ status, teks }) => (
+          <li key={status} className={`${styles.status} ${styles[`status_${status}`]}`}>
+            <StatusStamp status={status} />
+            <p className={styles.kartuTeks}>{teks}</p>
+          </li>
+        ))}
+      </ul>
+    </PageSection>
+  );
+}
+
+/* Categories and document names from docs/DATABASE.md ("Document IDs in scope"). */
+const CAKUPAN = [
+  {
+    Icon: FileBadge,
+    judul: "Perizinan berusaha",
+    teks: "Mengikuti tingkat risiko kegiatan dan skala usaha.",
+    contoh: ["NIB", "Sertifikat Standar", "Izin"],
+  },
+  {
+    Icon: Building2,
+    judul: "Persyaratan dasar",
+    teks: "Tempat dan bangunan usaha, kecuali di gedung bersama yang sudah berizin.",
+    contoh: ["KKPR", "Persetujuan Lingkungan", "PBG", "SLF"],
+  },
+  {
+    Icon: ClipboardCheck,
+    judul: "Perizinan pendukung",
+    teks: "PB UMKU yang melekat pada kegiatan tertentu.",
+    contoh: ["SLHS", "Label HSP", "SPP-IRT", "SKPL", "NKV"],
+  },
+  {
+    Icon: BadgeCheck,
+    judul: "Sertifikat halal",
+    teks: "Mengikuti jadwal penahapan kewajiban pada tanggal pemeriksaan.",
+    contoh: ["Sertifikat Halal"],
+  },
+];
+
+/** What the check covers: four groups of documents. */
+export function Cakupan() {
+  return (
+    <PageSection
+      id="cakupan"
+      eyebrow="CAKUPAN"
+      title="Empat kelompok dokumen yang diperiksa"
+      tone="paper"
+    >
+      <ul className={styles.kartu4}>
+        {CAKUPAN.map(({ Icon, judul, teks, contoh }) => (
+          <li key={judul} className={styles.cakupan}>
+            <span className={styles.ikonKotak} aria-hidden="true">
+              <Icon size={22} strokeWidth={1.5} />
+            </span>
+            <h3 className={styles.kartuJudul}>{judul}</h3>
+            <p className={styles.kartuTeks}>{teks}</p>
+            <ul className={styles.label} aria-label={`Dokumen ${judul}`}>
+              {contoh.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </PageSection>
   );
 }
 
@@ -103,7 +222,6 @@ export function DasarHukum() {
       eyebrow="RUJUKAN"
       title="Dasar hukum yang digunakan"
       intro="Setiap fakta dalam basis pengetahuan diambil dari teks peraturan berikut dan dicatat sumbernya."
-      tone="paper"
     >
       <ul className={styles.dasar}>
         {DASAR_HUKUM.map((d) => (
@@ -112,10 +230,31 @@ export function DasarHukum() {
               §
             </span>
             <span className={styles.dasarDokumen}>{d.dokumen}</span>
-            <span className={styles.dasarUntuk}>{d.untuk}</span>
+            <span className={styles.kartuTeks}>{d.untuk}</span>
           </li>
         ))}
       </ul>
     </PageSection>
+  );
+}
+
+/** Closing band of the home page that leads to the check. */
+export function AjakanPeriksa({ hrefPeriksa }: { hrefPeriksa: string }) {
+  return (
+    <section className={styles.ajakan} aria-labelledby="ajakan-judul">
+      <div className={styles.ajakanInner}>
+        <h2 id="ajakan-judul" className={styles.ajakanJudul}>
+          Siap memeriksa usaha Anda?
+        </h2>
+        <Ornament align="center" tone="onPrimary" />
+        <p className={styles.ajakanTeks}>
+          Cukup beberapa menit. Data yang Anda isi tidak disimpan setelah pemeriksaan selesai.
+        </p>
+        <ButtonLink variant="accent" href={hrefPeriksa}>
+          Mulai pemeriksaan
+          <ArrowRight size={18} aria-hidden="true" />
+        </ButtonLink>
+      </div>
+    </section>
   );
 }
