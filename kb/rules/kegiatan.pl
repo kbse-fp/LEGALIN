@@ -26,14 +26,26 @@ perlu_pilih_kbli(U, Kode25) :-
     once(konversi_kbli(Kode25, _, pecah)),
     \+ jawaban(U, pilih_kbli(Kode25), _).
 
+%!  kode_jasa(+Kode) is semidet.
+%   True when the Lampiran I code is a service activity (KBLI 56, per D1 & D2).
+%   D1 (halal schedule) and D2 (shared-building exemption) apply per
+%   activity: in a profile with both a cafe and a bakery, only the cafe
+%   follows the service rules.
+kode_jasa(Kode) :-
+    kbli(kbli2020, Kode, _, Kelompok),
+    kelompok_jasa(Kelompok),
+    !.
+
 %!  kegiatan_jasa(+U) is semidet.
-%   True when U has at least one service activity (KBLI 56, per D1 & D2).
+%   True when U has at least one service activity.
 kegiatan_jasa(U) :-
-    once((
-        kegiatan(U, Kode),
-        kbli(kbli2020, Kode, _, Kelompok),
-        kelompok_jasa(Kelompok)
-    )).
+    once(( kegiatan(U, Kode), kode_jasa(Kode) )).
+
+%!  semua_kegiatan_jasa(+U) is semidet.
+%   True when U has activities and every one of them is a service activity.
+semua_kegiatan_jasa(U) :-
+    kegiatan_jasa(U),
+    \+ ( kegiatan(U, Kode), \+ kode_jasa(Kode) ).
 
 %!  kombinasi_tidak_tercantum(+U, -Kode, -Skala) is nondet.
 %   True when (Kode, Skala) has no row in risiko_kbli/4 (e.g. micro KBLI 10).
