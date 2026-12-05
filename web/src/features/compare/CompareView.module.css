@@ -1,0 +1,59 @@
+.halaman {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.kepala {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 70ch;
+}
+
+.muted {
+  color: var(--color-ink-muted);
+}
+
+.dua {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .dua {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.panel {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+}
+
+.aksi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.error {
+  color: var(--status-error);
+  font-weight: 600;
+}
+
+.hasil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.bagian {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
