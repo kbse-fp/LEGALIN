@@ -125,7 +125,7 @@ LEGALIN has three pages, reached from the header and by URL hash so the browser'
 1. Header: deep maroon bar with the logo (a link home) and the three pages.
 2. Hero: maroon gradient with the gold line illustration, centred title, lead, "Mulai pemeriksaan" and "Bandingkan dua profil", and a strip of figures.
 3. Cara kerja (white): three cards with Roman numerals.
-4. Tiga status (cream): one card per status with its stamp and meaning.
+4. Tiga status (cream): the three statuses as "Ketentuan umum, Pasal 1" on one white sheet with a double hairline frame: numbered definitions ("1. Wajib adalah …") with the stamp in its own column, separated by dotted rules, in the serif. No cards: it reads like the general provisions that open a regulation.
 5. Cakupan (white): the four document groups, with their documents as small labels.
 6. Dasar hukum (cream): the regulations as cards.
 7. Ajakan (maroon): "Siap memeriksa usaha Anda?" and the button into the check.
