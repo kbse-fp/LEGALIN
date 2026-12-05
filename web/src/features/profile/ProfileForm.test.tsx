@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useReducer } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { KBLI_FIXTURE, PERTANYAAN_FIXTURE } from "../../api/mock/fixtures";
 import { ProfileForm } from "./ProfileForm";
 import { profilAwal, profilReducer } from "./profileState";
@@ -8,7 +8,7 @@ import type { Referensi } from "./useReferensi";
 
 const siap: Referensi = { status: "siap", kbli: KBLI_FIXTURE, pertanyaan: PERTANYAAN_FIXTURE };
 
-function Harness({ onSubmit = () => {} }: { onSubmit?: () => void }) {
+function Harness() {
   const [profil, dispatch] = useReducer(profilReducer, profilAwal("2026-11-30"));
   return (
     <ProfileForm
@@ -17,7 +17,6 @@ function Harness({ onSubmit = () => {} }: { onSubmit?: () => void }) {
       profil={profil}
       dispatch={dispatch}
       referensi={siap}
-      onSubmit={onSubmit}
     />
   );
 }
@@ -39,16 +38,12 @@ describe("ProfileForm", () => {
     expect(screen.queryByRole("list", { name: "Kegiatan yang dipilih" })).toBeNull();
   });
 
-  it("shows every yes/no question except the split-code choice", () => {
+  it("shows every yes/no question with its short wording", () => {
     render(<Harness />);
     expect(screen.getAllByRole("group").length).toBeGreaterThanOrEqual(4);
-    expect(screen.getByRole("group", { name: /minuman beralkohol/ })).toBeTruthy();
-  });
-
-  it("submits with the main button", () => {
-    const onSubmit = vi.fn();
-    render(<Harness onSubmit={onSubmit} />);
-    fireEvent.click(screen.getByRole("button", { name: "Periksa kewajiban" }));
-    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(
+      screen.getByRole("group", { name: "Apakah usaha Anda menjual minuman beralkohol?" }),
+    ).toBeTruthy();
+    expect(screen.getAllByText("Selengkapnya").length).toBe(4);
   });
 });

@@ -1,29 +1,5 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-}
-
-.muted {
-  color: var(--color-ink-muted);
-}
-
-.aksi {
-  display: flex;
-}
-
-.aksi > button {
-  flex: 1;
-}
-
-/* Mobile: the main action stays reachable in a sticky bar at the bottom. */
-@media (max-width: 639px) {
-  .aksi {
-    position: sticky;
-    bottom: 0;
-    margin: 0 calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
-    padding: var(--space-3) var(--space-5);
-    background: var(--color-paper);
-    box-shadow: var(--shadow-raised);
-  }
+  gap: var(--space-6);
 }

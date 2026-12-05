@@ -22,19 +22,23 @@ export function useRequest<A extends unknown[], T>(fn: (...args: A) => Promise<T
   const urutan = useRef(0);
   const terakhir = useRef<T | null>(null);
 
+  /** Runs the call. Resolves to the final state, or null when a newer call replaced it. */
   const jalankan = useCallback(
-    async (...args: A): Promise<void> => {
+    async (...args: A): Promise<RequestState<T> | null> => {
       const nomor = ++urutan.current;
       setState({ status: "memuat", sebelumnya: terakhir.current });
+      let akhir: RequestState<T>;
       try {
         const data = await fn(...args);
-        if (nomor !== urutan.current) return;
+        if (nomor !== urutan.current) return null;
         terakhir.current = data;
-        setState({ status: "siap", data });
+        akhir = { status: "siap", data };
       } catch (e) {
-        if (nomor !== urutan.current) return;
-        setState({ status: "gagal", error: keApiError(e), sebelumnya: terakhir.current });
+        if (nomor !== urutan.current) return null;
+        akhir = { status: "gagal", error: keApiError(e), sebelumnya: terakhir.current };
       }
+      setState(akhir);
+      return akhir;
     },
     [fn],
   );

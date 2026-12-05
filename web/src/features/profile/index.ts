@@ -1,6 +1,14 @@
-/* Business profile feature: the form, its state, and helpers used by other features. */
+/* Business profile feature: the step-by-step check, the stacked form for the
+   compare page, the missing-information panel, and the profile state. */
+export { LengkapiData } from "./LengkapiData";
+export type { LengkapiDataProps } from "./LengkapiData";
 export { ProfileForm } from "./ProfileForm";
-export type { KesalahanField, ProfileFormProps } from "./ProfileForm";
+export type { ProfileFormProps } from "./ProfileForm";
+export { ReferensiGate } from "./ReferensiGate";
+export { LANGKAH_INPUT } from "./langkah";
+export { Wizard } from "./Wizard";
+export type { WizardProps } from "./Wizard";
+export type { KesalahanField } from "./steps";
 export {
   hariIni,
   keRequest,
@@ -10,6 +18,6 @@ export {
   validasiProfil,
 } from "./profileState";
 export type { ProfilAction, ProfilForm } from "./profileState";
-export { fieldUntukAtribut, fokusField } from "./fieldIds";
+export { labelAtribut } from "./pertanyaanSingkat";
 export { useReferensi } from "./useReferensi";
 export type { Referensi } from "./useReferensi";

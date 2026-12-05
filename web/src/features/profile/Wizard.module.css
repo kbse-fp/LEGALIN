@@ -1,0 +1,56 @@
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.kepala {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.nomor {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-strong);
+}
+
+.judul {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
+  font-weight: 600;
+}
+
+.judul:focus {
+  outline: none;
+}
+
+.intro {
+  color: var(--color-ink-muted);
+}
+
+.aksi {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+/* Mobile: the actions stay reachable at the bottom of the screen. */
+@media (max-width: 639px) {
+  .aksi {
+    position: sticky;
+    bottom: 0;
+    margin: 0 calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
+    padding: var(--space-3) var(--space-5);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-raised);
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  }
+}
