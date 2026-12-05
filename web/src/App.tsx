@@ -1,7 +1,8 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { api } from "./api/client";
 import type { HasilEvaluasi } from "./api/types";
-import { AppShell, Button } from "./components";
+import { FileText, Loader } from "lucide-react";
+import { AppShell, Button, Ornament, type NavItem } from "./components";
 import {
   fieldUntukAtribut,
   fokusField,
@@ -14,6 +15,7 @@ import {
   type KesalahanField,
 } from "./features/profile";
 import { CompareView } from "./features/compare";
+import { DasarHukum, Intro } from "./features/intro";
 import { ResultsView } from "./features/results";
 import { useRequest } from "./hooks/useRequest";
 import styles from "./App.module.css";
@@ -58,18 +60,22 @@ export function App() {
   const isi = (atribut: string, kode: string | null) =>
     fokusField(fieldUntukAtribut(ID_FORM, atribut, kode));
 
-  const pindah = (
-    <Button
-      variant="secondary"
-      onClick={() => setTampilan((t) => (t === "periksa" ? "bandingkan" : "periksa"))}
-    >
-      {tampilan === "periksa" ? "Bandingkan profil" : "Kembali ke pemeriksaan"}
-    </Button>
-  );
+  const nav: NavItem[] = [
+    {
+      label: "Pemeriksaan",
+      active: tampilan === "periksa",
+      onSelect: () => setTampilan("periksa"),
+    },
+    {
+      label: "Bandingkan profil",
+      active: tampilan === "bandingkan",
+      onSelect: () => setTampilan("bandingkan"),
+    },
+  ];
 
   if (tampilan === "bandingkan") {
     return (
-      <AppShell headerAction={pindah}>
+      <AppShell nav={nav}>
         <CompareView referensi={referensi} profilAwal={profil} />
       </AppShell>
     );
@@ -77,7 +83,8 @@ export function App() {
 
   return (
     <AppShell
-      headerAction={pindah}
+      nav={nav}
+      hero={<Intro />}
       aside={
         <ProfileForm
           idPrefix={ID_FORM}
@@ -92,39 +99,55 @@ export function App() {
         />
       }
     >
-      <section
-        ref={hasilRef}
-        aria-labelledby="judul-hasil"
-        aria-busy={state.status === "memuat"}
-        className={styles.stack}
-      >
-        <div className={styles.kepala}>
-          <h1 id="judul-hasil">Hasil pemeriksaan</h1>
+      <div className={styles.kolom}>
+        <section
+          ref={hasilRef}
+          aria-label="Hasil pemeriksaan"
+          aria-busy={state.status === "memuat"}
+          className={styles.lembar}
+        >
           {hasil && (
             <Button variant="text" className={styles.ubah} onClick={() => isi("kegiatan", null)}>
               Ubah profil
             </Button>
           )}
-        </div>
-        <div aria-live="polite">
-          {state.status === "memuat" && <p className={styles.muted}>Memeriksa kewajiban…</p>}
-          {hasil ? (
-            <div className={state.status === "memuat" ? styles.usang : undefined}>
-              <ResultsView hasil={hasil} onIsi={isi} />
-            </div>
-          ) : (
-            state.status !== "memuat" && (
-              <p className={styles.empty}>
-                Isi profil usaha untuk melihat dokumen yang perlu Anda miliki.
+          <div aria-live="polite">
+            {state.status === "memuat" && (
+              <p className={styles.memuat}>
+                <Loader size={18} aria-hidden="true" className={styles.putar} />
+                Memeriksa kewajiban…
               </p>
-            )
+            )}
+            {hasil ? (
+              <div className={state.status === "memuat" ? styles.usang : undefined}>
+                <ResultsView hasil={hasil} onIsi={isi} />
+              </div>
+            ) : (
+              state.status !== "memuat" && (
+                <div className={styles.kosong}>
+                  <span className={styles.kosongIkon} aria-hidden="true">
+                    <FileText size={28} strokeWidth={1.5} />
+                  </span>
+                  <h2>Hasil pemeriksaan</h2>
+                  <Ornament align="center" />
+                  <p>Isi profil usaha untuk melihat dokumen yang perlu Anda miliki.</p>
+                  <p className={styles.kosongSub}>
+                    Setiap dokumen akan diberi status wajib, tidak wajib, atau belum dapat
+                    ditentukan, lengkap dengan pasal yang menjadi dasarnya.
+                  </p>
+                </div>
+              )
+            )}
+          </div>
+          {hasil && (
+            <p className={styles.disclaimer}>
+              LEGALIN membantu memahami kewajiban perizinan. Untuk pengajuan, gunakan OSS atau
+              hubungi DPMPTSP setempat.
+            </p>
           )}
-        </div>
-        <p className={styles.disclaimer}>
-          LEGALIN membantu memahami kewajiban perizinan. Untuk pengajuan, gunakan OSS atau hubungi
-          DPMPTSP setempat.
-        </p>
-      </section>
+        </section>
+        <DasarHukum />
+      </div>
     </AppShell>
   );
 }

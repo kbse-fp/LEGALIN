@@ -1,0 +1,158 @@
+/* ------------------------------------------------------------ steps */
+
+.langkah {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-2);
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .langkah {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.langkahItem {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.nomor {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-accent-on-primary);
+}
+
+.langkahJudul {
+  display: block;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.langkahTeks {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
+}
+
+/* ----------------------------------------------------- sample result */
+
+.contoh {
+  margin: 0;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-sheet);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contohJudul {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.contohSub {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.contohDaftar {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.contohDaftar li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.contohKutipan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink);
+}
+
+.contohKutipan span {
+  font-style: normal;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
+}
+
+/* ----------------------------------------------------- legal basis */
+
+.dasar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.dasarDaftar {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .dasarDaftar {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+.dasarDaftar li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-control);
+}
+
+.dasarDokumen {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.dasarUntuk {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
+}

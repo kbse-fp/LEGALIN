@@ -19,9 +19,11 @@ afterEach(() => {
 describe("App", () => {
   it("shows the empty state and the disclaimer before any check", () => {
     render(<App />);
+    expect(screen.getByRole("heading", { level: 1, name: /Izin apa yang wajib/ })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Hasil pemeriksaan" })).toBeTruthy();
     expect(screen.getByText(/Isi profil usaha untuk melihat dokumen/)).toBeTruthy();
     expect(screen.getByText(/gunakan OSS atau hubungi DPMPTSP/)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Dasar hukum yang digunakan" })).toBeTruthy();
   });
 
   it("asks for an activity before checking", async () => {
@@ -39,14 +41,17 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /56303/ }));
     fireEvent.click(screen.getByRole("button", { name: "Periksa kewajiban" }));
     expect(await screen.findByText(/15 dokumen diperiksa/)).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Persyaratan dasar" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /^Persyaratan dasar/ })).toBeTruthy();
   });
 
   it("switches to the compare view and back", async () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Bandingkan profil" }));
     expect(screen.getByRole("heading", { name: "Bandingkan profil", level: 1 })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Kembali ke pemeriksaan" }));
+    expect(
+      screen.getByRole("button", { name: "Bandingkan profil" }).getAttribute("aria-current"),
+    ).toBe("page");
+    fireEvent.click(screen.getByRole("button", { name: "Pemeriksaan" }));
     expect(await screen.findByRole("heading", { name: "Hasil pemeriksaan" })).toBeTruthy();
   });
 });
