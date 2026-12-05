@@ -73,114 +73,31 @@
     inset 0 0 0 4px var(--color-accent-on-primary);
 }
 
-/* ------------------------------------- three statuses, as "Ketentuan umum" */
+/* ------------------------------------------------------- three statuses */
 
-.ketentuan {
-  width: 100%;
-  max-width: 880px;
-  margin: 0 auto;
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
   padding: var(--space-6) var(--space-5);
   background: var(--color-paper);
   border: 1px solid var(--color-line);
-  border-radius: 2px;
-  outline: 1px solid var(--color-line);
-  outline-offset: 6px;
+  border-top: 4px solid currentColor;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-sheet);
 }
 
-@media (min-width: 640px) {
-  .ketentuan {
-    padding: var(--space-7) var(--space-8);
-  }
+.status_wajib {
+  color: var(--status-wajib);
 }
 
-.ketentuanKepala {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  margin-bottom: var(--space-5);
-  text-align: center;
+.status_belum_dapat_ditentukan {
+  color: var(--status-belum);
 }
 
-.bab {
-  font-family: var(--font-serif);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  font-variant: small-caps;
-  letter-spacing: 0.08em;
-  color: var(--color-accent-strong);
-}
-
-.pasalJudul {
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  font-weight: 650;
-}
-
-.pembuka {
-  margin-top: var(--space-3);
-  align-self: stretch;
-  text-align: left;
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  line-height: 1.6;
-  color: var(--color-ink);
-}
-
-.definisi {
-  list-style: none;
-  padding: 0;
-}
-
-.butir {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  gap: var(--space-2) var(--space-3);
-  align-items: start;
-  padding: var(--space-4) 0;
-  border-top: 1px dotted var(--color-line-strong);
-}
-
-.butir:last-child {
-  border-bottom: 1px dotted var(--color-line-strong);
-}
-
-@media (min-width: 640px) {
-  .butir {
-    grid-template-columns: 2rem 13.5rem minmax(0, 1fr);
-  }
-}
-
-.angka {
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  line-height: 1.5;
-  font-weight: 600;
-  color: var(--color-primary);
-}
-
-.cap {
-  align-self: start;
-  line-height: 0;
-}
-
-.arti {
-  grid-column: 2;
-  font-family: var(--font-serif);
-  font-size: var(--text-base);
-  line-height: 1.65;
-  color: var(--color-ink);
-}
-
-.arti strong {
-  font-weight: 650;
-  color: var(--color-primary);
-}
-
-@media (min-width: 640px) {
-  .arti {
-    grid-column: 3;
-  }
+.status_tidak_wajib {
+  color: var(--status-tidak);
 }
 
 /* ------------------------------------------------------------- coverage */

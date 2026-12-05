@@ -120,27 +120,23 @@ export function CaraKerja() {
   );
 }
 
-/* Definitions from README.md ("What it does"), worded like the general
-   provisions (Ketentuan Umum) that open an Indonesian regulation. */
-const STATUS: { status: Status; istilah: string; arti: string }[] = [
+/* Definitions from README.md ("What it does"). */
+const STATUS: { status: Status; teks: string }[] = [
   {
     status: "wajib",
-    istilah: "Wajib",
-    arti: "adalah status bagi dokumen yang diharuskan oleh sedikitnya satu aturan untuk profil usaha Anda. Pasal yang mengharuskannya selalu disebutkan.",
+    teks: "Ada aturan yang mewajibkan dokumen ini untuk usaha Anda. Pasal yang mewajibkannya ditampilkan.",
   },
   {
     status: "belum_dapat_ditentukan",
-    istilah: "Belum dapat ditentukan",
-    arti: "adalah status bagi dokumen yang belum dapat diputuskan karena ada data yang belum diketahui. LEGALIN menyebutkan data yang perlu dilengkapi dan tidak menebak.",
+    teks: "Masih ada data yang belum diketahui. LEGALIN menyebutkan apa yang perlu dilengkapi, tanpa menebak.",
   },
   {
     status: "tidak_wajib",
-    istilah: "Tidak wajib",
-    arti: "adalah status bagi dokumen yang tidak diharuskan oleh aturan mana pun, setelah semua data yang dibutuhkan diketahui.",
+    teks: "Semua data yang dibutuhkan sudah diketahui, dan tidak ada aturan yang mewajibkan dokumen ini.",
   },
 ];
 
-/** The three statuses as the general provisions of a regulation: numbered definitions with their stamps. */
+/** The three statuses, explained with their stamps. */
 export function TigaStatus() {
   return (
     <PageSection
@@ -149,30 +145,14 @@ export function TigaStatus() {
       title="Tiga status, tanpa tebakan"
       intro="Setiap dokumen mendapat satu dari tiga status. Jika data belum cukup, LEGALIN mengatakannya terus terang."
     >
-      <article className={styles.ketentuan} aria-labelledby="ketentuan-judul">
-        <header className={styles.ketentuanKepala}>
-          <p className={styles.bab}>Ketentuan umum</p>
-          <h3 id="ketentuan-judul" className={styles.pasalJudul}>
-            Pasal 1
-          </h3>
-          <p className={styles.pembuka}>Dalam pemeriksaan ini, yang dimaksud dengan:</p>
-        </header>
-        <ol className={styles.definisi}>
-          {STATUS.map(({ status, istilah, arti }, i) => (
-            <li key={status} className={styles.butir}>
-              <span className={styles.angka} aria-hidden="true">
-                {i + 1}.
-              </span>
-              <span className={styles.cap}>
-                <StatusStamp status={status} />
-              </span>
-              <p className={styles.arti}>
-                <strong>{istilah}</strong> {arti}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </article>
+      <ul className={styles.kartu3}>
+        {STATUS.map(({ status, teks }) => (
+          <li key={status} className={`${styles.status} ${styles[`status_${status}`]}`}>
+            <StatusStamp status={status} />
+            <p className={styles.kartuTeks}>{teks}</p>
+          </li>
+        ))}
+      </ul>
     </PageSection>
   );
 }
