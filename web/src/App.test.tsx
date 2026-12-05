@@ -14,17 +14,26 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.useRealTimers();
+  window.location.hash = "";
 });
 
 const lanjut = () => fireEvent.click(screen.getByRole("button", { name: /Lanjut/ }));
 
-describe("App", () => {
-  it("opens with the hero, the steps, and the legal basis", async () => {
+describe("Beranda", () => {
+  it("opens with the hero, the explanations, and a way into the check", () => {
     render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: /Kewajiban Perizinan/ })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Periksa usaha Anda" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Tiga status, tanpa tebakan" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Dasar hukum yang digunakan" })).toBeTruthy();
-    expect(await screen.findByText("Langkah 1 dari 4")).toBeTruthy();
+    const mulai = screen.getAllByRole("link", { name: /Mulai pemeriksaan/ });
+    expect(mulai[0]!.getAttribute("href")).toBe("#/periksa");
+    expect(screen.getByRole("link", { name: "Beranda" }).getAttribute("aria-current")).toBe("page");
+  });
+});
+
+describe("Pemeriksaan", () => {
+  beforeEach(() => {
+    window.location.hash = "#/periksa";
   });
 
   it("asks for an activity before moving on", async () => {
@@ -37,10 +46,14 @@ describe("App", () => {
 
   it("walks through the steps to the result and asks for missing data once", async () => {
     render(<App />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Pemeriksaan kewajiban perizinan" }),
+    ).toBeTruthy();
     fireEvent.change(await screen.findByLabelText(/cari kode atau nama/), {
       target: { value: "kafe" },
     });
     fireEvent.click(screen.getByRole("button", { name: /56303/ }));
+    expect(screen.getByRole("complementary", { name: "Ringkasan jawaban" })).toBeTruthy();
     lanjut();
     expect(screen.getByText("Langkah 2 dari 4")).toBeTruthy();
     lanjut();
@@ -55,15 +68,17 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /Ubah jawaban/ }));
     expect(screen.getByText("Langkah 1 dari 4")).toBeTruthy();
   });
+});
 
-  it("switches to the compare view and back", async () => {
+describe("Bandingkan", () => {
+  it("has its own page with a breadcrumb back home", () => {
+    window.location.hash = "#/bandingkan";
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Bandingkan profil" }));
-    expect(screen.getByRole("heading", { name: "Bandingkan profil", level: 1 })).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: "Bandingkan profil" }).getAttribute("aria-current"),
-    ).toBe("page");
-    fireEvent.click(screen.getByRole("button", { name: "Pemeriksaan" }));
-    expect(await screen.findByRole("heading", { name: "Periksa usaha Anda" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Bandingkan profil" })).toBeTruthy();
+    const remah = screen.getByRole("navigation", { name: "Remah roti" });
+    expect(remah.querySelector("a")?.getAttribute("href")).toBe("#/");
+    expect(screen.getByRole("link", { name: "Bandingkan" }).getAttribute("aria-current")).toBe(
+      "page",
+    );
   });
 });

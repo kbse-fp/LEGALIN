@@ -1,7 +1,7 @@
 import { useReducer, useState } from "react";
 import { api } from "../../api/client";
 import { GitCompareArrows } from "lucide-react";
-import { Button, PageSection } from "../../components";
+import { Button } from "../../components";
 import { useRequest } from "../../hooks/useRequest";
 import {
   keRequest,
@@ -61,13 +61,7 @@ export function CompareView({ referensi, profilAwal }: CompareViewProps) {
     state.status === "siap" ? state.data : state.status === "kosong" ? null : state.sebelumnya;
 
   return (
-    <PageSection
-      id="bandingkan"
-      level={1}
-      eyebrow="ANALISIS BAGAIMANA-JIKA"
-      title="Bandingkan profil"
-      intro="Ubah profil di sisi “Sesudah”, misalnya modal yang bertambah, untuk melihat dokumen mana yang berubah status."
-    >
+    <div className={styles.wadah}>
       <div className={styles.dua}>
         {(["sebelum", "sesudah"] as const).map((sisi) => (
           <div key={sisi} className={styles.panel}>
@@ -114,6 +108,6 @@ export function CompareView({ referensi, profilAwal }: CompareViewProps) {
           </div>
         </div>
       )}
-    </PageSection>
+    </div>
   );
 }
