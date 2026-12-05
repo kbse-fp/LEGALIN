@@ -118,46 +118,43 @@ Structure comes from 1 px `--color-line` borders and spacing. Sheets (the step s
 
 ## Layout
 
-The check page is a column of full-width bands, alternating cream and white, each with a centred eyebrow, serif title, and gold ornament:
+LEGALIN has three pages, reached from the header and by URL hash so the browser's back button works: **Beranda** (`#/`), **Pemeriksaan** (`#/periksa`), and **Bandingkan** (`#/bandingkan`). The profile and the result survive moving between pages.
 
-1. **Header**: deep maroon bar with the logo and the two views.
-2. **Hero**: maroon gradient with the gold line illustration, centred title, lead, two buttons, and a strip of figures.
-3. **Cara kerja** (white): three cards with Roman numerals.
-4. **Pemeriksaan** (cream): the stepper and the current step on a white sheet; after the check, the result in its place.
-5. **Dasar hukum** (white): the regulations as cards.
-6. **Footer**: deep maroon, with the disclaimer.
+**Beranda** is a column of full-width bands, alternating white and cream, each with a centred eyebrow, serif title, and gold ornament:
 
-Content is at most 1200 px wide; the check itself is at most 820 px wide, so each step reads like a single page.
+1. Header: deep maroon bar with the logo (a link home) and the three pages.
+2. Hero: maroon gradient with the gold line illustration, centred title, lead, "Mulai pemeriksaan" and "Bandingkan dua profil", and a strip of figures.
+3. Cara kerja (white): three cards with Roman numerals.
+4. Tiga status (cream): one card per status with its stamp and meaning.
+5. Cakupan (white): the four document groups, with their documents as small labels.
+6. Dasar hukum (cream): the regulations as cards.
+7. Ajakan (maroon): "Siap memeriksa usaha Anda?" and the button into the check.
+8. Footer: deep maroon, with the disclaimer.
+
+**Pemeriksaan** and **Bandingkan** open with a short page header (breadcrumb, title, one-line lead) instead of the hero, then their work area, at most 1120 px wide.
 
 ```
+Pemeriksaan, while answering (960 px and wider)
 ┌──────────────────────────────────────────────────────────┐
-│ ⚖ LEGALIN                    Pemeriksaan  Bandingkan     │ deep maroon
+│ ⚖ LEGALIN               Beranda  Pemeriksaan  Bandingkan │
 ├──────────────────────────────────────────────────────────┤
-│ §        ╱‾‾‾‾‾‾‾‾‾╲                          ⚖          │ maroon + gold
-│ 📖      ┃┃ Kewajiban Perizinan ┃┃                        │ illustration
-│          Usaha Makanan dan Minuman                       │
-│         [Mulai pemeriksaan ↓] [Bandingkan dua profil]    │
-│   151 fakta  │  5 sumber hukum  │  3 status              │
+│ Beranda › Pemeriksaan                          ⚖         │ page header
+│ Pemeriksaan kewajiban perizinan                          │
 ├──────────────────────────────────────────────────────────┤
-│                 CARA KERJA · Tiga langkah                │ white
-│            [ I ]        [ II ]        [ III ]            │
-├──────────────────────────────────────────────────────────┤
-│                PEMERIKSAAN · Periksa usaha Anda          │ cream
-│        ① Kegiatan ── ② Skala ── ③ Pertanyaan ── ④ Hasil  │
-│        ┌──────────── step sheet ─────────────┐           │
-│        │ Langkah 2 dari 4                    │           │
-│        │ Seberapa besar usaha Anda?          │           │
-│        │ [Rp 200.000.000            ]        │           │
-│        │ [← Kembali]            [Lanjut →]   │           │
-│        └─────────────────────────────────────┘           │
-├──────────────────────────────────────────────────────────┤
-│                RUJUKAN · Dasar hukum (5 cards)           │ white
-├──────────────────────────────────────────────────────────┤
-│                         footer                           │ deep maroon
+│        ✓ Kegiatan ── ② Skala usaha ── ③ ── ④ Hasil       │
+│ ┌──────────── step sheet ───────────┐ ┌── Ringkasan ──┐  │
+│ │ Langkah 2 dari 4                  │ │ Kegiatan  Ubah│  │
+│ │ Seberapa besar usaha Anda?        │ │ 56303 Kafe    │  │
+│ │ [Rp 200.000.000            ]      │ │ Skala     Ubah│  │
+│ │ [Rp 600.000.000            ]      │ │ Pertanyaan    │  │
+│ │ [← Kembali]          [Lanjut →]   │ │ ▓▓░░ 2 dari 4 │  │
+│ └───────────────────────────────────┘ └───────────────┘  │
 └──────────────────────────────────────────────────────────┘
 ```
 
-**Mobile (below 640 px):** the same bands in one column. In the steps, "Kembali" and "Lanjut" stay in a sticky bar at the bottom of the step sheet. Ledger rows put the stamp under the document name.
+The step sheet takes the remaining width and the answers summary is 320 px, sticky. On the result step the summary goes away and the result takes up to 960 px, centred.
+
+**Mobile (below 640 px):** one column. The answers summary is hidden below 960 px (the stepper is enough); "Kembali" and "Lanjut" stay in a sticky bar at the bottom of the step sheet; ledger rows put the stamp under the document name.
 
 The ledger groups documents by category, in this order: Perizinan berusaha, Persyaratan dasar, Perizinan pendukung (PB UMKU), Sertifikat halal. Within each group, Wajib rows come first, then Belum dapat ditentukan, then Tidak wajib. Rows are numbered 01, 02, … down the whole list.
 
@@ -186,6 +183,14 @@ Deep maroon bar. Left: a round logo mark (lucide `Scale` in gold, with a double 
 Full width. A gradient from `--color-primary-deep` to `--color-primary`, a faint diagonal hatch, and an original gold line illustration (`HeroIllustration`): a classical columned facade behind the title, the scales of justice on the right, and a section sign (§) over an open law book on the left. In front, centred: a gold eyebrow, the title in `--text-display` serif with a smaller second line, a gold ornament, the lead, a gold button ("Mulai pemeriksaan") and a light outline button ("Bandingkan dua profil"), then a strip of figures in gold serif. The figures are real: the fact count comes from `GET /api/health`.
 
 The illustration is drawn for LEGALIN and must stay original; do not replace it with photos of real buildings or statues without the rights to use them.
+
+### Page header
+
+The top of Pemeriksaan and Bandingkan: a short maroon band with a gold bottom rule, a faint crop of the hero illustration without the section sign and book (so nothing sits behind the text), a breadcrumb ("Beranda › Pemeriksaan") with gold links, the page title in serif, and one line of lead.
+
+### Answers summary
+
+Beside the step sheet: "Ringkasan jawaban", with one part per step (Kegiatan, Skala usaha, Pertanyaan, Tanggal pemeriksaan), each with an "Ubah" link back to its step. Unfilled values read "Belum diisi" or "Belum tahu"; a gold bar shows how many questions are answered. It never blocks the check: unknown is allowed.
 
 ### Page section
 
@@ -247,11 +252,13 @@ A search box with a list of matching codes below it: type a code or words from t
 | Accent | Gold fill, deep maroon text | On maroon only: "Mulai pemeriksaan" |
 | Ghost light | Transparent, light outline, white text | On maroon only: "Bandingkan dua profil" |
 
+An action that opens another page is a link styled as a button (`ButtonLink`), so it can be opened in a new tab and the back button returns.
+
 Button labels say exactly what happens. Direction is shown with an icon (lucide `ArrowLeft`, `ArrowRight`, `ArrowDown`), never with arrow characters in the text.
 
 ### Compare view
 
-A page section titled "Bandingkan profil" (level 1, since it has no hero). Two complete profiles side by side on desktop, stacked on mobile; then a sheet listing the changed documents (name, old stamp, new stamp, and the cause in one sentence, for example "Skala usaha berubah dari mikro ke kecil"); then both result certificates and lists side by side.
+The Bandingkan page: the page header, then two complete profiles side by side on desktop, stacked on mobile; then a sheet listing the changed documents (name, old stamp, new stamp, and the cause in one sentence, for example "Skala usaha berubah dari mikro ke kecil"); then both result certificates and lists side by side.
 
 ### Notices
 

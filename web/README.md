@@ -44,7 +44,8 @@ web/
 ├── public/                 # files copied as-is (favicon)
 ├── src/
 │   ├── main.tsx            # entry: fonts, global styles, mounts <App/>
-│   ├── App.tsx             # root: holds the profile, the result, and the current view
+│   ├── App.tsx             # root: picks the page from the URL hash, holds shared state
+│   ├── pages/              # HomePage, CheckPage, ComparePage: compose the features
 │   ├── api/
 │   │   ├── types.ts        #   mirrors API.md
 │   │   ├── client.ts       #   the only module that calls fetch; picks HTTP or mock
@@ -52,14 +53,14 @@ web/
 │   │   └── mock/           #   example data for dev:mock and tests
 │   ├── components/         # shared components from DESIGN_SYSTEM.md, one folder each:
 │   │                       #   AppShell, Button, Callout, Field, Hero (with the
-│   │                       #   HeroIllustration SVG), MoneyInput, Ornament,
+│   │                       #   HeroIllustration SVG), MoneyInput, Ornament, PageHeader,
 │   │                       #   PageSection, StatusStamp, Stepper, TriStateQuestion
 │   ├── features/           # one folder per screen area, each with an index.ts
-│   │   ├── intro/          #   hero content, how it works, the legal basis band
-│   │   ├── profile/        #   Wizard (steps/), ProfileForm, LengkapiData, state, short question copy
+│   │   ├── intro/          #   home page bands: hero, how it works, statuses, coverage, basis
+│   │   ├── profile/        #   Wizard (steps/), RingkasanProfil, ProfileForm, LengkapiData, state
 │   │   ├── results/        #   result certificate, status filter, ledger, reasons, infoKurang.ts
 │   │   └── compare/        #   two profiles side by side and the change list
-│   ├── hooks/useRequest.ts # one API call at a time; a newer call wins
+│   ├── hooks/              # useRequest, usePemeriksaan (the check), useRute (#/, #/periksa, #/bandingkan)
 │   ├── styles/
 │   │   ├── tokens.css      # design tokens, copied from DESIGN_SYSTEM.md
 │   │   └── global.css      # reset, base type, focus ring, reduced motion
@@ -68,6 +69,8 @@ web/
 ```
 
 ## Conventions
+
+**Pages.** A page in `pages/` lays out features and shared components and passes state down; it holds no business logic. Add a page by adding a hash to `hooks/useRute.ts`, a component in `pages/`, and a menu item in `App.tsx`.
 
 **Layers.** `features/` may import from `components/`, `hooks/`, and `api/`, and from another feature only through that feature's `index.ts`. `components/` never imports from `features/` and never calls the API: shared components only receive props. Only `api/client.ts` calls `fetch`.
 
