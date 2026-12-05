@@ -1,0 +1,92 @@
+.row {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.kepala {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-3) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nama {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.judul {
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 600;
+}
+
+.kategori,
+.muted {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
+}
+
+.kanan {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.chevron {
+  color: var(--color-ink-muted);
+  transition: transform 150ms ease;
+}
+
+.kepala[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.kurang {
+  padding-bottom: var(--space-3);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 0 var(--space-4) var(--space-4);
+  border-left: 1px solid var(--color-line);
+  margin-bottom: var(--space-3);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelJudul {
+  font-weight: 700;
+}
+
+.catatan {
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+/* Mobile: the stamp moves under the name. */
+@media (max-width: 639px) {
+  .kepala {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kanan {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
