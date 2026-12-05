@@ -1,15 +1,12 @@
-.kolom {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-7);
+.jangkar {
+  scroll-margin-top: var(--space-2);
 }
 
-/* The results read like a document: a white sheet on the cream page. */
+/* The current step sits on a white sheet with a gold top rule. */
 .lembar {
-  position: relative;
   background: var(--color-paper);
   border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-primary);
+  border-top: 3px solid var(--color-accent);
   border-radius: var(--radius-panel);
   box-shadow: var(--shadow-sheet);
   padding: var(--space-5);
@@ -17,76 +14,14 @@
 
 @media (min-width: 640px) {
   .lembar {
-    padding: var(--space-6);
+    padding: var(--space-7);
   }
-}
-
-.memuat {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-  color: var(--color-ink-muted);
-}
-
-.putar {
-  animation: putar 1s linear infinite;
-}
-
-@keyframes putar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.kosong {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-7) var(--space-4);
-  text-align: center;
-}
-
-.kosongIkon {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--color-canvas);
-  border: 1px solid var(--color-line);
-  color: var(--color-accent-strong);
-}
-
-.kosongSub {
-  max-width: 46ch;
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  color: var(--color-ink-muted);
-}
-
-/* Old results stay visible but dimmed while a new check runs. */
-.usang {
-  opacity: 0.5;
 }
 
 .disclaimer {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-line);
+  margin-top: var(--space-5);
+  text-align: center;
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   color: var(--color-ink-muted);
-}
-
-/* "Ubah profil" is only needed on mobile, where the form is above the results. */
-.ubah {
-  margin-bottom: var(--space-3);
-}
-
-@media (min-width: 960px) {
-  .ubah {
-    display: none;
-  }
 }

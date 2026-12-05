@@ -1,5 +1,7 @@
-/* Results feature: the ledger of documents with statuses and reasons. */
+/* Results feature: the certificate-style summary and the ledger of documents. */
 export { ResultsView } from "./ResultsView";
-export { kelompokkan } from "./grouping";
 export type { ResultsViewProps } from "./ResultsView";
+export { kelompokkan } from "./grouping";
+export { kumpulkanInfoKurang } from "./infoKurang";
+export type { ItemKurang } from "./infoKurang";
 export { formatTanggal, kalimatRingkasan, labelNilai, LABEL_KATEGORI } from "./format";

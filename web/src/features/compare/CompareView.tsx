@@ -1,10 +1,9 @@
 import { useReducer, useState } from "react";
 import { api } from "../../api/client";
-import { Button, Ornament } from "../../components";
+import { GitCompareArrows } from "lucide-react";
+import { Button, PageSection } from "../../components";
 import { useRequest } from "../../hooks/useRequest";
 import {
-  fieldUntukAtribut,
-  fokusField,
   keRequest,
   profilReducer,
   ProfileForm,
@@ -62,16 +61,13 @@ export function CompareView({ referensi, profilAwal }: CompareViewProps) {
     state.status === "siap" ? state.data : state.status === "kosong" ? null : state.sebelumnya;
 
   return (
-    <div className={styles.halaman}>
-      <header className={styles.kepala}>
-        <h1>Bandingkan profil</h1>
-        <Ornament />
-        <p className={styles.muted}>
-          Ubah profil di sisi “Sesudah”, misalnya modal yang bertambah, untuk melihat dokumen mana
-          yang berubah status.
-        </p>
-      </header>
-
+    <PageSection
+      id="bandingkan"
+      level={1}
+      eyebrow="ANALISIS BAGAIMANA-JIKA"
+      title="Bandingkan profil"
+      intro="Ubah profil di sisi “Sesudah”, misalnya modal yang bertambah, untuk melihat dokumen mana yang berubah status."
+    >
       <div className={styles.dua}>
         {(["sebelum", "sesudah"] as const).map((sisi) => (
           <div key={sisi} className={styles.panel}>
@@ -98,6 +94,7 @@ export function CompareView({ referensi, profilAwal }: CompareViewProps) {
           onClick={jalankan}
           disabled={state.status === "memuat" || referensi.status !== "siap"}
         >
+          <GitCompareArrows size={18} aria-hidden="true" />
           {state.status === "memuat" ? "Membandingkan…" : "Bandingkan"}
         </Button>
       </div>
@@ -112,23 +109,11 @@ export function CompareView({ referensi, profilAwal }: CompareViewProps) {
             <ChangeList perubahan={hasil.perubahan} />
           </section>
           <div className={styles.dua}>
-            <div className={styles.lembar}>
-              <ResultsView
-                hasil={hasil.sebelum}
-                judul="Hasil sebelum"
-                onIsi={(a, kode) => fokusField(fieldUntukAtribut("sebelum", a, kode))}
-              />
-            </div>
-            <div className={styles.lembar}>
-              <ResultsView
-                hasil={hasil.sesudah}
-                judul="Hasil sesudah"
-                onIsi={(a, kode) => fokusField(fieldUntukAtribut("sesudah", a, kode))}
-              />
-            </div>
+            <ResultsView hasil={hasil.sebelum} judul="Hasil sebelum" />
+            <ResultsView hasil={hasil.sesudah} judul="Hasil sesudah" />
           </div>
         </div>
       )}
-    </div>
+    </PageSection>
   );
 }

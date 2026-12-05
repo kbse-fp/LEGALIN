@@ -16,32 +16,44 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+const lanjut = () => fireEvent.click(screen.getByRole("button", { name: /Lanjut/ }));
+
 describe("App", () => {
-  it("shows the empty state and the disclaimer before any check", () => {
+  it("opens with the hero, the steps, and the legal basis", async () => {
     render(<App />);
-    expect(screen.getByRole("heading", { level: 1, name: /Izin apa yang wajib/ })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Hasil pemeriksaan" })).toBeTruthy();
-    expect(screen.getByText(/Isi profil usaha untuk melihat dokumen/)).toBeTruthy();
-    expect(screen.getByText(/gunakan OSS atau hubungi DPMPTSP/)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: /Kewajiban Perizinan/ })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Periksa usaha Anda" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Dasar hukum yang digunakan" })).toBeTruthy();
+    expect(await screen.findByText("Langkah 1 dari 4")).toBeTruthy();
   });
 
-  it("asks for an activity before checking", async () => {
+  it("asks for an activity before moving on", async () => {
     render(<App />);
     await screen.findByLabelText(/cari kode atau nama/);
-    fireEvent.click(screen.getByRole("button", { name: "Periksa kewajiban" }));
+    lanjut();
     expect(screen.getByText("Pilih minimal satu kegiatan usaha (KBLI).")).toBeTruthy();
+    expect(screen.getByText("Langkah 1 dari 4")).toBeTruthy();
   });
 
-  it("checks a profile and shows the summary", async () => {
+  it("walks through the steps to the result and asks for missing data once", async () => {
     render(<App />);
     fireEvent.change(await screen.findByLabelText(/cari kode atau nama/), {
       target: { value: "kafe" },
     });
     fireEvent.click(screen.getByRole("button", { name: /56303/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Periksa kewajiban" }));
+    lanjut();
+    expect(screen.getByText("Langkah 2 dari 4")).toBeTruthy();
+    lanjut();
+    expect(screen.getByText("Langkah 3 dari 4")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Periksa kewajiban/ }));
     expect(await screen.findByText(/15 dokumen diperiksa/)).toBeTruthy();
-    expect(screen.getByRole("heading", { name: /^Persyaratan dasar/ })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: "Lengkapi agar semua status dapat ditentukan" }),
+    ).toBeTruthy();
+    expect(screen.getByText("Menentukan 4 dokumen")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: /Ubah jawaban/ }));
+    expect(screen.getByText("Langkah 1 dari 4")).toBeTruthy();
   });
 
   it("switches to the compare view and back", async () => {
@@ -52,6 +64,6 @@ describe("App", () => {
       screen.getByRole("button", { name: "Bandingkan profil" }).getAttribute("aria-current"),
     ).toBe("page");
     fireEvent.click(screen.getByRole("button", { name: "Pemeriksaan" }));
-    expect(await screen.findByRole("heading", { name: "Hasil pemeriksaan" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Periksa usaha Anda" })).toBeTruthy();
   });
 });

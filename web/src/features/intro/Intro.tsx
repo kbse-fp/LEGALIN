@@ -1,109 +1,121 @@
-import { BookOpenText, FileSearch, ListChecks } from "lucide-react";
-import { Hero, StatusStamp } from "../../components";
+import { ArrowDown, BookOpenText, FileSearch, GitCompareArrows, ListChecks } from "lucide-react";
+import { useEffect, useState } from "react";
+import { api } from "../../api/client";
+import { Button, Hero, PageSection, type HeroStat } from "../../components";
+import { DASAR_HUKUM } from "./dasarHukum";
 import styles from "./Intro.module.css";
 
-/* Regulation names as kb/sources.pl writes them; "dipakai untuk" from README.md ("Knowledge sources"). */
-const DASAR_HUKUM: { dokumen: string; untuk: string }[] = [
-  { dokumen: "PP 28/2025", untuk: "Tingkat risiko, dokumen perizinan, persyaratan dasar, PB UMKU" },
-  { dokumen: "PP 7/2021", untuk: "Skala usaha dari modal dan hasil penjualan" },
-  {
-    dokumen: "PP 42/2024 sebagaimana diubah dengan PP 40/2026",
-    untuk: "Jadwal kewajiban sertifikat halal",
-  },
-  { dokumen: "Peraturan BPOM 4/2024", untuk: "SPP-IRT untuk pangan industri rumah tangga" },
-  { dokumen: "Tabel Konversi KBLI 2020-2025 (BPS 2026)", untuk: "Padanan kode KBLI 2025" },
-];
+export interface IntroProps {
+  onMulai: () => void;
+  onBandingkan: () => void;
+}
 
-const LANGKAH = [
+/** Number of regulation facts in the knowledge base, from GET /api/health. */
+function useJumlahFakta(): number | null {
+  const [jumlah, setJumlah] = useState<number | null>(null);
+  useEffect(() => {
+    let aktif = true;
+    api
+      .health()
+      .then((h) => aktif && setJumlah(h.jumlah_fakta))
+      .catch(() => {});
+    return () => {
+      aktif = false;
+    };
+  }, []);
+  return jumlah;
+}
+
+/** The hero of the check page: what LEGALIN is, and the way in. */
+export function Intro({ onMulai, onBandingkan }: IntroProps) {
+  const fakta = useJumlahFakta();
+  const stats: HeroStat[] = [
+    ...(fakta !== null ? [{ nilai: String(fakta), label: "fakta dari teks peraturan" }] : []),
+    { nilai: String(DASAR_HUKUM.length), label: "sumber hukum rujukan" },
+    { nilai: "3", label: "status jawaban yang jelas" },
+  ];
+  return (
+    <Hero
+      eyebrow="SISTEM PAKAR PERIZINAN BERUSAHA"
+      title="Kewajiban Perizinan"
+      subtitle="Usaha Makanan dan Minuman"
+      lead="Ketahui izin apa saja yang wajib dimiliki warung, kafe, katering, atau usaha roti Anda, lengkap dengan pasal peraturan yang menjadi dasarnya."
+      actions={
+        <>
+          <Button variant="accent" onClick={onMulai}>
+            Mulai pemeriksaan
+            <ArrowDown size={18} aria-hidden="true" />
+          </Button>
+          <Button variant="ghostLight" onClick={onBandingkan}>
+            <GitCompareArrows size={18} aria-hidden="true" />
+            Bandingkan dua profil
+          </Button>
+        </>
+      }
+      stats={stats}
+    />
+  );
+}
+
+const CARA = [
   {
     Icon: ListChecks,
     judul: "Isi profil usaha",
-    teks: "Kegiatan (KBLI), modal, dan beberapa pertanyaan.",
+    teks: "Pilih kegiatan (KBLI), isi modal dan hasil penjualan, lalu jawab beberapa pertanyaan singkat.",
   },
   {
     Icon: FileSearch,
     judul: "Periksa kewajiban",
-    teks: "Setiap dokumen diberi status yang jelas.",
+    teks: "Mesin penalaran mencocokkan profil Anda dengan aturan, dokumen demi dokumen.",
   },
   {
     Icon: BookOpenText,
     judul: "Telusuri dasarnya",
-    teks: "Setiap jawaban menunjuk pasal peraturannya.",
+    teks: "Setiap status menunjuk pasal peraturan. Data yang kurang diminta sekali saja.",
   },
 ];
 
-/** Opening of the check page: what LEGALIN does, how to use it, and which regulations it reads. */
-export function Intro() {
+/** "Cara kerja": three short steps, shown above the check. */
+export function CaraKerja() {
   return (
-    <Hero
-      eyebrow="Perizinan berusaha berbasis risiko"
-      title="Izin apa yang wajib dimiliki usaha makanan dan minuman Anda?"
-      lead="LEGALIN memeriksa profil usaha Anda terhadap peraturan perizinan, lalu menjelaskan setiap jawaban beserta pasal yang menjadi dasarnya."
-      aside={<ContohHasil />}
-    >
-      <ol className={styles.langkah}>
-        {LANGKAH.map(({ Icon, judul, teks }, i) => (
-          <li key={judul} className={styles.langkahItem}>
-            <span className={styles.nomor} aria-hidden="true">
-              <Icon size={18} strokeWidth={1.75} />
-            </span>
-            <span>
-              <span className={styles.langkahJudul}>
-                <span className="visually-hidden">Langkah {i + 1}: </span>
-                {judul}
-              </span>
-              <span className={styles.langkahTeks}>{teks}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </Hero>
+    <ol className={styles.cara}>
+      {CARA.map(({ Icon, judul, teks }, i) => (
+        <li key={judul} className={styles.caraItem}>
+          <span className={styles.caraNomor} aria-hidden="true">
+            {["I", "II", "III"][i]}
+          </span>
+          <span className={styles.caraIkon} aria-hidden="true">
+            <Icon size={22} strokeWidth={1.5} />
+          </span>
+          <h3 className={styles.caraJudul}>{judul}</h3>
+          <p className={styles.caraTeks}>{teks}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 
-/** A small example ledger that shows what a result looks like. Not a real answer. */
-function ContohHasil() {
-  return (
-    <figure className={styles.contoh}>
-      <figcaption className={styles.contohJudul}>
-        <span>Contoh hasil pemeriksaan</span>
-        <span className={styles.contohSub}>Warung makan skala mikro</span>
-      </figcaption>
-      <ul className={styles.contohDaftar}>
-        <li>
-          <span>Nomor Induk Berusaha (NIB)</span>
-          <StatusStamp status="wajib" />
-        </li>
-        <li>
-          <span>Persetujuan Bangunan Gedung (PBG)</span>
-          <StatusStamp status="belum_dapat_ditentukan" />
-        </li>
-        <li>
-          <span>Sertifikat Laik Higiene Sanitasi (SLHS)</span>
-          <StatusStamp status="tidak_wajib" />
-        </li>
-      </ul>
-      <p className={styles.contohKutipan}>
-        “Risiko menengah rendah mewajibkan NIB.”
-        <span>PP 28/2025, Pasal 131 ayat (1)</span>
-      </p>
-    </figure>
-  );
-}
-
-/** The regulations LEGALIN reads, shown under the workspace. */
+/** The regulations LEGALIN reads, as a band of cards. */
 export function DasarHukum() {
   return (
-    <section aria-labelledby="judul-dasar-hukum" className={styles.dasar}>
-      <h2 id="judul-dasar-hukum">Dasar hukum yang digunakan</h2>
-      <ul className={styles.dasarDaftar}>
+    <PageSection
+      id="dasar-hukum"
+      eyebrow="RUJUKAN"
+      title="Dasar hukum yang digunakan"
+      intro="Setiap fakta dalam basis pengetahuan diambil dari teks peraturan berikut dan dicatat sumbernya."
+      tone="paper"
+    >
+      <ul className={styles.dasar}>
         {DASAR_HUKUM.map((d) => (
-          <li key={d.dokumen}>
+          <li key={d.dokumen} className={styles.dasarItem}>
+            <span className={styles.pasal} aria-hidden="true">
+              §
+            </span>
             <span className={styles.dasarDokumen}>{d.dokumen}</span>
             <span className={styles.dasarUntuk}>{d.untuk}</span>
           </li>
         ))}
       </ul>
-    </section>
+    </PageSection>
   );
 }

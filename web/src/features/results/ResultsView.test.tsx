@@ -1,9 +1,10 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { EVALUASI_FIXTURE } from "../../api/mock/fixtures";
-import { kelompokkan } from "./grouping";
-import { ResultsView } from "./ResultsView";
 import { formatTanggal } from "./format";
+import { kelompokkan } from "./grouping";
+import { kumpulkanInfoKurang } from "./infoKurang";
+import { ResultsView } from "./ResultsView";
 
 describe("kelompokkan", () => {
   it("orders categories as the design system says, Wajib first in each", () => {
@@ -20,9 +21,17 @@ describe("kelompokkan", () => {
   });
 });
 
+describe("kumpulkanInfoKurang", () => {
+  it("asks once for an item that several documents wait for", () => {
+    expect(kumpulkanInfoKurang(EVALUASI_FIXTURE)).toEqual([
+      { atribut: "gedung_bersama_berizin", kode: null, jumlah: 4 },
+    ]);
+  });
+});
+
 describe("ResultsView", () => {
   it("states the counts and the check date", () => {
-    render(<ResultsView hasil={EVALUASI_FIXTURE} onIsi={() => {}} />);
+    render(<ResultsView hasil={EVALUASI_FIXTURE} />);
     expect(
       screen.getByText("15 dokumen diperiksa: 3 wajib, 4 belum dapat ditentukan."),
     ).toBeTruthy();
@@ -32,7 +41,7 @@ describe("ResultsView", () => {
   });
 
   it("expands a row to show the reason chain with citations", () => {
-    render(<ResultsView hasil={EVALUASI_FIXTURE} onIsi={() => {}} />);
+    render(<ResultsView hasil={EVALUASI_FIXTURE} />);
     const nib = screen.getByRole("button", { name: /Nomor Induk Berusaha/ });
     expect(nib.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(nib);
@@ -44,10 +53,12 @@ describe("ResultsView", () => {
     ).toBeTruthy();
   });
 
-  it("offers 'Isi sekarang' for missing information", () => {
-    const onIsi = vi.fn();
-    render(<ResultsView hasil={EVALUASI_FIXTURE} onIsi={onIsi} />);
-    fireEvent.click(screen.getAllByRole("button", { name: "Isi sekarang" })[0]!);
-    expect(onIsi).toHaveBeenCalledWith("gedung_bersama_berizin", null);
+  it("filters the documents by status", () => {
+    render(<ResultsView hasil={EVALUASI_FIXTURE} />);
+    const saring = screen.getByRole("group", { name: "Saring menurut status" });
+    fireEvent.click(within(saring).getByRole("button", { name: /^Wajib/ }));
+    const daftar = screen.getByRole("region", { name: "Daftar dokumen" });
+    expect(within(daftar).getAllByRole("listitem")).toHaveLength(3);
+    expect(within(daftar).queryByText("Izin")).toBeNull();
   });
 });

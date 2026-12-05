@@ -1,154 +1,111 @@
-/* ------------------------------------------------------------ steps */
+/* ------------------------------------------------------------ how it works */
 
-.langkah {
+.cara {
   list-style: none;
   padding: 0;
-  margin-top: var(--space-2);
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 @media (min-width: 640px) {
-  .langkah {
+  .cara {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.langkahItem {
+.caraItem {
+  position: relative;
   display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4) var(--space-5);
+  text-align: center;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
 }
 
-.nomor {
-  flex: none;
+.caraNomor {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--color-accent-strong);
+}
+
+.caraIkon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-accent-on-primary);
+  box-shadow:
+    inset 0 0 0 3px var(--color-primary),
+    inset 0 0 0 4px var(--color-accent-on-primary);
 }
 
-.langkahJudul {
-  display: block;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.langkahTeks {
-  display: block;
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  color: var(--color-ink-muted);
-}
-
-/* ----------------------------------------------------- sample result */
-
-.contoh {
-  margin: 0;
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-accent);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-sheet);
-  padding: var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.contohJudul {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-serif);
+.caraJudul {
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
-  font-weight: 600;
-  color: var(--color-primary);
 }
 
-.contohSub {
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  font-weight: 500;
-  color: var(--color-ink-muted);
-}
-
-.contohDaftar {
-  list-style: none;
-  padding: 0;
-  border-top: 1px solid var(--color-line);
-}
-
-.contohDaftar li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-line);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-.contohKutipan {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--color-accent);
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--color-ink);
-}
-
-.contohKutipan span {
-  font-style: normal;
+.caraTeks {
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   color: var(--color-ink-muted);
 }
 
-/* ----------------------------------------------------- legal basis */
+/* ------------------------------------------------------------ legal basis */
 
 .dasar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.dasarDaftar {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 @media (min-width: 640px) {
-  .dasarDaftar {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  .dasar {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }
 }
 
-.dasarDaftar li {
+.dasarItem {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-4);
-  background: var(--color-paper);
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-5);
+  background: var(--color-canvas);
   border: 1px solid var(--color-line);
-  border-left: 3px solid var(--color-accent);
+  border-top: 3px solid var(--color-primary);
   border-radius: var(--radius-control);
+}
+
+.pasal {
+  position: absolute;
+  right: var(--space-3);
+  top: -6px;
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--color-accent);
+  opacity: 0.35;
 }
 
 .dasarDokumen {
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 650;
   color: var(--color-primary);
+  padding-right: var(--space-6);
 }
 
 .dasarUntuk {
