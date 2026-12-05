@@ -1,5 +1,6 @@
 import { Scale } from "lucide-react";
 import type { ReactNode } from "react";
+import { Ornament } from "../Ornament";
 import styles from "./AppShell.module.css";
 
 export interface NavItem {
@@ -9,24 +10,24 @@ export interface NavItem {
 }
 
 export interface AppShellProps {
-  /** Views in the header, such as "Periksa kewajiban" and "Bandingkan profil". */
+  /** Views in the header, such as "Pemeriksaan" and "Bandingkan profil". */
   nav?: NavItem[];
-  /** Full-width introduction above the workspace. */
+  /** Full-width opening above the page content. */
   hero?: ReactNode;
-  /** Left column on desktop, first on mobile: the business profile form. Omit for one column. */
-  aside?: ReactNode;
-  /** Right column on desktop, second on mobile: the results. */
   children: ReactNode;
 }
 
 /**
- * Page frame from docs/DESIGN_SYSTEM.md ("Layout"): a navy header with the
- * views, an optional hero, the workspace (form sheet next to the results
- * from 960 px up, one column below), and a footer with the disclaimer.
+ * Page frame from docs/DESIGN_SYSTEM.md ("Layout"): a deep maroon header with
+ * the views, an optional full-width hero, the page content, and a footer with
+ * the disclaimer.
  */
-export function AppShell({ nav = [], hero, aside, children }: AppShellProps) {
+export function AppShell({ nav = [], hero, children }: AppShellProps) {
   return (
     <div className={styles.page}>
+      <a className={styles.lewati} href="#konten">
+        Langsung ke isi halaman
+      </a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <span className={styles.brand}>
@@ -58,15 +59,18 @@ export function AppShell({ nav = [], hero, aside, children }: AppShellProps) {
 
       {hero}
 
-      <div className={`${styles.body} ${aside ? styles.dua : ""}`}>
-        {aside && <aside className={styles.aside}>{aside}</aside>}
-        <main className={styles.main}>{children}</main>
-      </div>
+      <main id="konten" className={styles.main}>
+        {children}
+      </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
+          <span className={styles.footerMark} aria-hidden="true">
+            <Scale size={22} strokeWidth={1.5} />
+          </span>
           <p className={styles.footerBrand}>LEGALIN</p>
-          <p>
+          <Ornament align="center" tone="onPrimary" />
+          <p className={styles.footerText}>
             LEGALIN membantu memahami kewajiban perizinan. Untuk pengajuan, gunakan OSS atau hubungi
             DPMPTSP setempat.
           </p>
