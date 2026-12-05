@@ -3,17 +3,24 @@
 }
 
 .kepala {
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   min-height: 44px;
-  padding: var(--space-3) 0;
+  padding: var(--space-3) var(--space-3);
+  margin: 0 calc(-1 * var(--space-3));
+  width: calc(100% + 2 * var(--space-3));
   border: 0;
+  border-radius: var(--radius-control);
   background: none;
+  transition: background-color 150ms ease;
   text-align: left;
   cursor: pointer;
+}
+
+.kepala:hover {
+  background: var(--color-canvas);
 }
 
 .nama {
@@ -26,6 +33,7 @@
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
   font-weight: 600;
+  color: var(--color-primary);
 }
 
 .kategori,
@@ -59,8 +67,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: 0 0 var(--space-4) var(--space-4);
-  border-left: 1px solid var(--color-line);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-left: 2px solid var(--color-accent);
+  background: var(--color-canvas);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
   margin-bottom: var(--space-3);
 }
 
@@ -69,7 +79,9 @@
 }
 
 .panelJudul {
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-weight: 650;
+  color: var(--color-primary);
 }
 
 .catatan {

@@ -26,7 +26,8 @@ describe("ResultsView", () => {
     expect(
       screen.getByText("15 dokumen diperiksa: 3 wajib, 4 belum dapat ditentukan."),
     ).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Per 30 November 2026" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Hasil pemeriksaan" })).toBeTruthy();
+    expect(screen.getByText("Per 30 November 2026")).toBeTruthy();
     expect(formatTanggal("2026-11-30")).toBe("30 November 2026");
   });
 

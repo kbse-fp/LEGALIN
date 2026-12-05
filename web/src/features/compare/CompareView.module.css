@@ -7,8 +7,14 @@
 .kepala {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   max-width: 70ch;
+}
+
+.kepala h1 {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  font-weight: 600;
 }
 
 .muted {
@@ -27,11 +33,18 @@
   }
 }
 
-.panel {
+.panel,
+.lembar {
   padding: var(--space-5);
-  background: var(--color-surface);
+  background: var(--color-paper);
   border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
   border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-sheet);
+}
+
+.lembar {
+  border-top-color: var(--color-primary);
 }
 
 .aksi {

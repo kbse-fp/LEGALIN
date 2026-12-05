@@ -1,5 +1,7 @@
 import { useId } from "react";
-import type { HasilEvaluasi } from "../../api/types";
+import type { HasilEvaluasi, Status } from "../../api/types";
+import { STATUS_URUTAN } from "../../api/types";
+import { statusLabel } from "../../components";
 import { Citation } from "./Citation";
 import {
   formatTanggal,
@@ -16,7 +18,7 @@ export interface ResultsViewProps {
   hasil: HasilEvaluasi;
   /** Jump to the form field for a missing item. */
   onIsi: (atribut: string, kode: string | null) => void;
-  /** Heading level-1 text; the compare page passes "Sebelum" / "Sesudah". */
+  /** Heading text; defaults to "Hasil pemeriksaan". The compare page passes "Hasil sebelum" / "Hasil sesudah". */
   judul?: string;
 }
 
@@ -27,8 +29,19 @@ export function ResultsView({ hasil, onIsi, judul }: ResultsViewProps) {
   return (
     <div className={styles.hasil}>
       <header className={styles.ringkas}>
-        <h2>{judul ?? `Per ${formatTanggal(hasil.tanggal_periksa)}`}</h2>
-        <p className={styles.jumlah}>{kalimatRingkasan(hasil.dokumen.length, hasil.ringkasan)}</p>
+        <div className={styles.judulBaris}>
+          <h2>{judul ?? "Hasil pemeriksaan"}</h2>
+          <p className={styles.tanggal}>Per {formatTanggal(hasil.tanggal_periksa)}</p>
+        </div>
+        <p className="visually-hidden">{kalimatRingkasan(hasil.dokumen.length, hasil.ringkasan)}</p>
+        <ul className={styles.angka} aria-hidden="true">
+          {STATUS_URUTAN.map((s: Status) => (
+            <li key={s} className={styles[`angka_${s}`]}>
+              <span className={styles.angkaNilai}>{hasil.ringkasan[s]}</span>
+              <span className={styles.angkaLabel}>{statusLabel(s)}</span>
+            </li>
+          ))}
+        </ul>
         <dl className={styles.fakta}>
           <div>
             <dt>Skala usaha (dari modal)</dt>
@@ -79,7 +92,10 @@ export function ResultsView({ hasil, onIsi, judul }: ResultsViewProps) {
           aria-labelledby={`${idDasar}-kat-${kategori}`}
           className={styles.kelompok}
         >
-          <h3 id={`${idDasar}-kat-${kategori}`}>{LABEL_KATEGORI[kategori]}</h3>
+          <h3 id={`${idDasar}-kat-${kategori}`} className={styles.kelompokJudul}>
+            {LABEL_KATEGORI[kategori]}
+            <span className={styles.kelompokJumlah}>{isi.length} dokumen</span>
+          </h3>
           <ul className={styles.ledger}>
             {isi.map((d) => (
               <LedgerRow key={d.id} dokumen={d} onIsi={onIsi} />

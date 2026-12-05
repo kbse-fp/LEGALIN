@@ -1,6 +1,6 @@
 import { useReducer, useState } from "react";
 import { api } from "../../api/client";
-import { Button } from "../../components";
+import { Button, Ornament } from "../../components";
 import { useRequest } from "../../hooks/useRequest";
 import {
   fieldUntukAtribut,
@@ -65,6 +65,7 @@ export function CompareView({ referensi, profilAwal }: CompareViewProps) {
     <div className={styles.halaman}>
       <header className={styles.kepala}>
         <h1>Bandingkan profil</h1>
+        <Ornament />
         <p className={styles.muted}>
           Ubah profil di sisi “Sesudah”, misalnya modal yang bertambah, untuk melihat dokumen mana
           yang berubah status.
@@ -103,21 +104,28 @@ export function CompareView({ referensi, profilAwal }: CompareViewProps) {
 
       {hasil && (
         <div aria-live="polite" className={styles.hasil}>
-          <section aria-labelledby="judul-perubahan" className={styles.bagian}>
+          <section
+            aria-labelledby="judul-perubahan"
+            className={`${styles.bagian} ${styles.lembar}`}
+          >
             <h2 id="judul-perubahan">Dokumen yang berubah status</h2>
             <ChangeList perubahan={hasil.perubahan} />
           </section>
           <div className={styles.dua}>
-            <ResultsView
-              hasil={hasil.sebelum}
-              judul="Hasil sebelum"
-              onIsi={(a, kode) => fokusField(fieldUntukAtribut("sebelum", a, kode))}
-            />
-            <ResultsView
-              hasil={hasil.sesudah}
-              judul="Hasil sesudah"
-              onIsi={(a, kode) => fokusField(fieldUntukAtribut("sesudah", a, kode))}
-            />
+            <div className={styles.lembar}>
+              <ResultsView
+                hasil={hasil.sebelum}
+                judul="Hasil sebelum"
+                onIsi={(a, kode) => fokusField(fieldUntukAtribut("sebelum", a, kode))}
+              />
+            </div>
+            <div className={styles.lembar}>
+              <ResultsView
+                hasil={hasil.sesudah}
+                judul="Hasil sesudah"
+                onIsi={(a, kode) => fokusField(fieldUntukAtribut("sesudah", a, kode))}
+              />
+            </div>
           </div>
         </div>
       )}
