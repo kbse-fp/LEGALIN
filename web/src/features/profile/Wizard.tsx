@@ -57,9 +57,9 @@ export function Wizard(props: WizardProps) {
         <p className={styles.nomor}>
           Langkah {langkah + 1} dari {LANGKAH_INPUT.length + 1}
         </p>
-        <h3 id={judulId} ref={judulRef} tabIndex={-1} className={styles.judul}>
+        <h2 id={judulId} ref={judulRef} tabIndex={-1} className={styles.judul}>
           {step.judul}
-        </h3>
+        </h2>
         <p className={styles.intro}>{step.intro}</p>
       </header>
 

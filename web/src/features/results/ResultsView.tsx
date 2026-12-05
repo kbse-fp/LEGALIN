@@ -58,7 +58,7 @@ export function ResultsView({
             <Scale size={22} strokeWidth={1.5} />
           </span>
           <div className={styles.judulBlok}>
-            <h3 className={styles.judul}>{judul}</h3>
+            <h2 className={styles.judul}>{judul}</h2>
             <p className={styles.tanggal}>Per {formatTanggal(hasil.tanggal_periksa)}</p>
           </div>
           {aksi && <div className={styles.aksi}>{aksi}</div>}
@@ -149,10 +149,10 @@ export function ResultsView({
             aria-labelledby={`${idDasar}-kat-${kategori}`}
             className={styles.kelompok}
           >
-            <h4 id={`${idDasar}-kat-${kategori}`} className={styles.kelompokJudul}>
+            <h3 id={`${idDasar}-kat-${kategori}`} className={styles.kelompokJudul}>
               {LABEL_KATEGORI[kategori]}
               <span className={styles.kelompokJumlah}>{isi.length} dokumen</span>
-            </h4>
+            </h3>
             <ul className={styles.ledger}>
               {isi.map((d) => (
                 <LedgerRow key={d.id} dokumen={d} nomor={++nomor} />

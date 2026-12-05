@@ -5,6 +5,8 @@ export type { LengkapiDataProps } from "./LengkapiData";
 export { ProfileForm } from "./ProfileForm";
 export type { ProfileFormProps } from "./ProfileForm";
 export { ReferensiGate } from "./ReferensiGate";
+export { RingkasanProfil } from "./RingkasanProfil";
+export type { RingkasanProfilProps } from "./RingkasanProfil";
 export { LANGKAH_INPUT } from "./langkah";
 export { Wizard } from "./Wizard";
 export type { WizardProps } from "./Wizard";
