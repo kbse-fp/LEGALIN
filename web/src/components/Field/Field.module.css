@@ -1,0 +1,36 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.hint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
+}
+
+.error {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--status-error);
+  font-weight: 600;
+}
+
+/* Shared look for text inputs, used by features through the `input` class. */
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--status-error);
+}
