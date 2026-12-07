@@ -52,13 +52,13 @@ web/
 │   │   ├── errors.ts       #   ApiError (message ready to show)
 │   │   └── mock/           #   example data for dev:mock and tests
 │   ├── components/         # shared components from DESIGN_SYSTEM.md, one folder each:
-│   │                       #   AppShell, Button, Callout, Field, Hero (with the
-│   │                       #   HeroIllustration SVG), MoneyInput, Ornament, PageHeader,
-│   │                       #   PageSection, StatusStamp, Stepper, TriStateQuestion
+│   │                       #   AppShell (masthead, footer), Button, Callout, Field,
+│   │                       #   MoneyInput, PageHeader, PageSection, StatusStamp,
+│   │                       #   Stepper, TriStateQuestion
 │   ├── features/           # one folder per screen area, each with an index.ts
-│   │   ├── intro/          #   home page bands: hero, how it works, statuses, coverage, basis
-│   │   ├── profile/        #   Wizard (steps/), RingkasanProfil, ProfileForm, LengkapiData, state
-│   │   ├── results/        #   result certificate, status filter, ledger, reasons, infoKurang.ts
+│   │   ├── intro/          #   home page: opening text and the numbered sections
+│   │   ├── profile/        #   Wizard (steps/), MulaiCepat, RingkasanProfil, ProfileForm, LengkapiData, state
+│   │   ├── results/        #   result sheet, status filter, ledger, reasons, infoKurang.ts
 │   │   └── compare/        #   two profiles side by side and the change list
 │   ├── hooks/              # useRequest, usePemeriksaan (the check), useRute (#/, #/periksa, #/bandingkan)
 │   ├── styles/
