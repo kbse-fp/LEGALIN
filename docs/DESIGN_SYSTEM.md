@@ -7,7 +7,7 @@ The look is warm and quiet, like a good coffee house: espresso and cream, large 
 ## Principles
 
 1. **One thing at a time.** The profile is asked in short steps with a progress bar, not as one long form. Each step has one question as its title.
-2. **Show the product, not decoration.** Pictures on the home page are real LEGALIN components in an app frame. No stock photos, illustrations, icon circles, or ornaments.
+2. **Show the product; let pictures set the mood, not explain.** Product pictures on the home page are real LEGALIN components in an app frame. Two darkened photos (warm light, golden bokeh) sit behind dark bands, and three public-domain legal engravings (quill, scales, scroll) mark the home page steps. Nothing else: no coffee imagery, icon circles, or ornaments. Every image is listed with its licence in `web/ASSETS.md`.
 3. **Tone separates, not boxes.** A part of a page is a band of one tone. Inside a band, content is arranged with space and type; a white card is used only where the user works (the step, the result, the start box).
 4. **The answer comes first.** The result opens with the counts and the documents. Explanations are one tap away.
 5. **Unknown is an honest answer.** Every yes/no question offers "Belum tahu". "Belum dapat ditentukan" is a normal status with a clear next step: the missing data is asked once, in one panel, right above the documents.
@@ -105,8 +105,9 @@ Three pages, reached from the header and by URL hash so the browser's back butto
 
 | Band | Tone | Content |
 | --- | --- | --- |
-| Opening | espresso + glow | Eyebrow, centred display headline, lead, the real basis ("Disusun dari 151 fakta peraturan…", from `GET /api/health`), a white and an outline button, then the app frame showing a real result |
-| Cara kerja | white | Split header (title left, intro and button right), then two light app frames (the yes/no question, the reason chain) with captions |
+| Opening | espresso photo (warm light) + glow | Eyebrow, centred display headline, lead, the real basis ("Disusun dari 151 fakta peraturan…", from `GET /api/health`), a white and an outline button, then the app frame showing a real result |
+| Langkah | espresso photo (golden bokeh) | Centred serif title "Tiga langkah, *satu jawaban.*", then three staggered step cards |
+| Cara kerja | white | Split header ("Di dalam pemeriksaan"; title left, intro and button right), then two light app frames (the yes/no question, the reason chain) with captions |
 | Tiga status | espresso | Split header, then three roast tiles, each a stamp, a short title, and a line |
 | Cakupan | cream | Split header, then four numbered text columns (01–04), no boxes |
 | Dasar hukum | white | Title left, the five regulations as a numbered list (01–05) right |
@@ -159,6 +160,17 @@ Stamps are not rotated or textured.
 ### Band
 
 A full-width part of a page in one tone (`light`, `cream`, `dark`, `black`), optionally with the coffee glow. Its header is either **split** (eyebrow and title on the left; intro and an action on the right, from 960 px) or **centred**. Titles are `--text-3xl` (or `--text-display` for the home opening), weight 400, tight tracking. Bands are the only separators between parts of a page.
+
+Two options, for dark tones only:
+
+- **Photo** (`gambar="/images/…"`): the photo covers the band under an espresso wash (70 % at the top, 42 % in the middle, 75 % at the bottom), so white text keeps AA contrast. Use at most two photo bands per page.
+- **Serif** (`serif`): the title is set in Source Serif 4, weight 400; words wrapped in `<em>` become italic caramel accents. Used for one headline per page at most, so it stays special.
+
+### Step cards
+
+`LangkahKartu`, on the home page under the opening: three white cards (radius 4 px, a deep soft shadow) on the bokeh photo band, staggered downwards from 960 px (the second card 48 px lower, the third 96 px) and stacked on smaller screens. Each card has an engraving, a serif title with one italic coffee word, one line of text, and a round arrow link (a 56 × 34 px pill with a caramel border that fills coffee on hover). The cards are an ordered list; each title carries a visually hidden "Langkah N:".
+
+The engravings are Pearson Scott Foresman line art (public domain), stored as black-on-transparent WebP and used as a CSS `mask` filled with `--color-accent`, so their colour follows the tokens.
 
 ### App frame
 
