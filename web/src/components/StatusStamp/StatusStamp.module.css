@@ -1,0 +1,77 @@
+/* An ink impression rather than a badge: heavy frame, a hairline inside it,
+   serif small capitals. The ink grain is applied to the frame and wash only
+   (::before and ::after); the word and the mark stay solid so their contrast
+   never drops below WCAG AA. */
+
+.stamp {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 9px;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+
+  /* Ink grain: fractal noise turned into an alpha mask between about 0.55 and 1. */
+  --tinta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='48'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.8 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The heavy frame and the wash, in grainy ink, behind the text. */
+.stamp::before,
+.stamp::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  -webkit-mask-image: var(--tinta);
+  mask-image: var(--tinta);
+  -webkit-mask-size: 140px 48px;
+  mask-size: 140px 48px;
+}
+
+.stamp::before {
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  background: var(--cuci);
+}
+
+/* The hairline inside the heavy frame, like the double rule of a rubber stamp. */
+.stamp::after {
+  inset: 4px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  opacity: 0.5;
+}
+
+.tanda {
+  flex: none;
+  width: 11px;
+  height: 11px;
+}
+
+.kata {
+  position: relative;
+  top: -0.5px;
+}
+
+.wajib {
+  color: var(--status-wajib);
+  --cuci: var(--status-wajib-tint);
+}
+
+.tidak {
+  color: var(--status-tidak);
+  --cuci: var(--status-tidak-tint);
+}
+
+.belum {
+  color: var(--status-belum);
+  --cuci: var(--status-belum-tint);
+}

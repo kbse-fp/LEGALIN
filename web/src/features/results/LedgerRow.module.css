@@ -1,0 +1,107 @@
+.row {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.kepala {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: calc(100% + 2 * var(--space-3));
+  min-height: 56px;
+  margin: 0 calc(-1 * var(--space-3));
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.kepala:hover {
+  background: var(--color-canvas);
+}
+
+.nomor {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.nama {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.judul {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.catatanSingkat {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
+}
+
+.kanan {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chevron {
+  color: var(--color-ink-muted);
+  transition: transform 150ms ease;
+}
+
+.kepala[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4) var(--space-6);
+  padding: var(--space-4);
+  background: var(--color-canvas);
+  border-left: 2px solid var(--color-accent);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelJudul {
+  font-family: var(--font-serif);
+  font-weight: 650;
+  color: var(--color-primary);
+}
+
+.catatan {
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+/* Mobile: the stamp moves under the name. */
+@media (max-width: 639px) {
+  .kepala {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .kanan {
+    grid-column: 2;
+    justify-content: space-between;
+  }
+
+  .panel {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,58 @@
+.wadah {
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.dua {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .dua {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.panel,
+.lembar {
+  padding: var(--space-5);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-sheet);
+}
+
+.lembar {
+  border-top-color: var(--color-primary);
+}
+
+.aksi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.error {
+  color: var(--status-error);
+  font-weight: 600;
+}
+
+.hasil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.bagian {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

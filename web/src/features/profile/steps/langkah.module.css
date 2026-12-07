@@ -1,0 +1,9 @@
+.tumpuk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.tanggal {
+  max-width: 240px;
+}

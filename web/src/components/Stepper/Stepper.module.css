@@ -1,0 +1,96 @@
+.stepper {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.item {
+  position: relative;
+  min-width: 0;
+}
+
+/* The line that joins one step to the next. */
+.item + .item::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  right: calc(50% + 22px);
+  left: calc(-50% + 22px);
+  height: 2px;
+  background: var(--color-line);
+}
+
+.item.selesai + .item::before,
+.item.aktif::before {
+  background: var(--color-accent);
+}
+
+.tombol {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  text-align: center;
+}
+
+button.tombol {
+  cursor: pointer;
+}
+
+.bulat {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--color-line-strong);
+  background: var(--color-paper);
+  color: var(--color-ink-muted);
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.label {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.aktif .bulat {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 0 0 4px var(--status-wajib-tint);
+}
+
+.aktif .label {
+  color: var(--color-primary);
+}
+
+.selesai .bulat {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-primary);
+}
+
+.selesai .label {
+  color: var(--color-ink);
+}
+
+button.tombol:hover .label {
+  text-decoration: underline;
+}
+
+@media (max-width: 639px) {
+  .label {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+}

@@ -63,7 +63,7 @@ Gate: at least 110 facts with source IDs, all rules written, all eight CQs answe
 - [ ] **B:** Implement `status/4` and `info_kurang/3` for the three statuses, with the week 13 fixes included.
 - [ ] **B:** Build the explanation chain: for each document, gather the reasons from `wajib_karena/3` and add the scale and risk steps with their `sumber/3` references, as in the proposal 5h example.
 - [ ] **B:** Save one console query per CQ in `tests/cq_queries.pl`, with its expected answer.
-- [ ] **C:** API stub: `POST /api/evaluasi` returns a fixed response that matches the contract. Start the UI form: KBLI version and code, capital, annual sales, the yes/no questions (`jawaban/3`), check date.
+- [x] **C:** API stub: `POST /api/evaluasi` returns a fixed response that matches the contract. Start the UI form: KBLI version and code, capital, annual sales, the yes/no questions (`jawaban/3`), check date.
 - [ ] **D:** Turn the annex-independent cases into plunit tests and draft Chapter 1 from the proposal.
 - [ ] **D:** Package submission 02 (KB files, rules, a one-page note on the representation) and submit it.
 
@@ -73,8 +73,8 @@ Thursday check: A and B pick 10 random facts and verify them against the source 
 
 Gate: the end-to-end demo runs with one command, all 24 tests run in plunit with at least 20 passing, and every failure is logged with an owner. The course lists test and evaluation submissions in weeks 15 and 16, so D checks what is due this week.
 
-- [ ] **C:** Wire the API to the engine: assert the profile, run inference, collect results and traces, and retract inside `setup_call_cleanup`. Reject invalid input with a reason.
-- [ ] **C:** UI shows the three groups (required, not required, undetermined), an expandable trace for each item, and a what-if view that compares two profiles.
+- [x] **C:** Wire the API to the engine: assert the profile, run inference, collect results and traces, and retract inside `setup_call_cleanup`. Reject invalid input with a reason. (Done on branch `web/frontend`; checked against branch `rules/reasoning-core`. The API stays in stub mode until the rules are merged into `main`.)
+- [x] **C:** UI shows the three groups (required, not required, undetermined), an expandable trace for each item, and a what-if view that compares two profiles.
 - [ ] **B:** Add the what-if predicate (the difference between two profiles) and convert reason chains into JSON-ready terms.
 - [ ] **B:** Fix rule failures reported by D within one day.
 - [ ] **A:** Fill expected outputs for the annex-dependent cases (TC-01 to TC-06, TC-11 to TC-13, TC-21, TC-22), each with its source ID.

@@ -1,0 +1,81 @@
+/* Design tokens. Source of truth: docs/DESIGN_SYSTEM.md ("Tokens file").
+   Change a value there first, then here. Components use these variables,
+   never raw hex values. Every text colour meets WCAG AA on its background. */
+
+:root {
+  /* Ink and paper: dark ink on a cream page, white sheets for documents and inputs. */
+  --color-ink: #231a1c;
+  --color-ink-muted: #625759;
+  --color-canvas: #f8f4ec;
+  --color-paper: #ffffff;
+  --color-surface: #f1eadc;
+  --color-line: #e4d9c6;
+  --color-line-strong: #cdbd9f;
+
+  /* Maroon: brand, primary actions, headings, focus; also the Wajib stamp. */
+  --color-primary: #6e1a26;
+  --color-primary-strong: #4e111b;
+  --color-primary-deep: #3a0c14;
+  --color-on-primary: #ffffff;
+  --color-on-primary-muted: #eadfd0;
+
+  /* Gold: ornaments only (rules, dividers, illustration, icons on maroon). Never carries meaning. */
+  --color-accent: #a8823a;
+  --color-accent-strong: #7d5f22;
+  --color-accent-on-primary: #e2c37a;
+
+  --status-wajib: #6e1a26;
+  --status-wajib-tint: #f5e6e8;
+  --status-tidak: #256641;
+  --status-tidak-tint: #e3f1e8;
+  --status-belum: #874f00;
+  --status-belum-tint: #faebd3;
+  --status-error: #b42318;
+  --status-error-tint: #feeceb;
+
+  --font-sans: "Plus Jakarta Sans Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+
+  --text-xs: 0.8125rem;
+  --leading-xs: 1.125rem;
+  --text-sm: 0.875rem;
+  --leading-sm: 1.25rem;
+  --text-base: 1rem;
+  --leading-base: 1.5625rem;
+  --text-lg: 1.125rem;
+  --leading-lg: 1.6875rem;
+  --text-xl: 1.375rem;
+  --leading-xl: 1.875rem;
+  --text-2xl: 1.75rem;
+  --leading-2xl: 2.25rem;
+  --text-3xl: 2.25rem;
+  --leading-3xl: 2.75rem;
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --leading-display: 1.05;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --radius-stamp: 3px;
+  --radius-control: 6px;
+  --radius-panel: 10px;
+
+  /* Sheets sit on the page like paper on a desk; dialogs and the mobile bar float. */
+  --shadow-sheet: 0 1px 2px rgb(35 26 28 / 0.06), 0 12px 32px rgb(58 12 20 / 0.08);
+  --shadow-raised: 0 4px 16px rgb(35 26 28 / 0.14);
+  --focus-ring: 2px solid var(--color-primary);
+
+  --content-max: 1200px;
+  --reading-max: 820px;
+
+  /* Documentation only: @media rules use the literal values 640px and 960px. */
+  --bp-sm: 640px;
+  --bp-lg: 960px;
+}

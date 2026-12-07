@@ -47,11 +47,12 @@ Response `200`:
 {
   "status": "ok",
   "versi_kb": "2026-11-30",
-  "jumlah_fakta": 119
+  "jumlah_fakta": 151,
+  "mode_aturan": "aktif"
 }
 ```
 
-`versi_kb` is the date of the last knowledge base change, taken from a `meta/2` fact.
+`versi_kb` is the date of the last knowledge base change, taken from a `meta(versi_kb, Tanggal)` fact, or `null` while the knowledge base has no such fact. `jumlah_fakta` counts the fact groups of DATABASE.md ("Size"). `mode_aturan` is `"aktif"` when the rules in `kb/rules/` are loaded, and `"stub"` when they are not: in stub mode `POST /api/evaluasi` and `POST /api/bandingkan` answer with the example in this document (stored in `server/stub/evaluasi.json`), so the frontend can be built before the rules are merged. The reference endpoints always read the real knowledge base.
 
 ---
 
@@ -300,14 +301,14 @@ The example shows five of the fifteen documents; `ringkasan` counts all fifteen.
 | --- | --- |
 | `skala.usaha` | Scale from capital, used for risk; `null` when `modal` is unknown |
 | `skala.kemudahan` | Scale from annual sales, used for halal; `null` when `omzet` is unknown |
-| `kegiatan[].status` | `tercantum` (has a Lampiran I row), `tidak_tercantum` (no row for this scale), or `perlu_pilihan` (split code, no choice yet) |
+| `kegiatan[].status` | `tercantum` (has a Lampiran I row), `tidak_tercantum` (no row for this scale), `perlu_pilihan` (split code, no choice yet), or `skala_belum_diketahui` (capital unknown, so the row cannot be looked up) |
 | `kegiatan[].risiko` | Risk level, or `null` unless `status` is `tercantum` |
 | `kegiatan[].mulai_operasi` | When the business may start operating, for that activity's risk level |
 | `dokumen[]` | Every document in scope, always; sorted by category, then by `wajib`, `belum_dapat_ditentukan`, `tidak_wajib` |
 | `dokumen[].status` | `wajib`, `tidak_wajib`, or `belum_dapat_ditentukan` |
 | `dokumen[].alasan` | For `wajib`: every reason that requires the document, one per activity or rule. For `tidak_wajib`: the exception or `tidak_ada_aturan_pemicu`. For `belum_dapat_ditentukan`: the blocking reason when it is not missing data, such as `kombinasi_tidak_tercantum` |
 | `dokumen[].alasan[].jenis` | `via_risiko`, `pb_umku`, `pb_umku_bersyarat`, `persyaratan_dasar`, `halal`, `pengecualian`, `belum_berlaku`, `tidak_ada_aturan_pemicu`, `kombinasi_tidak_tercantum`, `perlu_pilihan_kbli` |
-| `dokumen[].info_kurang` | What the user must fill in before the document can be decided; empty unless the status is `belum_dapat_ditentukan` |
+| `dokumen[].info_kurang` | What the user must fill in before the document can be decided; empty unless the status is `belum_dapat_ditentukan`. `atribut` is a question attribute, `kegiatan`, `skala` (capital), `skala_kemudahan` (annual sales), or `pilih_kbli`. `sumber` is the article that makes the item matter, or `null` when no single article applies |
 | `dokumen[].catatan` | Notes that are not reasons, such as Pasal 234 ayat (2) for low-risk UMK (NIB also counts as the halal statement) |
 
 ---
@@ -345,7 +346,9 @@ Each side follows the `POST /api/evaluasi` request format and is validated the s
 }
 ```
 
-`perubahan` is empty when nothing changed.
+`perubahan` is empty when nothing changed. When both profiles have the same `tanggal_periksa`, the rules explain each change (`bandingkan/3`). When the dates differ, every change is attributed to the date: `"Tanggal pemeriksaan berubah dari 2024-01-01 ke 2026-11-30"`.
+
+Validation errors name the side in `field`, for example `"sesudah.modal"`.
 
 ## Errors
 
@@ -378,7 +381,7 @@ Missing information is **not** an error. A profile with no capital, no sales, an
 
 ## TypeScript types
 
-`web/src/api/types.ts` mirrors this document. The core types:
+`web/src/api/types.ts` mirrors this document; it also has the reference-data, result, and compare types. The core types:
 
 ```ts
 export type Status = "wajib" | "tidak_wajib" | "belum_dapat_ditentukan";
@@ -388,6 +391,7 @@ export type YaTidak = "ya" | "tidak" | null;
 
 export interface Sumber { id: string; dokumen: string; pasal: string }
 export interface Langkah { teks: string; sumber: Sumber }
+export interface InfoKurang { atribut: string; teks: string; sumber: Sumber | null }
 
 export interface ProfilUsaha {
   kegiatan: { versi: "kbli2020" | "kbli2025"; kode: string }[];
@@ -404,7 +408,7 @@ export interface HasilDokumen {
   kategori: "pb_berbasis_risiko" | "persyaratan_dasar" | "pb_umku" | "halal";
   status: Status;
   alasan: { jenis: string; kegiatan: string | null; langkah: Langkah[] }[];
-  info_kurang: { atribut: string; teks: string; sumber: Sumber }[];
+  info_kurang: InfoKurang[];
   catatan: string[];
 }
 

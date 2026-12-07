@@ -1,0 +1,39 @@
+.chains {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.judul {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 700;
+}
+
+.kegiatan {
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.langkah {
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.langkah li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kosong {
+  color: var(--color-ink-muted);
+}

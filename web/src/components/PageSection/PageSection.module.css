@@ -1,0 +1,57 @@
+.band {
+  padding: var(--space-8) 0;
+  scroll-margin-top: var(--space-4);
+}
+
+.canvas {
+  background: var(--color-canvas);
+}
+
+.paper {
+  background: var(--color-paper);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.inner {
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.reading {
+  max-width: calc(var(--reading-max) + 2 * var(--space-5));
+}
+
+.wide {
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
+}
+
+.kepala {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-accent-strong);
+}
+
+.judul {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-3xl);
+  font-weight: 600;
+}
+
+.intro {
+  max-width: 62ch;
+  color: var(--color-ink-muted);
+}

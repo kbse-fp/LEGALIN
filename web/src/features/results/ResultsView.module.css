@@ -1,0 +1,341 @@
+.hasil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ------------------------------------------- the certificate-style summary */
+
+.berkas {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  outline: 1px solid var(--color-line);
+  outline-offset: -8px;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-sheet);
+}
+
+@media (min-width: 640px) {
+  .berkas {
+    padding: var(--space-7) var(--space-7);
+  }
+}
+
+/* Gold corner brackets, like the frame of a certificate. */
+.sudut {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: var(--color-accent);
+  border-style: solid;
+  border-width: 0;
+}
+
+.kiriAtas {
+  top: 14px;
+  left: 14px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.kananAtas {
+  top: 14px;
+  right: 14px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.kiriBawah {
+  bottom: 14px;
+  left: 14px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.kananBawah {
+  bottom: 14px;
+  right: 14px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.watermark {
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 280px;
+  height: 280px;
+  color: var(--color-primary);
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.berkasKepala {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.segel {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-accent-on-primary);
+  box-shadow:
+    inset 0 0 0 3px var(--color-primary),
+    inset 0 0 0 4px var(--color-accent-on-primary);
+}
+
+.judulBlok {
+  display: flex;
+  flex-direction: column;
+}
+
+.judul {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
+  font-weight: 600;
+}
+
+.tanggal {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+.aksi {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .berkasKepala {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .aksi {
+    grid-column: auto;
+  }
+}
+
+.angka {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.angka li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-control);
+  border-top: 3px solid currentColor;
+  text-align: center;
+}
+
+.angka_wajib {
+  color: var(--status-wajib);
+  background: var(--status-wajib-tint);
+}
+
+.angka_tidak_wajib {
+  color: var(--status-tidak);
+  background: var(--status-tidak-tint);
+}
+
+.angka_belum_dapat_ditentukan {
+  color: var(--status-belum);
+  background: var(--status-belum-tint);
+}
+
+.angkaNilai {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-3xl);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.angkaLabel {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+}
+
+.fakta {
+  margin: 0;
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--color-line-strong);
+}
+
+@media (min-width: 640px) {
+  .fakta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lebar {
+    grid-column: 1 / -1;
+  }
+}
+
+.fakta dt {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-strong);
+}
+
+.fakta dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nilai {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 650;
+  color: var(--color-primary);
+  text-transform: capitalize;
+}
+
+.nilaiKegiatan {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.kode {
+  font-variant-numeric: tabular-nums;
+}
+
+.mulai {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
+}
+
+/* ------------------------------------------------------------- documents */
+
+.dokumen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-sheet);
+}
+
+@media (min-width: 640px) {
+  .dokumen {
+    padding: var(--space-6);
+  }
+}
+
+.saring {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--color-canvas);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.chipJumlah {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  line-height: 20px;
+  text-align: center;
+}
+
+.chip[aria-pressed="true"] .chipJumlah {
+  background: rgb(255 255 255 / 0.2);
+  color: var(--color-on-primary);
+}
+
+.kelompok {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.kelompokJudul {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 650;
+  color: var(--color-primary);
+}
+
+.kelompokJumlah {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.ledger {
+  list-style: none;
+  padding: 0;
+}
