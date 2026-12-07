@@ -1,10 +1,10 @@
-/* A square-cornered tag: interface sans, one drawn mark, three levels of emphasis. */
+/* A square-cornered tag: interface sans, one square mark, three levels of emphasis. */
 .stamp {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-height: 28px;
-  padding: 4px 10px 4px 7px;
+  padding: 4px 10px 4px 9px;
   border: 1px solid transparent;
   border-radius: var(--radius-stamp);
   font-family: var(--font-sans);
@@ -15,25 +15,27 @@
   white-space: nowrap;
 }
 
+/* The mark: a 9 px sharp square in the text colour, full, half, or empty. */
 .tanda {
   flex: none;
-  width: 15px;
-  height: 15px;
+  width: 9px;
+  height: 9px;
+}
+
+.bingkai {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.isi {
+  fill: currentColor;
 }
 
 /* Wajib: solid coffee, white text and mark. The one stamp that should stand out. */
 .wajib {
   background: var(--status-wajib);
   color: var(--color-on-primary);
-}
-
-.wajib .kotak {
-  fill: rgb(255 255 255 / 0.18);
-  stroke: none;
-}
-
-.wajib .garis {
-  stroke: var(--color-on-primary);
 }
 
 /* Belum dapat ditentukan: warm amber tint, amber text. Asks for attention, calmly. */
@@ -43,29 +45,9 @@
   color: var(--status-belum);
 }
 
-.belum .kotak {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-}
-
-.belum .isi {
-  fill: currentColor;
-}
-
 /* Tidak wajib: quiet grey on a pale tint, so it stays legible on dark bands too. */
 .tidak {
   background: var(--status-tidak-tint);
   border-color: var(--color-line-strong);
   color: var(--status-tidak);
-}
-
-.tidak .kotak {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-}
-
-.tidak .garis {
-  stroke: currentColor;
 }

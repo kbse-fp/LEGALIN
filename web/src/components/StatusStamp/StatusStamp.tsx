@@ -6,44 +6,20 @@ export interface StatusStampProps {
   status: Status;
 }
 
-/** The mark before the word: a tick, three dots, or a dash in a small square. Decorative. */
+/** The mark before the word: a small square, full, half, or empty. Decorative. */
 function Tanda({ jenis }: { jenis: StatusLook["tanda"] }) {
   return (
-    <svg className={styles.tanda} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3" className={styles.kotak} />
-      {jenis === "centang" && (
-        <path
-          d="M4.4 8.3 6.9 10.8 11.7 5.4"
-          fill="none"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={styles.garis}
-        />
-      )}
-      {jenis === "titik" && (
-        <g className={styles.isi}>
-          <circle cx="4.8" cy="8" r="1.15" />
-          <circle cx="8" cy="8" r="1.15" />
-          <circle cx="11.2" cy="8" r="1.15" />
-        </g>
-      )}
-      {jenis === "strip" && (
-        <path
-          d="M4.6 8h6.8"
-          fill="none"
-          strokeWidth="1.9"
-          strokeLinecap="round"
-          className={styles.garis}
-        />
-      )}
+    <svg className={styles.tanda} viewBox="0 0 10 10" aria-hidden="true" focusable="false">
+      <rect x="0.6" y="0.6" width="8.8" height="8.8" className={styles.bingkai} />
+      {jenis === "penuh" && <rect x="0" y="0" width="10" height="10" className={styles.isi} />}
+      {jenis === "separuh" && <rect x="0" y="0" width="5" height="10" className={styles.isi} />}
     </svg>
   );
 }
 
 /**
  * The status stamp (docs/DESIGN_SYSTEM.md, "Status stamp"): a square-cornered
- * tag in the interface sans, with a drawn mark. Wajib is solid coffee so it
+ * tag in the interface sans, with a square mark (full, half, empty). Wajib is solid coffee so it
  * stands out; Belum dapat ditentukan is a warm tint; Tidak wajib is a quiet
  * outline, so the eye passes over it.
  */
