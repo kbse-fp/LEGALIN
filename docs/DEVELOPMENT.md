@@ -12,7 +12,7 @@ How to change LEGALIN without breaking it. This guide gives a recipe for each co
 
 ```bash
 make web-install     # frontend dependencies, exact versions (npm ci)
-make test            # Prolog: KB integrity + API
+make test            # Prolog: KB integrity, rules, API
 make test-web        # frontend tests
 make lint            # ESLint + Prettier
 ```
@@ -82,6 +82,7 @@ Change, in the same branch: `docs/API.md`, `server/`, `web/src/api/types.ts`, th
 | Suite | File | What it guards |
 | --- | --- | --- |
 | KB integrity | `tests/test_kb_integrity.pl` | Constraints C1 to C14 on the facts |
+| Rules | `tests/test_rules.pl` | Regression cases for the reasoning rules: steadfast `status/4`, halal and shared-building per activity, explanation sources and wording |
 | Competency questions | `tests/cq_queries.pl` | One query per CQ (owner B) |
 | API | `tests/test_api.pl` | Routing, validation, error codes, response shapes, and (with rules loaded) the API.md example |
 | Frontend | `web/src/**/*.test.ts(x)` | Components, form state, client error handling, the main flows with mock data |
