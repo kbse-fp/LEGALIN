@@ -3,4 +3,5 @@ export { CheckPage } from "./CheckPage";
 export type { CheckPageProps } from "./CheckPage";
 export { ComparePage } from "./ComparePage";
 export type { ComparePageProps } from "./ComparePage";
-export { HomeHero, HomePage } from "./HomePage";
+export { HomePage } from "./HomePage";
+export type { HomePageProps } from "./HomePage";

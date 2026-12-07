@@ -2,6 +2,8 @@
    compare page, the missing-information panel, and the profile state. */
 export { LengkapiData } from "./LengkapiData";
 export type { LengkapiDataProps } from "./LengkapiData";
+export { MulaiCepat } from "./MulaiCepat";
+export type { MulaiCepatProps } from "./MulaiCepat";
 export { ProfileForm } from "./ProfileForm";
 export type { ProfileFormProps } from "./ProfileForm";
 export { ReferensiGate } from "./ReferensiGate";
