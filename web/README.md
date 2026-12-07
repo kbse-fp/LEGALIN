@@ -52,11 +52,11 @@ web/
 │   │   ├── errors.ts       #   ApiError (message ready to show)
 │   │   └── mock/           #   example data for dev:mock and tests
 │   ├── components/         # shared components from DESIGN_SYSTEM.md, one folder each:
-│   │                       #   AppShell (masthead, footer), Button, Callout, Field,
-│   │                       #   MoneyInput, PageHeader, PageSection, StatusStamp,
-│   │                       #   Stepper, TriStateQuestion
+│   │                       #   AppShell (header, column footer), Band, BingkaiAplikasi,
+│   │                       #   Button, Callout, Field, MoneyInput, PageHeader,
+│   │                       #   StatusStamp, Stepper, TriStateQuestion
 │   ├── features/           # one folder per screen area, each with an index.ts
-│   │   ├── intro/          #   home page: opening text and the numbered sections
+│   │   ├── intro/          #   home page bands: opening, how it works, statuses, coverage, basis
 │   │   ├── profile/        #   Wizard (steps/), MulaiCepat, RingkasanProfil, ProfileForm, LengkapiData, state
 │   │   ├── results/        #   result sheet, status filter, ledger, reasons, infoKurang.ts
 │   │   └── compare/        #   two profiles side by side and the change list
