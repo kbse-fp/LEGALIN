@@ -1,17 +1,18 @@
 # Design System
 
-LEGALIN's users are owners of warung, kafe, catering, and bakery businesses who want a straight answer to "which permits do I need?" Most will use a phone, and few know the regulations. The interface borrows from the thing they already know from permit offices: a stamped document. Each permit gets a status stamp, and the reasons behind it read like the margin notes of a careful clerk, citing the exact article.
+LEGALIN's users are owners of warung, kafe, catering, and bakery businesses who want a straight answer to "which permits do I need?" Most will use a phone, and few know the regulations.
 
-The look is that of a law faculty or a court: deep maroon and gold, large serif titles, a classical columned facade and the scales of justice drawn in gold lines, and results presented like a certificate on cream paper. The stamp stays the one element that carries the answer; everything around it frames it.
+The look is warm and quiet, like a good coffee house: espresso and cream, large light headlines, generous space, and the product itself as the picture. Pages are built from full-width **bands** that alternate in tone (espresso, white, cream); bands, not rules or boxes, separate one part of a page from the next. The one memorable element is the status stamp, pressed like ink beside each document.
 
 ## Principles
 
 1. **One thing at a time.** The profile is asked in short steps with a progress bar, not as one long form. Each step has one question as its title.
-2. **The answer comes first.** The results open with the counts and the documents. Explanations are one tap away, never in the way.
-3. **Unknown is an honest answer.** Every yes/no question offers "Belum tahu". "Belum dapat ditentukan" is a normal status with a clear next step: the missing data is asked once, in one panel, right above the documents.
-4. **Every claim shows its source.** A status without a citation is a bug. Citations use the serif face so they read as quoted law.
-5. **Colour carries meaning; gold only decorates.** The three status colours and the error colour are the only colours that carry information. Maroon is the brand and the primary action. Gold appears only as ornament (illustration, rules, dividers, icons on maroon) and never as the only sign of anything.
-6. **Plain Indonesian.** The interface speaks to the owner, not to a lawyer. Questions use short everyday wording; the full legal wording is one tap away under "Selengkapnya".
+2. **Show the product; let pictures set the mood, not explain.** Product pictures on the home page are real LEGALIN components in an app frame. Two darkened photos (warm light, golden bokeh) sit behind dark bands, and three public-domain legal engravings (quill, scales, scroll) mark the home page steps. Nothing else: no coffee imagery, icon circles, or ornaments. Every image is listed with its licence in `web/ASSETS.md`.
+3. **Tone separates, not boxes.** A part of a page is a band of one tone. Inside a band, content is arranged with space and type; a white card is used only where the user works (the step, the result, the start box).
+4. **The answer comes first.** The result opens with the counts and the documents. Explanations are one tap away.
+5. **Unknown is an honest answer.** Every yes/no question offers "Belum tahu". "Belum dapat ditentukan" is a normal status with a clear next step: the missing data is asked once, in one panel, right above the documents.
+6. **Every claim shows its source.** A status without a citation is a bug. Citations use the serif face so they read as quoted law.
+7. **Plain Indonesian.** Questions use short everyday wording; the full legal wording is one tap away under "Selengkapnya".
 
 ## Language
 
@@ -21,140 +22,120 @@ The interface is in Bahasa Indonesia. This document is in English for the team, 
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--color-ink` | `#231A1C` | Body text |
-| `--color-ink-muted` | `#625759` | Secondary text, hints, metadata |
-| `--color-canvas` | `#F8F4EC` | Page background (cream paper) |
-| `--color-paper` | `#FFFFFF` | Sheets, cards, inputs, alternate page bands |
-| `--color-surface` | `#F1EADC` | Quiet panels, count badges |
-| `--color-line` | `#E4D9C6` | Borders and dividers |
-| `--color-line-strong` | `#CDBD9F` | Stronger dividers, unfinished steps |
-| `--color-primary` | `#6E1A26` | Maroon: headings, primary buttons, links, focus ring; also the Wajib stamp |
-| `--color-primary-strong` | `#4E111B` | Primary button hover and pressed |
-| `--color-primary-deep` | `#3A0C14` | Header, top of the hero gradient, footer |
-| `--color-on-primary` | `#FFFFFF` | Text on maroon |
-| `--color-on-primary-muted` | `#EADFD0` | Secondary text on maroon |
-| `--color-accent` | `#A8823A` | Gold ornaments on cream: sheet rules, dividers, finished steps |
-| `--color-accent-strong` | `#7D5F22` | Gold text on cream (eyebrows, numbering) |
-| `--color-accent-on-primary` | `#E2C37A` | Gold on maroon: illustration, logo mark, hero figures, the gold button |
+| `--color-espresso` | `#17110E` | Dark bands, header, footer, page headers |
+| `--color-roast` | `#2A1E18` | Tiles on espresso, the app frame chrome |
+| `--color-on-dark` | `#FFFFFF` | Text on espresso |
+| `--color-on-dark-muted` | `#A8968A` | Secondary text on espresso |
+| `--color-latte` | `#D8C3A5` | Eyebrows and links on espresso |
+| `--color-canvas` | `#F4EEE6` | Cream bands and the page behind cards |
+| `--color-paper` | `#FFFFFF` | White bands, cards, inputs |
+| `--color-surface` | `#EBE3D8` | Hover, light app frame chrome |
+| `--color-ink` | `#1C1512` | Text on light surfaces |
+| `--color-ink-muted` | `#5E534C` | Secondary text, hints |
+| `--color-line` | `#DDD3C6` | Rules between rows |
+| `--color-line-strong` | `#8E8378` | Rules that must be seen |
+| `--color-primary` | `#6B4226` | Coffee: primary buttons, links, focus, eyebrows on light; also the Wajib stamp |
+| `--color-primary-strong` | `#4E2F1B` | Primary button hover |
+| `--color-accent` | `#C9965F` | Caramel: the glow, small highlights on espresso |
 
-Maroon is the brand colour, after the colours of law faculties and court seals. Every text colour meets WCAG AA (4.5:1) on the backgrounds it is used on; gold ornaments meet 3:1 against the cream page.
+**The one gradient** (`--glow-coffee`) is a warm caramel light rising from the bottom of an espresso band. It is used on the home opening, the closing band, and page headers, nowhere else.
+
+Every text colour meets WCAG AA (4.5:1) on the backgrounds it is used on.
 
 ### Status colours
 
 | Status | Text and border | Tint background | Mark |
 | --- | --- | --- | --- |
-| Wajib | `#6E1A26` | `#F5E6E8` | Filled seal (a dot inside a ring) |
-| Tidak wajib | `#256641` | `#E3F1E8` | Empty ring |
-| Belum dapat ditentukan | `#874F00` | `#FAEBD3` | Broken (dashed) ring |
-| Error (input and API errors only) | `#B42318` | `#FEECEB` | `CircleAlert` |
+| Wajib | white on `#6B4226` (solid) | — | Full square |
+| Tidak wajib | `#4F4A45` | `#ECE8E2` | Empty square |
+| Belum dapat ditentukan | `#7A4F00` | `#F6EBD3` | Half-filled square |
+| Error (input and API errors only) | `#A3261E` | `#F8E6E4` | `CircleAlert` |
 
-Every text colour above meets WCAG AA contrast (at least 4.5:1) on both white and its own tint. Status is never shown by colour alone: the stamp always carries the word, and the three marks differ in shape.
-
-A required document is not a problem; it is an instruction, so it uses the brand maroon. Errors use a brighter red and always come with the `CircleAlert` icon and a sentence, so they are never confused with Wajib.
+Every text colour above meets WCAG AA contrast on its background (white on coffee 8.6:1). Status is never shown by colour alone: the stamp always carries the word, and the three marks differ in how much of the square is filled.
 
 ## Typography
 
 | Role | Typeface | Why |
 | --- | --- | --- |
-| Interface and body text | Plus Jakarta Sans (variable) | Designed for Jakarta's city identity; clear at small sizes and handles long Indonesian words well |
-| Headings, the brand name, figures, regulation citations, and quoted rule text | Source Serif 4 (variable) | Gives titles and citations the register of a legal document and separates "what the rule says" from interface text |
+| Headlines, interface, and body | Plus Jakarta Sans (variable) | Headlines are set large, at weight 400, with tight tracking (−0.035em to −0.045em); this carries the premium feel |
+| Regulation citations, stamps, quoted rule text, figures in the result | Source Serif 4 (variable) | Separates "what the rule says" from interface text |
 
 Both are self-hosted through Fontsource, so the app works offline during the demo.
 
-Fallback stacks:
-
-```css
---font-sans: "Plus Jakarta Sans Variable", "Segoe UI", Roboto, Arial, sans-serif;
---font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
-```
-
 ### Type scale
-
-Base size 16 px, ratio about 1.25.
 
 | Token | Size / line height | Weight | Use |
 | --- | --- | --- | --- |
-| `--text-xs` | 13 / 18 px | 500 | Stamp label, eyebrows, metadata |
+| `--text-xs` | 13 / 18 px | 700 | Eyebrows and buttons (capitals, letter-spaced), labels |
 | `--text-sm` | 14 / 20 px | 400 | Hints, citations, captions |
-| `--text-base` | 16 / 25 px | 400 | Body, inputs, buttons |
-| `--text-lg` | 18 / 27 px | 600 | Card titles, group headings |
-| `--text-xl` | 22 / 30 px | 700 | Scale values |
-| `--text-2xl` | 28 / 36 px | 600 | Step titles, result title, hero figures |
-| `--text-3xl` | 36 / 44 px | 600 | Section titles, summary numbers |
-| `--text-display` | 40 to 76 px (fluid) / 1.05 | 600 | Hero title only |
+| `--text-base` | 16 / 25 px | 400 | Body, inputs |
+| `--text-lg` | 18 / 27 px | 400 | Intros and leads |
+| `--text-xl` | 22 / 30 px | 400–500 | Tile titles, group headings |
+| `--text-2xl` | 28 / 36 px | 400 | Sub-headings |
+| `--text-3xl` | 32 to 44 px (fluid) / 1.12 | 400 | Band titles, step titles, the result title |
+| `--text-display` | 44 to 84 px (fluid) / 1.02 | 400 | The home page headline only |
 
 Rules:
 
-- Sentence case for headings, buttons, labels, and stamps.
-- Eyebrow lines above section titles ("CARA KERJA", "PEMERIKSAAN") are the one exception: short, capitals, letter-spaced 0.12 to 0.14em, in gold. They decorate; the title below says the same thing in sentence case.
-- Body text stays under 70 characters per line. Serif citations get a line height of 1.6.
-- Numbers in the ledger and in money fields use `font-variant-numeric: tabular-nums` so amounts line up.
+- Headlines are sentence case and end with a full stop when they are a statement ("Tiga status, tanpa tebakan.").
+- Eyebrows, buttons, and navigation are small capitals with 0.08–0.1em letter-spacing. Everything else is sentence case.
+- Body text stays under 70 characters per line.
+- Numbers in the ledger, the counts, and money fields use tabular figures.
 
-## Spacing, radius, and borders
+## Spacing, radius, and depth
 
-Spacing uses a 4 px base.
-
-| Token | Value |
-| --- | --- |
-| `--space-1` | 4 px |
-| `--space-2` | 8 px |
-| `--space-3` | 12 px |
-| `--space-4` | 16 px |
-| `--space-5` | 24 px |
-| `--space-6` | 32 px |
-| `--space-7` | 48 px |
-| `--space-8` | 64 px |
-| `--space-9` | 96 px |
-
-Radius follows hierarchy instead of one value everywhere:
+Spacing uses a 4 px base, from `--space-1` (4 px) to `--space-10` (128 px). Bands use 64 px of vertical padding on small screens and 128 px from 960 px up.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--radius-stamp` | 3 px | Status stamps; close to square, like a rubber stamp |
-| `--radius-control` | 6 px | Inputs, buttons, segmented controls |
-| `--radius-panel` | 10 px | Sheets and cards |
+| `--radius-stamp` | 2 px | Status stamps |
+| `--radius-control` | 2 px | Buttons, inputs: square, like the reference |
+| `--radius-panel` | 8 px | Cards and tiles |
+| `--radius-frame` | 12 px | The app frame |
 
-Structure comes from 1 px `--color-line` borders and spacing. Sheets (the step sheet, the result certificate, the document list) sit on the page with a soft `--shadow-sheet`; the step sheet has a 3 px gold top rule. Dialogs and the mobile sticky action bar use the stronger `--shadow-raised`. Rows inside a sheet never have shadows.
+Depth: white cards on cream have a very soft shadow and no border. The app frame on espresso has a deep shadow (`--shadow-frame`). Tiles on espresso are a lighter tone (roast) with no border and no shadow. Nothing else has a shadow.
 
 ## Layout
 
-LEGALIN has three pages, reached from the header and by URL hash so the browser's back button works: **Beranda** (`#/`), **Pemeriksaan** (`#/periksa`), and **Bandingkan** (`#/bandingkan`). The profile and the result survive moving between pages.
+Three pages, reached from the header and by URL hash so the browser's back button works: **Beranda** (`#/`), **Pemeriksaan** (`#/periksa`), and **Bandingkan** (`#/bandingkan`). The profile and the result survive moving between pages. Content is at most 1200 px wide.
 
-**Beranda** is a column of full-width bands, alternating white and cream, each with a centred eyebrow, serif title, and gold ornament:
+**Header** (all pages): espresso, the letter-spaced wordmark "LEGALIN" on the left, the pages in small capitals, and a white "Mulai pemeriksaan" button on the right (hidden on Pemeriksaan itself).
 
-1. Header: deep maroon bar with the logo (a link home) and the three pages.
-2. Hero: maroon gradient with the gold line illustration, centred title, lead, "Mulai pemeriksaan" and "Bandingkan dua profil", and a strip of figures.
-3. Cara kerja (white): three cards with Roman numerals.
-4. Tiga status (cream): one card per status with its stamp and meaning.
-5. Cakupan (white): the four document groups, with their documents as small labels.
-6. Dasar hukum (cream): the regulations as cards.
-7. Ajakan (maroon): "Siap memeriksa usaha Anda?" and the button into the check.
-8. Footer: deep maroon, with the disclaimer.
+**Beranda**, top to bottom:
 
-**Pemeriksaan** and **Bandingkan** open with a short page header (breadcrumb, title, one-line lead) instead of the hero, then their work area, at most 1120 px wide.
+| Band | Tone | Content |
+| --- | --- | --- |
+| Opening | espresso photo (warm light) + glow | Eyebrow, centred display headline, lead, the real basis ("Disusun dari 151 fakta peraturan…", from `GET /api/health`), a white and an outline button, then the app frame showing a real result |
+| Langkah | espresso photo (golden bokeh) | Centred serif title "Tiga langkah, *satu jawaban.*", then three staggered step cards |
+| Cara kerja | white | Split header ("Di dalam pemeriksaan"; title left, intro and button right), then two light app frames (the yes/no question, the reason chain) with captions |
+| Tiga status | espresso | Split header, then three roast tiles, each a stamp, a short title, and a line |
+| Cakupan | cream | Split header, then four numbered text columns (01–04), no boxes |
+| Dasar hukum | white | Title left, the five regulations as a numbered list (01–05) right |
+| Mulai | espresso + glow | Centred title and intro, then the white start box |
+
+**Pemeriksaan** and **Bandingkan** open with the page header (an espresso band with the glow, breadcrumb, large light title, lead), then the work on cream:
 
 ```
 Pemeriksaan, while answering (960 px and wider)
-┌──────────────────────────────────────────────────────────┐
-│ ⚖ LEGALIN               Beranda  Pemeriksaan  Bandingkan │
-├──────────────────────────────────────────────────────────┤
-│ Beranda › Pemeriksaan                          ⚖         │ page header
-│ Pemeriksaan kewajiban perizinan                          │
-├──────────────────────────────────────────────────────────┤
-│        ✓ Kegiatan ── ② Skala usaha ── ③ ── ④ Hasil       │
-│ ┌──────────── step sheet ───────────┐ ┌── Ringkasan ──┐  │
-│ │ Langkah 2 dari 4                  │ │ Kegiatan  Ubah│  │
-│ │ Seberapa besar usaha Anda?        │ │ 56303 Kafe    │  │
-│ │ [Rp 200.000.000            ]      │ │ Skala     Ubah│  │
-│ │ [Rp 600.000.000            ]      │ │ Pertanyaan    │  │
-│ │ [← Kembali]          [Lanjut →]   │ │ ▓▓░░ 2 dari 4 │  │
-│ └───────────────────────────────────┘ └───────────────┘  │
-└──────────────────────────────────────────────────────────┘
+███████████████████████████████████████████████████████████████████  espresso
+ BERANDA › PEMERIKSAAN
+ Pemeriksaan kewajiban perizinan
+ Lead …
+───────────────────────────────────────────────────────────────────  cream
+ ▬▬▬▬▬▬▬▬ ▬▬▬▬▬▬▬▬ ──────── ────────
+ Langkah 1 ✓  Langkah 2  Langkah 3  Langkah 4
+ ┌ white card ─────────────────────────┐   Ringkasan jawaban
+ │ LANGKAH 2 DARI 4                    │   Kegiatan            Ubah
+ │ Seberapa besar usaha Anda?          │   Skala usaha         Ubah
+ │ [Rp 200.000.000               ]     │   Pertanyaan          Ubah
+ │ [← KEMBALI]           [LANJUT →]    │
+ └─────────────────────────────────────┘
+███████████████████████████████████████████████████████████████████  footer
 ```
 
-The step sheet takes the remaining width and the answers summary is 320 px, sticky. On the result step the summary goes away and the result takes up to 960 px, centred.
+On the result step the summary goes away and the result takes the full width.
 
-**Mobile (below 640 px):** one column. The answers summary is hidden below 960 px (the stepper is enough); "Kembali" and "Lanjut" stay in a sticky bar at the bottom of the step sheet; ledger rows put the stamp under the document name.
+**Mobile (below 640 px):** one column; bands keep their tones; the answers summary is hidden below 960 px; "Kembali" and "Lanjut" stay in a sticky bar at the bottom of the step card. The result lays itself out for its own width (container queries), so the two results side by side on Bandingkan stack their rows instead of squeezing them.
 
 The ledger groups documents by category, in this order: Perizinan berusaha, Persyaratan dasar, Perizinan pendukung (PB UMKU), Sertifikat halal. Within each group, Wajib rows come first, then Belum dapat ditentukan, then Tidak wajib. Rows are numbered 01, 02, … down the whole list.
 
@@ -162,77 +143,86 @@ The ledger groups documents by category, in this order: Perizinan berusaha, Pers
 
 ### Status stamp
 
-The signature element. It looks like an ink impression from a rubber stamp, not a software badge.
+A square-cornered tag in the interface sans, with three levels of emphasis so the eye goes to what matters.
 
 | Property | Value |
 | --- | --- |
-| Frame | 2 px solid border in the ink colour (`::before`), with a 1 px hairline 4 px inside it (`::after`, 50% opacity), radius 2 px |
-| Text | Source Serif 4, `--text-sm`, weight 700, `font-variant-caps: all-small-caps`, letter-spacing 0.09em. The text stays sentence case in the markup; the small capitals are only how it is drawn |
-| Mark | An 11 px drawn mark before the word (see "Status colours"): filled seal, empty ring, or broken ring. No icon library |
-| Ink | The frame, hairline, and tint wash are masked by a faint fractal-noise grain (alpha about 0.55 to 1) so they read as pressed ink. The word and the mark are not masked |
-| Accessibility | Rendered as text; the mark is `aria-hidden`. The grain touches only the frame and wash, so the text keeps its full AA contrast on the tint |
+| Shape | 28 px tall, padding 4 px 10 px 4 px 9 px, radius 2 px (square, like the buttons) |
+| Text | Plus Jakarta Sans, `--text-sm`, weight 600, sentence case: "Wajib", "Belum dapat ditentukan", "Tidak wajib" |
+| Mark | A 9 px sharp square in the text colour before the word, filled to show how settled the obligation is: full (Wajib), half (Belum dapat ditentukan), empty (Tidak wajib). No ticks or icon library |
+| Wajib | Solid coffee with white text and mark: the one status that should stand out |
+| Belum dapat ditentukan | Amber tint, amber text, a thin amber border |
+| Tidak wajib | Pale grey tint, grey text, a grey border: legible on light and espresso, but quiet |
+| Accessibility | Rendered as text; the mark is `aria-hidden`; status is never carried by colour alone |
 
-Stamps are not rotated: in a ledger, tilted stamps would look careless.
+Stamps are not rotated or textured.
 
-### Header and views
+### Band
 
-Deep maroon bar. Left: a round logo mark (lucide `Scale` in gold, with a double ring) and "LEGALIN" in the serif, letter-spaced, with a one-line tagline. Right: the views as buttons; the current one has `aria-current="page"` and a gold underline. A "Langsung ke isi halaman" skip link appears on keyboard focus.
+A full-width part of a page in one tone (`light`, `cream`, `dark`, `black`), optionally with the coffee glow. Its header is either **split** (eyebrow and title on the left; intro and an action on the right, from 960 px) or **centred**. Titles are `--text-3xl` (or `--text-display` for the home opening), weight 400, tight tracking. Bands are the only separators between parts of a page.
 
-### Hero
+Two options, for dark tones only:
 
-Full width. A gradient from `--color-primary-deep` to `--color-primary`, a faint diagonal hatch, and an original gold line illustration (`HeroIllustration`): a classical columned facade behind the title, the scales of justice on the right, and a section sign (§) over an open law book on the left. In front, centred: a gold eyebrow, the title in `--text-display` serif with a smaller second line, a gold ornament, the lead, a gold button ("Mulai pemeriksaan") and a light outline button ("Bandingkan dua profil"), then a strip of figures in gold serif. The figures are real: the fact count comes from `GET /api/health`.
+- **Photo** (`gambar="/images/…"`): the photo covers the band under an espresso wash (70 % at the top, 42 % in the middle, 75 % at the bottom), so white text keeps AA contrast. Use at most two photo bands per page.
+- **Serif** (`serif`): the title is set in Source Serif 4, weight 400; words wrapped in `<em>` become italic caramel accents. Used for one headline per page at most, so it stays special.
 
-The illustration is drawn for LEGALIN and must stay original; do not replace it with photos of real buildings or statues without the rights to use them.
+### Step cards
+
+`LangkahKartu`, on the home page under the opening: three white cards (radius 4 px, a deep soft shadow) on the bokeh photo band, staggered downwards from 960 px (the second card 48 px lower, the third 96 px) and stacked on smaller screens. Each card has an engraving, a serif title with one italic coffee word, one line of text, and a round arrow link (a 56 × 34 px pill with a caramel border that fills coffee on hover). The cards are an ordered list; each title carries a visually hidden "Langkah N:".
+
+The engravings are Pearson Scott Foresman line art (public domain), stored as black-on-transparent WebP and used as a CSS `mask` filled with `--color-accent`, so their colour follows the tokens.
+
+### App frame
+
+`BingkaiAplikasi`: a window with a 38 px chrome bar (three dots and an address pill, such as "legalin · hasil pemeriksaan") around real LEGALIN components, used as the pictures on the home page. `dark` chrome on espresso with a deep shadow, `light` chrome on white. The content can be cropped to a height and fades out at the bottom. It is `inert` and `aria-hidden`; a caption describes it for screen readers. The examples show the API.md example (a micro warung makan) and are labelled as examples.
 
 ### Page header
 
-The top of Pemeriksaan and Bandingkan: a short maroon band with a gold bottom rule, a faint crop of the hero illustration without the section sign and book (so nothing sits behind the text), a breadcrumb ("Beranda › Pemeriksaan") with gold links, the page title in serif, and one line of lead.
+The top of Pemeriksaan and Bandingkan: an espresso band continuing the site header, with a softer coffee glow, the breadcrumb in small capitals (latte links), the title at 40–64 px weight 400, and one line of lead.
 
-### Answers summary
+### Footer
 
-Beside the step sheet: "Ringkasan jawaban", with one part per step (Kegiatan, Skala usaha, Pertanyaan, Tanggal pemeriksaan), each with an "Ubah" link back to its step. Unfilled values read "Belum diisi" or "Belum tahu"; a gold bar shows how many questions are answered. It never blocks the check: unknown is allowed.
+Espresso. On the left the wordmark and the tagline "Kepastian izin untuk usaha makanan dan minuman." in large light type; then link columns (Halaman, Dasar hukum, Tentang) with white headings and muted links; then a bottom row with the disclaimer on the left and "© 2026 LEGALIN" on the right, under a faint rule that spans the text column.
 
-### Page section
+### Start box
 
-A full-width band with a centred eyebrow, a serif title (`--text-3xl`), a gold ornament, and an optional one-line intro. Bands alternate `canvas` and `paper`.
-
-### Ornament
-
-A thin gold rule with a small diamond in the middle, like the divider in a printed regulation. Under every section title, in the hero, the result certificate, and the footer. Decorative, `aria-hidden`.
+The white card on the home page's closing band: "LANGKAH 1 DARI 4", "Mulai dari kegiatan usaha Anda", the KBLI picker, and one full-width button. With an activity chosen it reads "Lanjut ke skala usaha" and opens the check at step 2; otherwise "Mulai pemeriksaan" opens it at step 1.
 
 ### Stepper
 
-Four numbered circles joined by a line: Kegiatan, Skala usaha, Pertanyaan, Hasil. The current step is a filled maroon circle with a soft halo; finished steps are gold with a check mark and can be pressed to go back; later steps are outlined. The current item has `aria-current="step"`.
+A segmented bar, one segment per step: a 4 px rule on top (coffee when done, ink when current, light when later), then "Langkah 1 ✓" and the step name. Finished steps can be pressed to go back. The current item has `aria-current="step"`.
 
-### Step sheet (wizard)
+### Step card (wizard)
 
-One step at a time on a white sheet: "Langkah 2 dari 4" in gold, the step's question as a serif title, one line of help, the fields, then "Kembali" (secondary, with a left arrow icon) and "Lanjut" (primary, right arrow icon) on the last line. The last input step's button is "Periksa kewajiban" with a search icon. Moving to a step moves focus to its title. Step 1 requires at least one activity; everything else may be left unknown.
+One step at a time on a white card with a soft shadow: "Langkah 2 dari 4" in coffee, the step's question as a large light title, one line of help, the fields, then "Kembali" (secondary) and "Lanjut" (primary). The last input step's button is "Periksa kewajiban". Moving to a step moves focus to its title. Step 1 requires at least one activity; everything else may be left unknown.
 
-### Result certificate
+### Answers summary
 
-The top of the result: a white sheet with gold corner brackets, an inner hairline frame, and a faint scales watermark. A maroon seal with the scales, the title "Hasil pemeriksaan", the date in serif italic, "Ubah jawaban" and "Bandingkan" buttons, an ornament, then three summary numbers (Wajib, Belum dapat ditentukan, Tidak wajib) in the status colours with a 3 px top rule, and a dashed rule above the scale and activity facts with their citations. The numbers repeat the sentence screen readers get ("15 dokumen diperiksa: …"), so they are `aria-hidden`.
+Beside the step card, as notes rather than a card: an ink rule, "Ringkasan jawaban", then one part per step separated by light rules, each with an underlined "Ubah" link. Unfilled values read "Belum diisi" or "Belum tahu"; a thin coffee bar shows how many questions are answered. No icons.
+
+### Result sheet
+
+A white card with a soft shadow: "Lembar hasil" in coffee, the title, and "Diperiksa per 7 Desember 2026" in serif italic; "Ubah jawaban" and "Bandingkan" on the right. Then the three counts as large serif numerals in the status colours, separated by vertical rules, and the facts (scale from capital, scale for halal, each activity) as a ruled list with their citations. The counts are `aria-hidden`; screen readers get the sentence "15 dokumen diperiksa: …".
 
 ### Missing-information panel
 
-Between the certificate and the documents, only when something is missing. Amber tint with a 4 px amber left rule, the title "Lengkapi agar semua status dapat ditentukan", and each missing item once, on a white card with a badge "Menentukan N dokumen" and the right control: a money input for capital or sales, a tri-state question, the split-code choice, or "Ubah kegiatan". One button, "Perbarui hasil", re-runs the check without leaving the result.
+Between the result sheet and the documents, only when something is missing. Amber tint with an amber left rule, the title "Lengkapi agar semua status dapat ditentukan", and each missing item once, on a white card with a badge "Menentukan N dokumen" and the right control. One button, "Perbarui hasil", re-runs the check without leaving the result.
 
 ### Status filter
 
-Pill buttons above the document list: "Semua", "Wajib", "Belum dapat ditentukan", "Tidak wajib", each with its count. The pressed one is maroon (`aria-pressed="true"`).
+Underlined tabs above the document list: "Semua", "Wajib", "Belum dapat ditentukan", "Tidak wajib", each with its count. The pressed one is in ink with a coffee underline (`aria-pressed="true"`).
 
 ### Ledger row
 
-One row per document: a gold two-digit number, the name, a one-line note ("2 dasar aturan", "Menunggu 1 data", or the first note), and the stamp on the right. The row is a disclosure button that unfolds the missing data (if any) and the reason chain. On mobile the stamp moves under the name.
+One row per document: a coffee two-digit number, the name, a one-line note ("2 dasar aturan", "Menunggu 1 data", or the first note), and the stamp on the right. The row is a disclosure button that unfolds the missing data (if any) and the reason chain. When the result is narrow the stamp moves under the name.
 
 ### Reason chain
 
-Shown on the cream page colour with a 2 px gold left rule. An ordered list, because the steps really are a sequence: scale, then risk, then the rule. Each step has a sentence in the sans face and its citation beneath it in Source Serif 4 at `--text-sm`, for example *PP 28/2025, Lampiran I.L No. 14*. A citation opens its register details (URL and access date) from `GET /api/sumber/{id}`.
-
-For a document required by several activities, each activity gets its own short chain under a subheading with the KBLI code.
+On the cream colour with a 2 px caramel left rule. An ordered list: scale, then risk, then the rule. Each step has a sentence in the sans face and its citation beneath it in Source Serif 4, for example *PP 28/2025, Lampiran I.L No. 14*. A citation opens its register details from `GET /api/sumber/{id}`.
 
 ### Tri-state question
 
-A short everyday question as the legend, one hint line, then a segmented control with three options: "Ya", "Tidak", "Belum tahu". "Belum tahu" is selected by default and sends `null`. Each option is at least 44 px tall. "Selengkapnya" folds out the full question and explanation from the knowledge base in the serif, with a gold left rule.
+A short everyday question as the legend, one hint line, then a segmented control: "Ya", "Tidak", "Belum tahu". "Belum tahu" is selected by default and sends `null`. Each option is at least 44 px tall; the selected one is filled coffee. "Selengkapnya" folds out the full question from the knowledge base in the serif.
 
 ### Money input
 
@@ -240,25 +230,25 @@ Label above, a fixed "Rp" prefix inside the field, digits grouped with dots as t
 
 ### KBLI picker
 
-A search box with a list of matching codes below it: type a code or words from the title, then press a code to add it. A switch above it selects KBLI 2025 (default) or KBLI 2020. A business can add up to five activities; each appears as a removable row. When a KBLI 2025 code maps to several Lampiran I codes, a follow-up question appears right under it as radio options ("Usaha Anda lebih mirip yang mana?").
+A search box with a list of matching codes below it: type a code or words from the title, then press a code to add it. A switch above it selects KBLI 2025 (default) or KBLI 2020. A business can add up to five activities; each appears as a removable row. When a KBLI 2025 code maps to several Lampiran I codes, a follow-up question appears right under it ("Usaha Anda lebih mirip yang mana?").
 
 ### Buttons
 
+Square (2 px radius), 48 px tall, small capitals with 0.08em letter-spacing.
+
 | Variant | Look | Use |
 | --- | --- | --- |
-| Primary | `--color-primary` fill, white text | One per view: "Lanjut", "Periksa kewajiban", "Perbarui hasil", "Bandingkan" |
-| Secondary | White fill, `--color-line` border, ink text | "Kembali", "Ubah jawaban", "Ubah kegiatan" |
-| Text | No border, primary text, underline on hover | Inline links |
-| Accent | Gold fill, deep maroon text | On maroon only: "Mulai pemeriksaan" |
-| Ghost light | Transparent, light outline, white text | On maroon only: "Bandingkan dua profil" |
+| Primary | Coffee fill, white text | One per view on light: "Lanjut", "Periksa kewajiban", "Perbarui hasil" |
+| Secondary | Ink outline; fills ink on hover | "Kembali", "Ubah jawaban", "Bandingkan" |
+| Light | White fill, espresso text; latte on hover | The main action on espresso: "Mulai pemeriksaan" |
+| Outline light | Light outline on espresso | A second action on espresso: "Bandingkan dua profil" |
+| Text | Coffee, underlined, sentence case | Inline links |
 
-An action that opens another page is a link styled as a button (`ButtonLink`), so it can be opened in a new tab and the back button returns.
-
-Button labels say exactly what happens. Direction is shown with an icon (lucide `ArrowLeft`, `ArrowRight`, `ArrowDown`), never with arrow characters in the text.
+An action that opens another page is a link styled as a button (`ButtonLink`). Direction is shown with an icon (lucide `ArrowLeft`, `ArrowRight`), never with arrow characters in the text.
 
 ### Compare view
 
-The Bandingkan page: the page header, then two complete profiles side by side on desktop, stacked on mobile; then a sheet listing the changed documents (name, old stamp, new stamp, and the cause in one sentence, for example "Skala usaha berubah dari mikro ke kecil"); then both result certificates and lists side by side.
+The Bandingkan page: the page header, then two white profile cards side by side on desktop, stacked on mobile; then a card listing the changed documents (name, old stamp, new stamp, and the cause in one sentence); then both result sheets and lists side by side, each laying itself out for its own width.
 
 ### Notices
 
@@ -267,7 +257,7 @@ The Bandingkan page: the page header, then two complete profiles side by side on
 
 ## Motion
 
-Motion only answers a user's action. The reason chain expands over 150 ms; moving between steps and finishing the check scroll the page smoothly to the check section. No entrance animations on rows or sections. With `prefers-reduced-motion: reduce`, all transitions are off and scrolling jumps.
+Motion only answers a user's action. The reason chain expands over 150 ms; moving between steps and finishing the check scroll the page smoothly to the top of the check. No entrance animations on rows or sections. With `prefers-reduced-motion: reduce`, all transitions are off and scrolling jumps.
 
 ## Accessibility
 
@@ -296,7 +286,7 @@ Motion only answers a user's action. The reason chain expands over 150 ms; movin
 
 ## Tokens file
 
-`web/src/styles/tokens.css` holds the full set; the colour tokens are listed above. The rest:
+`web/src/styles/tokens.css` holds the full set; the colour tokens and the glow are listed above. The rest:
 
 ```css
 :root {
@@ -315,10 +305,11 @@ Motion only answers a user's action. The reason chain expands over 150 ms; movin
   --leading-xl: 1.875rem;
   --text-2xl: 1.75rem;
   --leading-2xl: 2.25rem;
-  --text-3xl: 2.25rem;
-  --leading-3xl: 2.75rem;
-  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
-  --leading-display: 1.05;
+  --text-3xl: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  --leading-3xl: 1.12;
+  --text-display: clamp(2.75rem, 1.4rem + 4.6vw, 5.25rem);
+  --leading-display: 1.02;
+  --tracking-tight: -0.035em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -329,18 +320,20 @@ Motion only answers a user's action. The reason chain expands over 150 ms; movin
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
+  --space-10: 8rem;
 
-  --radius-stamp: 3px;
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  --radius-stamp: 2px;
+  --radius-control: 2px;
+  --radius-panel: 8px;
+  --radius-frame: 12px;
 
-  /* Sheets sit on the page like paper on a desk; dialogs and the mobile bar float. */
-  --shadow-sheet: 0 1px 2px rgb(35 26 28 / 0.06), 0 12px 32px rgb(58 12 20 / 0.08);
-  --shadow-raised: 0 4px 16px rgb(35 26 28 / 0.14);
+  --shadow-raised: 0 4px 16px rgb(23 17 14 / 0.16);
+  --shadow-frame: 0 30px 80px rgb(0 0 0 / 0.45);
   --focus-ring: 2px solid var(--color-primary);
 
   --content-max: 1200px;
-  --reading-max: 820px;
+  --margin-col: 9rem;
+  --reading-max: 760px;
 
   /* Documentation only: @media rules use the literal values 640px and 960px. */
   --bp-sm: 640px;

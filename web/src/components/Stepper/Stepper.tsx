@@ -18,7 +18,8 @@ export function Stepper({ langkah, aktif, onPilih }: StepperProps) {
         const isi = (
           <>
             <span className={styles.bulat} aria-hidden="true">
-              {status === "selesai" ? <Check size={16} strokeWidth={2.5} /> : i + 1}
+              {i + 1}
+              {status === "selesai" && <Check size={14} strokeWidth={2.5} />}
             </span>
             <span className={styles.label}>
               <span className="visually-hidden">

@@ -1,20 +1,28 @@
+/* Square buttons with small, letter-spaced capitals. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 44px;
-  padding: var(--space-2) var(--space-4);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-control);
   border: 1px solid transparent;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
 }
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
 .primary {
@@ -22,19 +30,43 @@
   color: var(--color-on-primary);
 }
 
-.primary:hover:not(:disabled),
-.primary:active:not(:disabled) {
+.primary:hover:not(:disabled) {
   background: var(--color-primary-strong);
 }
 
 .secondary {
-  background: var(--color-paper);
-  border-color: var(--color-line);
+  background: transparent;
+  border-color: var(--color-ink);
   color: var(--color-ink);
 }
 
 .secondary:hover:not(:disabled) {
-  background: var(--color-surface);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.light {
+  background: var(--color-on-dark);
+  color: var(--color-espresso);
+}
+
+.light:hover:not(:disabled) {
+  background: var(--color-latte);
+}
+
+.outlineLight {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.45);
+  color: var(--color-on-dark);
+}
+
+.outlineLight:hover:not(:disabled) {
+  border-color: var(--color-on-dark);
+}
+
+.light:focus-visible,
+.outlineLight:focus-visible {
+  outline-color: var(--color-latte);
 }
 
 .text {
@@ -42,37 +74,17 @@
   padding: 0;
   background: none;
   color: var(--color-primary);
+  font-size: var(--text-base);
   font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .text:hover:not(:disabled) {
-  text-decoration: underline;
-}
-
-.accent {
-  background: var(--color-accent-on-primary);
-  color: var(--color-primary-deep);
-  padding-inline: var(--space-5);
-}
-
-.accent:hover:not(:disabled) {
-  background: var(--color-on-primary);
-}
-
-.ghostLight {
-  background: transparent;
-  border-color: rgb(255 255 255 / 0.55);
-  color: var(--color-on-primary);
-  padding-inline: var(--space-5);
-}
-
-.ghostLight:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.1);
-}
-
-.accent:focus-visible,
-.ghostLight:focus-visible {
-  outline-color: var(--color-accent-on-primary);
+  text-decoration-thickness: 2px;
 }
 
 .link {

@@ -1,4 +1,5 @@
 /* Results feature: the certificate-style summary and the ledger of documents. */
+export { ReasonChain } from "./ReasonChain";
 export { ResultsView } from "./ResultsView";
 export type { ResultsViewProps } from "./ResultsView";
 export { kelompokkan } from "./grouping";

@@ -3,35 +3,48 @@
    never raw hex values. Every text colour meets WCAG AA on its background. */
 
 :root {
-  /* Ink and paper: dark ink on a cream page, white sheets for documents and inputs. */
-  --color-ink: #231a1c;
-  --color-ink-muted: #625759;
-  --color-canvas: #f8f4ec;
+  /* Light surfaces: cream paper and white. */
+  --color-ink: #1c1512;
+  --color-ink-muted: #5e534c;
+  --color-canvas: #f4eee6;
   --color-paper: #ffffff;
-  --color-surface: #f1eadc;
-  --color-line: #e4d9c6;
-  --color-line-strong: #cdbd9f;
+  --color-surface: #ebe3d8;
+  --color-line: #ddd3c6;
+  --color-line-strong: #8e8378;
 
-  /* Maroon: brand, primary actions, headings, focus; also the Wajib stamp. */
-  --color-primary: #6e1a26;
-  --color-primary-strong: #4e111b;
-  --color-primary-deep: #3a0c14;
+  /* Coffee: the brand colour on light surfaces. Links, primary actions, focus; the Wajib stamp. */
+  --color-primary: #6b4226;
+  --color-primary-strong: #4e2f1b;
   --color-on-primary: #ffffff;
-  --color-on-primary-muted: #eadfd0;
 
-  /* Gold: ornaments only (rules, dividers, illustration, icons on maroon). Never carries meaning. */
-  --color-accent: #a8823a;
-  --color-accent-strong: #7d5f22;
-  --color-accent-on-primary: #e2c37a;
+  /* Dark surfaces: espresso and roast, with latte text. */
+  --color-espresso: #17110e;
+  --color-roast: #2a1e18;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #a8968a;
+  --color-latte: #d8c3a5;
+  --color-line-dark: rgb(255 255 255 / 0.12);
 
-  --status-wajib: #6e1a26;
-  --status-wajib-tint: #f5e6e8;
-  --status-tidak: #256641;
-  --status-tidak-tint: #e3f1e8;
-  --status-belum: #874f00;
-  --status-belum-tint: #faebd3;
-  --status-error: #b42318;
-  --status-error-tint: #feeceb;
+  /* Caramel: the warm glow on dark surfaces, and small highlights. */
+  --color-accent: #c9965f;
+  --color-highlight: #ebd9bf;
+
+  /* The one gradient: a warm light rising from below, on espresso only. */
+  --glow-coffee: radial-gradient(
+    ellipse 70% 55% at 50% 100%,
+    rgb(201 150 95 / 0.32),
+    rgb(107 66 38 / 0.12) 45%,
+    transparent 75%
+  );
+
+  --status-wajib: #6b4226;
+  --status-wajib-tint: #f1e4d8;
+  --status-tidak: #4f4a45;
+  --status-tidak-tint: #ece8e2;
+  --status-belum: #7a4f00;
+  --status-belum-tint: #f6ebd3;
+  --status-error: #a3261e;
+  --status-error-tint: #f8e6e4;
 
   --font-sans: "Plus Jakarta Sans Variable", "Segoe UI", Roboto, Arial, sans-serif;
   --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
@@ -48,10 +61,11 @@
   --leading-xl: 1.875rem;
   --text-2xl: 1.75rem;
   --leading-2xl: 2.25rem;
-  --text-3xl: 2.25rem;
-  --leading-3xl: 2.75rem;
-  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
-  --leading-display: 1.05;
+  --text-3xl: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  --leading-3xl: 1.12;
+  --text-display: clamp(2.75rem, 1.4rem + 4.6vw, 5.25rem);
+  --leading-display: 1.02;
+  --tracking-tight: -0.035em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -62,18 +76,20 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
+  --space-10: 8rem;
 
-  --radius-stamp: 3px;
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  --radius-stamp: 2px;
+  --radius-control: 2px;
+  --radius-panel: 8px;
+  --radius-frame: 12px;
 
-  /* Sheets sit on the page like paper on a desk; dialogs and the mobile bar float. */
-  --shadow-sheet: 0 1px 2px rgb(35 26 28 / 0.06), 0 12px 32px rgb(58 12 20 / 0.08);
-  --shadow-raised: 0 4px 16px rgb(35 26 28 / 0.14);
+  --shadow-raised: 0 4px 16px rgb(23 17 14 / 0.16);
+  --shadow-frame: 0 30px 80px rgb(0 0 0 / 0.45);
   --focus-ring: 2px solid var(--color-primary);
 
   --content-max: 1200px;
-  --reading-max: 820px;
+  --margin-col: 9rem;
+  --reading-max: 760px;
 
   /* Documentation only: @media rules use the literal values 640px and 960px. */
   --bp-sm: 640px;

@@ -1,6 +1,5 @@
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { HeroIllustration } from "../Hero";
 import styles from "./PageHeader.module.css";
 
 export interface Remah {
@@ -17,19 +16,18 @@ export interface PageHeaderProps {
 
 /**
  * The top of an inner page (docs/DESIGN_SYSTEM.md, "Page header"): a short
- * maroon band with a breadcrumb, the page title, and one line of lead,
- * over a faint crop of the hero illustration.
+ * espresso band continuing the header, with the breadcrumb, a large light
+ * title, one line of lead, and a faint coffee glow.
  */
 export function PageHeader({ remah, title, lead }: PageHeaderProps) {
   return (
     <div className={styles.header}>
-      <HeroIllustration className={styles.ilustrasi} ringkas />
       <div className={styles.inner}>
         <nav aria-label="Remah roti">
           <ol className={styles.remah}>
             {remah.map((r, i) => (
               <li key={r.label}>
-                {i > 0 && <ChevronRight size={14} aria-hidden="true" className={styles.pemisah} />}
+                {i > 0 && <ChevronRight size={12} aria-hidden="true" />}
                 {r.href && i < remah.length - 1 ? (
                   <a href={r.href}>{r.label}</a>
                 ) : (

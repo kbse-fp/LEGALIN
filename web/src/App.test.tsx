@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./api/client", async (importOriginal) => {
@@ -20,14 +20,33 @@ afterEach(() => {
 const lanjut = () => fireEvent.click(screen.getByRole("button", { name: /Lanjut/ }));
 
 describe("Beranda", () => {
-  it("opens with the hero, the explanations, and a way into the check", () => {
+  it("opens with the question, the numbered sections, and a way into the check", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { level: 1, name: /Kewajiban Perizinan/ })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Tiga status, tanpa tebakan" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Dasar hukum yang digunakan" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Kepastian izin untuk usaha makanan/ }),
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Tiga status, tanpa tebakan." })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Dasar hukum yang digunakan." })).toBeTruthy();
     const mulai = screen.getAllByRole("link", { name: /Mulai pemeriksaan/ });
-    expect(mulai[0]!.getAttribute("href")).toBe("#/periksa");
-    expect(screen.getByRole("link", { name: "Beranda" }).getAttribute("aria-current")).toBe("page");
+    expect(mulai.length).toBeGreaterThan(0);
+    for (const a of mulai) expect(a.getAttribute("href")).toBe("#/periksa");
+    expect(screen.getByRole("contentinfo").textContent).toContain("PP 28/2025");
+    expect(
+      within(screen.getByRole("navigation", { name: "Halaman" }))
+        .getByRole("link", { name: "Beranda" })
+        .getAttribute("aria-current"),
+    ).toBe("page");
+  });
+
+  it("starts the check from the home page with the activity already chosen", async () => {
+    render(<App />);
+    fireEvent.change(await screen.findByLabelText(/cari kode atau nama/), {
+      target: { value: "kafe" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /56303/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Lanjut ke skala usaha/ }));
+    await vi.waitFor(() => expect(window.location.hash).toBe("#/periksa"));
+    expect(await screen.findByText("Langkah 2 dari 4")).toBeTruthy();
   });
 });
 
@@ -77,8 +96,10 @@ describe("Bandingkan", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Bandingkan profil" })).toBeTruthy();
     const remah = screen.getByRole("navigation", { name: "Remah roti" });
     expect(remah.querySelector("a")?.getAttribute("href")).toBe("#/");
-    expect(screen.getByRole("link", { name: "Bandingkan" }).getAttribute("aria-current")).toBe(
-      "page",
-    );
+    expect(
+      within(screen.getByRole("navigation", { name: "Halaman" }))
+        .getByRole("link", { name: "Bandingkan" })
+        .getAttribute("aria-current"),
+    ).toBe("page");
   });
 });

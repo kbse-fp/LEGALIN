@@ -41,7 +41,8 @@ From the repository root, `make web`, `make build`, `make lint`, and `make test-
 ```
 web/
 ├── index.html              # page shell, lang="id"
-├── public/                 # files copied as-is (favicon)
+├── ASSETS.md               # source and licence of every image (add a row before adding one)
+├── public/                 # files copied as-is: favicon, images/ (photos, ilustrasi/)
 ├── src/
 │   ├── main.tsx            # entry: fonts, global styles, mounts <App/>
 │   ├── App.tsx             # root: picks the page from the URL hash, holds shared state
@@ -52,13 +53,13 @@ web/
 │   │   ├── errors.ts       #   ApiError (message ready to show)
 │   │   └── mock/           #   example data for dev:mock and tests
 │   ├── components/         # shared components from DESIGN_SYSTEM.md, one folder each:
-│   │                       #   AppShell, Button, Callout, Field, Hero (with the
-│   │                       #   HeroIllustration SVG), MoneyInput, Ornament, PageHeader,
-│   │                       #   PageSection, StatusStamp, Stepper, TriStateQuestion
+│   │                       #   AppShell (header, column footer), Band, BingkaiAplikasi,
+│   │                       #   Button, Callout, Field, MoneyInput, PageHeader,
+│   │                       #   StatusStamp, Stepper, TriStateQuestion
 │   ├── features/           # one folder per screen area, each with an index.ts
-│   │   ├── intro/          #   home page bands: hero, how it works, statuses, coverage, basis
-│   │   ├── profile/        #   Wizard (steps/), RingkasanProfil, ProfileForm, LengkapiData, state
-│   │   ├── results/        #   result certificate, status filter, ledger, reasons, infoKurang.ts
+│   │   ├── intro/          #   home page bands: opening, step cards, how it works, statuses, coverage, basis
+│   │   ├── profile/        #   Wizard (steps/), MulaiCepat, RingkasanProfil, ProfileForm, LengkapiData, state
+│   │   ├── results/        #   result sheet, status filter, ledger, reasons, infoKurang.ts
 │   │   └── compare/        #   two profiles side by side and the change list
 │   ├── hooks/              # useRequest, usePemeriksaan (the check), useRute (#/, #/periksa, #/bandingkan)
 │   ├── styles/

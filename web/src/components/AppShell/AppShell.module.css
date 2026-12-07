@@ -11,161 +11,188 @@
   z-index: 10;
   padding: var(--space-2) var(--space-3);
   background: var(--color-paper);
-  border-radius: var(--radius-control);
+  color: var(--color-ink);
 }
 
 .lewati:focus {
   top: var(--space-3);
 }
 
-/* ---------------------------------------------------------------- header */
+/* ----------------------------------------------------------------- header */
 
 .header {
-  background: var(--color-primary-deep);
-  color: var(--color-on-primary);
-  border-bottom: 1px solid rgb(226 195 122 / 0.35);
+  background: var(--color-espresso);
+  color: var(--color-on-dark);
 }
 
 .headerInner {
-  max-width: var(--content-max);
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
   margin: 0 auto;
   padding: var(--space-3) var(--space-5);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3) var(--space-6);
   flex-wrap: wrap;
+  min-height: 72px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: inherit;
+.wordmark {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-on-dark);
   text-decoration: none;
-}
-
-.brand:focus-visible {
-  outline-color: var(--color-accent-on-primary);
-}
-
-.mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--color-accent-on-primary);
-  border-radius: 50%;
-  color: var(--color-accent-on-primary);
-  box-shadow:
-    inset 0 0 0 3px var(--color-primary-deep),
-    inset 0 0 0 4px rgb(226 195 122 / 0.5);
-}
-
-.brandText {
-  display: flex;
-  flex-direction: column;
-}
-
-.brandName {
-  font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  line-height: 1.1;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-}
-
-.brandTag {
-  font-size: var(--text-xs);
-  line-height: var(--leading-xs);
-  color: var(--color-on-primary-muted);
 }
 
 .nav {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-5);
+  margin-left: auto;
 }
 
 .navItem {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  text-decoration: none;
   min-height: 44px;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-control);
-  color: var(--color-on-primary-muted);
-  font-weight: 600;
-  position: relative;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-muted);
+  text-decoration: none;
 }
 
-.navItem:hover {
-  color: var(--color-on-primary);
-  background: rgb(255 255 255 / 0.07);
-}
-
+.navItem:hover,
 .navItem[aria-current="page"] {
-  color: var(--color-on-primary);
+  color: var(--color-on-dark);
 }
 
 .navItem[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: var(--space-4);
-  right: var(--space-4);
-  bottom: 4px;
-  height: 2px;
-  background: var(--color-accent-on-primary);
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background: var(--color-on-dark);
 }
 
+.wordmark:focus-visible,
 .navItem:focus-visible {
-  outline-color: var(--color-accent-on-primary);
+  outline-color: var(--color-latte);
 }
 
-/* ------------------------------------------------------------------ main */
+@media (max-width: 639px) {
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .aksi {
+    margin-left: auto;
+  }
+}
+
+/* ------------------------------------------------------------------- main */
 
 .main {
   flex: 1;
   width: 100%;
 }
 
-/* ---------------------------------------------------------------- footer */
+/* ----------------------------------------------------------------- footer */
 
 .footer {
-  background: var(--color-primary-deep);
-  color: var(--color-on-primary-muted);
-  border-top: 3px solid var(--color-accent);
+  background: var(--color-espresso);
+  color: var(--color-on-dark-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
 
 .footerInner {
-  max-width: var(--reading-max);
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
   margin: 0 auto;
-  padding: var(--space-7) var(--space-5);
+  padding: var(--space-8) var(--space-5) var(--space-7);
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .footerInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .footerInner {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  }
+}
+
+.identitas {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: var(--space-3);
-  text-align: center;
 }
 
-.footerMark {
-  color: var(--color-accent-on-primary);
-}
-
-.footerBrand {
-  font-family: var(--font-serif);
+.footerWordmark {
   font-size: var(--text-lg);
-  letter-spacing: 0.14em;
-  color: var(--color-on-primary);
-  font-weight: 650;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-on-dark);
 }
 
-.footerText {
-  max-width: 60ch;
+.tagline {
+  max-width: 22ch;
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-on-dark);
 }
 
-.footerMeta {
+.kolomJudul {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-on-dark);
+}
+
+.kolomDaftar {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kolomDaftar a {
+  color: var(--color-on-dark-muted);
+  text-decoration: none;
+}
+
+.kolomDaftar a:hover {
+  color: var(--color-on-dark);
+}
+
+.kolomDaftar a:focus-visible {
+  outline-color: var(--color-latte);
+}
+
+.dasar {
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* The rule above the bottom row spans the text, not the padding. */
+  background: linear-gradient(var(--color-line-dark), var(--color-line-dark)) var(--space-5) 0 /
+    calc(100% - 2 * var(--space-5)) 1px no-repeat;
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
 }

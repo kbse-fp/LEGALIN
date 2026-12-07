@@ -1,0 +1,38 @@
+/* A white card on the espresso closing band: the one container on the page
+   that asks for input. */
+.kotak {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: var(--radius-panel);
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .kotak {
+    padding: var(--space-6);
+  }
+}
+
+.langkah {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.judul {
+  margin-top: calc(-1 * var(--space-3));
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 500;
+}
+
+.tombol {
+  align-self: stretch;
+}

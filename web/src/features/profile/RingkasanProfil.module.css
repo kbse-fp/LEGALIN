@@ -1,18 +1,15 @@
+/* The answers so far, set like notes in the margin of a document:
+   a rule above, small headings, no box. */
 .ringkasan {
   display: flex;
   flex-direction: column;
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-primary);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-sheet);
+  border-top: 1px solid var(--color-ink);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
 
 .judul {
-  padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--color-line);
+  padding: var(--space-3) 0;
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
 }
@@ -21,18 +18,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-5);
-}
-
-.bagian + .bagian {
-  border-top: 1px dashed var(--color-line-strong);
+  padding: var(--space-3) 0 var(--space-4);
+  border-top: 1px solid var(--color-line);
 }
 
 .kepala {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--color-accent-strong);
+  color: var(--color-ink-muted);
 }
 
 .kepala h3 {
@@ -41,24 +35,24 @@
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-accent-strong);
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
 }
 
 .ubah {
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-1) 0;
   border: 0;
   background: none;
   color: var(--color-primary);
   font-size: var(--text-xs);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  border-radius: var(--radius-control);
 }
 
 .ubah:hover {
-  background: var(--color-canvas);
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .daftar {
@@ -104,17 +98,15 @@
 }
 
 .meter {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--color-surface);
+  height: 4px;
+  background: var(--color-line);
   overflow: hidden;
 }
 
 .meterIsi {
   display: block;
   height: 100%;
-  background: var(--color-accent);
-  border-radius: 999px;
+  background: var(--color-primary);
   transition: width 150ms ease;
 }
 

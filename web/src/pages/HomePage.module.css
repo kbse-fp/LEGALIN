@@ -1,0 +1,6 @@
+/* The start box sits centred on the closing band. */
+.kotak {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}

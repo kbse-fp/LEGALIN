@@ -84,7 +84,7 @@ Each layer only calls the one below it. The frontend never sees predicate names,
 | `web/src/components/` | Shared components from DESIGN_SYSTEM.md (app shell, status stamp, button, field, money input, tri-state question, callout) |
 | `web/src/pages/` | The three pages (Beranda, Pemeriksaan, Bandingkan); each composes features and shared components |
 | `web/src/hooks/` | `useRequest` (one API call at a time, latest result wins), `usePemeriksaan` (profile, current step, result of the check), `useRute` (hash routing: `#/`, `#/periksa`, `#/bandingkan`) |
-| `web/src/features/intro/` | The home page bands: hero, how it works, the three statuses, coverage, legal basis, closing call |
+| `web/src/features/intro/` | The home page bands: the opening with a picture of a real result, how it works, the three statuses, coverage, and the legal basis |
 | `web/src/styles/` | `tokens.css` with the design tokens, and global styles |
 
 State stays local to each feature with `useReducer`. There is no global store and no router library: `App.tsx` reads the page from the URL hash and holds the only shared state, the reference data and the check (`usePemeriksaan`), so the profile and result survive moving between pages.
