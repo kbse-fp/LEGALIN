@@ -46,12 +46,12 @@ Every text colour meets WCAG AA (4.5:1) on the backgrounds it is used on.
 
 | Status | Text and border | Tint background | Mark |
 | --- | --- | --- | --- |
-| Wajib | white on `#6B4226` (solid) | — | Tick in a square |
-| Tidak wajib | `#4F4A45` | `#ECE8E2` | Dash in a square |
-| Belum dapat ditentukan | `#7A4F00` | `#F6EBD3` | Three dots in a square |
+| Wajib | white on `#6B4226` (solid) | — | Full square |
+| Tidak wajib | `#4F4A45` | `#ECE8E2` | Empty square |
+| Belum dapat ditentukan | `#7A4F00` | `#F6EBD3` | Half-filled square |
 | Error (input and API errors only) | `#A3261E` | `#F8E6E4` | `CircleAlert` |
 
-Every text colour above meets WCAG AA contrast on its background (white on coffee 8.6:1). Status is never shown by colour alone: the stamp always carries the word, and the three marks differ in shape.
+Every text colour above meets WCAG AA contrast on its background (white on coffee 8.6:1). Status is never shown by colour alone: the stamp always carries the word, and the three marks differ in how much of the square is filled.
 
 ## Typography
 
@@ -147,9 +147,9 @@ A square-cornered tag in the interface sans, with three levels of emphasis so th
 
 | Property | Value |
 | --- | --- |
-| Shape | 28 px tall, padding 4 px 10 px 4 px 7px, radius 2 px (square, like the buttons) |
+| Shape | 28 px tall, padding 4 px 10 px 4 px 9 px, radius 2 px (square, like the buttons) |
 | Text | Plus Jakarta Sans, `--text-sm`, weight 600, sentence case: "Wajib", "Belum dapat ditentukan", "Tidak wajib" |
-| Mark | A 15 px drawn square before the word: a tick (Wajib), three dots (Belum dapat ditentukan), a dash (Tidak wajib). Drawn for LEGALIN; no icon library |
+| Mark | A 9 px sharp square in the text colour before the word, filled to show how settled the obligation is: full (Wajib), half (Belum dapat ditentukan), empty (Tidak wajib). No ticks or icon library |
 | Wajib | Solid coffee with white text and mark: the one status that should stand out |
 | Belum dapat ditentukan | Amber tint, amber text, a thin amber border |
 | Tidak wajib | Pale grey tint, grey text, a grey border: legible on light and espresso, but quiet |
