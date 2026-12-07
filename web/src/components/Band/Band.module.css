@@ -142,3 +142,38 @@
 .center .aksi {
   justify-content: center;
 }
+
+/* ------------------------------------------------------ photo background */
+
+/* The photo sits under a dark espresso wash so white text stays legible;
+   the glow, when on, still rises over it. */
+.bergambar {
+  background-color: var(--color-espresso);
+  background-image:
+    linear-gradient(180deg, rgb(23 17 14 / 0.7), rgb(23 17 14 / 0.42) 45%, rgb(23 17 14 / 0.75)),
+    var(--gambar);
+  background-size: cover;
+  background-position: center;
+}
+
+/* -------------------------------------------------------- serif headline */
+
+.serif .judul,
+.serif .display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.serif .judul em,
+.serif .display em {
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+.dark.serif .judul em,
+.dark.serif .display em,
+.black.serif .judul em,
+.black.serif .display em {
+  color: var(--color-accent);
+}

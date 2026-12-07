@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 // Self-hosted fonts (docs/DESIGN_SYSTEM.md, "Typography"), so the demo works offline.
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
 
 import "./styles/tokens.css";
 import "./styles/global.css";

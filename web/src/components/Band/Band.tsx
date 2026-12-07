@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import styles from "./Band.module.css";
 
 export type BandTone = "light" | "cream" | "dark" | "black";
@@ -18,30 +18,34 @@ export interface BandProps {
   glow?: boolean;
   /** Heading level; the home page hero uses 1. */
   level?: 1 | 2;
+  /** A photo behind the band (a path under /images), darkened so text stays legible. Dark tones only. */
+  gambar?: string;
+  /** Set the title in the serif; words in <em> become italic caramel accents. */
+  serif?: boolean;
   children?: ReactNode;
 }
 
 /**
- * A full-width band of a page (docs/DESIGN_SYSTEM.md, "Band"): one tone,
- * generous space, a large light headline, and the content beneath.
+ * A full-width band of a page (docs/DESIGN_SYSTEM.md, "Band"): one tone (or a
+ * darkened photo), generous space, a large headline, and the content beneath.
  */
 export function Band(props: BandProps) {
-  const {
-    id,
-    tone = "light",
-    layout = "split",
-    eyebrow,
-    title,
-    intro,
-    aksi,
-    glow,
-    level = 2,
-  } = props;
+  const { id, tone = "light", layout = "split", eyebrow, title, intro, aksi } = props;
+  const { glow, level = 2, gambar, serif } = props;
   const Judul = level === 1 ? "h1" : "h2";
   const judulId = id ? `${id}-judul` : undefined;
-  const kelas = [styles.band, styles[tone], glow && styles.glow].filter(Boolean).join(" ");
+  const kelas = [
+    styles.band,
+    styles[tone],
+    glow && styles.glow,
+    gambar && styles.bergambar,
+    serif && styles.serif,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const gaya = gambar ? ({ "--gambar": `url("${gambar}")` } as CSSProperties) : undefined;
   return (
-    <section id={id} aria-labelledby={judulId} className={kelas}>
+    <section id={id} aria-labelledby={judulId} className={kelas} style={gaya}>
       <div className={styles.inner}>
         <header className={`${styles.kepala} ${styles[layout]}`}>
           <div className={styles.judulBlok}>
