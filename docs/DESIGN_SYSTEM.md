@@ -46,12 +46,12 @@ Every text colour meets WCAG AA (4.5:1) on the backgrounds it is used on.
 
 | Status | Text and border | Tint background | Mark |
 | --- | --- | --- | --- |
-| Wajib | `#6B4226` | `#F1E4D8` | Filled seal (a dot inside a ring) |
-| Tidak wajib | `#4F4A45` | `#ECE8E2` | Empty ring |
-| Belum dapat ditentukan | `#7A4F00` | `#F6EBD3` | Broken (dashed) ring |
+| Wajib | white on `#6B4226` (solid) | — | Tick in a square |
+| Tidak wajib | `#4F4A45` | `#ECE8E2` | Dash in a square |
+| Belum dapat ditentukan | `#7A4F00` | `#F6EBD3` | Three dots in a square |
 | Error (input and API errors only) | `#A3261E` | `#F8E6E4` | `CircleAlert` |
 
-Every text colour above meets WCAG AA contrast on both white and its own tint. Status is never shown by colour alone: the stamp always carries the word, and the three marks differ in shape.
+Every text colour above meets WCAG AA contrast on its background (white on coffee 8.6:1). Status is never shown by colour alone: the stamp always carries the word, and the three marks differ in shape.
 
 ## Typography
 
@@ -142,17 +142,19 @@ The ledger groups documents by category, in this order: Perizinan berusaha, Pers
 
 ### Status stamp
 
-The signature element. It looks like an ink impression from a rubber stamp, not a software badge.
+A square-cornered tag in the interface sans, with three levels of emphasis so the eye goes to what matters.
 
 | Property | Value |
 | --- | --- |
-| Frame | 2 px solid border in the ink colour (`::before`), with a 1 px hairline 4 px inside it (`::after`, 50% opacity), radius 2 px |
-| Text | Source Serif 4, `--text-sm`, weight 700, `font-variant-caps: all-small-caps`, letter-spacing 0.09em. The text stays sentence case in the markup |
-| Mark | An 11 px drawn mark before the word: filled seal, empty ring, or broken ring. No icon library |
-| Ink | The frame, hairline, and tint wash are masked by a faint fractal-noise grain so they read as pressed ink. The word and the mark are not masked |
-| Accessibility | Rendered as text; the mark is `aria-hidden`; the text keeps its full AA contrast on the tint |
+| Shape | 28 px tall, padding 4 px 10 px 4 px 7px, radius 2 px (square, like the buttons) |
+| Text | Plus Jakarta Sans, `--text-sm`, weight 600, sentence case: "Wajib", "Belum dapat ditentukan", "Tidak wajib" |
+| Mark | A 15 px drawn square before the word: a tick (Wajib), three dots (Belum dapat ditentukan), a dash (Tidak wajib). Drawn for LEGALIN; no icon library |
+| Wajib | Solid coffee with white text and mark: the one status that should stand out |
+| Belum dapat ditentukan | Amber tint, amber text, a thin amber border |
+| Tidak wajib | Pale grey tint, grey text, a grey border: legible on light and espresso, but quiet |
+| Accessibility | Rendered as text; the mark is `aria-hidden`; status is never carried by colour alone |
 
-Stamps are not rotated.
+Stamps are not rotated or textured.
 
 ### Band
 
