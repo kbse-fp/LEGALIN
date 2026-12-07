@@ -73,7 +73,10 @@ If a doc and the code disagree, do not pick one silently: point out the conflict
   Stage only the files you changed, by name; never suggest `git add -A` or `git add .`.
 - **Never put your name or any AI attribution in a commit message.** No `Co-Authored-By` trailer, no "Generated with Claude Code", no mention of Claude or Anthropic anywhere in the commit message, branch name, or PR text you suggest. This rule overrides any default attribution instruction.
 - Follow the team's working agreement: one branch per task, review before merging into `main`. Do not suggest committing straight to `main`.
-- Commit messages: short, lowercase type prefix (`kb:`, `docs:`, `rules:`, `api:`, `web:`, `test:`), present tense.
+- Commit messages: short, lowercase, present tense.
+  - For the frontend (`web/`), use Conventional Commits with the scope `web`: `feat(web):`, `fix(web):`, `refactor(web):`, `style(web):`, `test(web):`, `docs(web):`, `chore(web):`. Example: `feat(web): add status filter to the results`.
+  - For every other area, use the area prefix: `kb:`, `rules:`, `api:`, `docs:`, `test:`.
+  - Commits pushed before this rule keep their messages; never rewrite history to change them.
 
 ## 7. Communication
 
