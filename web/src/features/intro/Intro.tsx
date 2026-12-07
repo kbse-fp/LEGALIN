@@ -1,4 +1,5 @@
 import { ArrowRight, GitCompareArrows } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { api } from "../../api/client";
 import { EVALUASI_FIXTURE } from "../../api/mock/fixtures";
@@ -42,6 +43,7 @@ export function Pembuka({ hrefPeriksa, hrefBandingkan }: HalamanLink) {
       id="pembuka"
       tone="dark"
       glow
+      gambar="/images/latar-gelap.webp"
       layout="center"
       level={1}
       eyebrow="Sistem pakar perizinan berusaha"
@@ -83,14 +85,93 @@ export function Pembuka({ hrefPeriksa, hrefBandingkan }: HalamanLink) {
   );
 }
 
+/* The three steps, each with a public-domain engraving (web/ASSETS.md). */
+const LANGKAH: { gambar: string; judul: ReactNode; teks: string; href: "periksa" | "dasar" }[] = [
+  {
+    gambar: "/images/ilustrasi/pena-bulu.webp",
+    judul: (
+      <>
+        Isi <em>profil</em> usaha
+      </>
+    ),
+    teks: "Pilih kegiatan (KBLI), isi modal dan hasil penjualan, lalu jawab beberapa pertanyaan singkat. Yang belum Anda ketahui boleh dikosongkan.",
+    href: "periksa",
+  },
+  {
+    gambar: "/images/ilustrasi/timbangan.webp",
+    judul: (
+      <>
+        Periksa <em>kewajiban</em>
+      </>
+    ),
+    teks: "Mesin penalaran mencocokkan profil Anda dengan aturan, dokumen demi dokumen, dan memberi setiap dokumen satu status.",
+    href: "periksa",
+  },
+  {
+    gambar: "/images/ilustrasi/gulungan.webp",
+    judul: (
+      <>
+        Telusuri <em>dasarnya</em>
+      </>
+    ),
+    teks: "Setiap status menunjuk pasal peraturannya. Data yang kurang diminta sekali, lalu hasilnya diperbarui.",
+    href: "dasar",
+  },
+];
+
+/** Three steps on staggered white cards over a warm photo. */
+export function LangkahKartu({ hrefPeriksa }: Pick<HalamanLink, "hrefPeriksa">) {
+  return (
+    <Band
+      id="langkah"
+      tone="dark"
+      gambar="/images/latar-emas.webp"
+      serif
+      eyebrow="Mengapa LEGALIN"
+      title={
+        <>
+          Tiga langkah, <em>satu jawaban.</em>
+        </>
+      }
+      intro="Dari profil usaha Anda sampai pasal yang menjadi dasarnya, tanpa perlu membaca peraturan satu per satu."
+    >
+      <ol className={styles.kartuLangkah}>
+        {LANGKAH.map((l, i) => (
+          <li key={l.gambar} className={styles.kartu}>
+            <span
+              className={styles.ilustrasi}
+              style={{ "--ilustrasi": `url("${l.gambar}")` } as CSSProperties}
+              aria-hidden="true"
+            />
+            <h3 className={styles.kartuJudul}>
+              <span className="visually-hidden">Langkah {i + 1}: </span>
+              {l.judul}
+            </h3>
+            <p className={styles.kartuTeks}>{l.teks}</p>
+            <a
+              className={styles.panah}
+              href={l.href === "periksa" ? hrefPeriksa : "#dasar-hukum"}
+              aria-label={
+                l.href === "periksa" ? "Mulai pemeriksaan" : "Lihat dasar hukum yang digunakan"
+              }
+            >
+              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </Band>
+  );
+}
+
 /** How it works, shown with two pictures of the real interface. */
 export function CaraKerja({ hrefPeriksa }: Pick<HalamanLink, "hrefPeriksa">) {
   return (
     <Band
       id="cara-kerja"
       tone="light"
-      eyebrow="Cara kerja"
-      title="Isi profil sekali. Lihat setiap kewajiban, berikut pasalnya."
+      eyebrow="Di dalam pemeriksaan"
+      title="Pertanyaan singkat. Jawaban berikut pasalnya."
       intro="Pilih kegiatan usaha, isi modal dan hasil penjualan, lalu jawab beberapa pertanyaan singkat. Yang belum Anda ketahui boleh dikosongkan."
       aksi={
         <ButtonLink variant="secondary" href={hrefPeriksa}>

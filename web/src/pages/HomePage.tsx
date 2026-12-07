@@ -1,5 +1,12 @@
 import { Band } from "../components";
-import { Cakupan, CaraKerja, DasarHukum, Pembuka, TigaStatus } from "../features/intro";
+import {
+  Cakupan,
+  CaraKerja,
+  DasarHukum,
+  LangkahKartu,
+  Pembuka,
+  TigaStatus,
+} from "../features/intro";
 import { MulaiCepat, type Referensi } from "../features/profile";
 import type { Pemeriksaan } from "../hooks/usePemeriksaan";
 import { hrefRute } from "../hooks/useRute";
@@ -28,6 +35,7 @@ export function HomePage({ referensi, pemeriksaan: p, onPeriksa }: HomePageProps
   return (
     <>
       <Pembuka {...link} />
+      <LangkahKartu hrefPeriksa={link.hrefPeriksa} />
       <CaraKerja hrefPeriksa={link.hrefPeriksa} />
       <TigaStatus />
       <Cakupan />
