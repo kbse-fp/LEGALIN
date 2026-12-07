@@ -1,5 +1,5 @@
 .wadah {
-  max-width: calc(1120px + 2 * var(--space-5));
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
   margin: 0 auto;
   padding: var(--space-7) var(--space-5) var(--space-8);
   display: flex;
@@ -10,8 +10,14 @@
 
 .stepper {
   width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
+}
+
+/* On wide screens the work sits in the text column, under the title; the
+   margin column on the left stays empty, as on a printed page. */
+@media (min-width: 960px) {
+  .wadah {
+    padding-left: calc(var(--space-5) + var(--margin-col) + var(--space-6));
+  }
 }
 
 .dua {
@@ -22,7 +28,7 @@
 
 @media (min-width: 960px) {
   .dua {
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 280px;
   }
 
   .samping {
@@ -40,10 +46,8 @@
 
 .lembar {
   background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-accent);
+  border: 1px solid var(--color-ink);
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-sheet);
   padding: var(--space-5);
 }
 
@@ -55,8 +59,6 @@
 
 .hasil {
   width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
 }
 
 .disclaimer {

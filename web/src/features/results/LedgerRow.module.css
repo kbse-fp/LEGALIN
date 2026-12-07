@@ -91,7 +91,7 @@
 }
 
 /* Mobile: the stamp moves under the name. */
-@media (max-width: 639px) {
+@container (max-width: 560px) {
   .kepala {
     grid-template-columns: auto minmax(0, 1fr);
   }

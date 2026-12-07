@@ -1,8 +1,7 @@
-import { Scale } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import type { HasilEvaluasi, Status } from "../../api/types";
 import { STATUS_URUTAN } from "../../api/types";
-import { Ornament, statusLabel } from "../../components";
+import { statusLabel } from "../../components";
 import { Citation } from "./Citation";
 import {
   formatTanggal,
@@ -28,8 +27,9 @@ export interface ResultsViewProps {
 type Saring = "semua" | Status;
 
 /**
- * The result as a document: a certificate-style summary (counts, scale,
- * activities), then every document grouped by category, with a status filter.
+ * The result as a document (docs/DESIGN_SYSTEM.md, "Result sheet"): a title
+ * block, the counts as large numerals between rules, the facts as a ruled
+ * list, then every document grouped by category, with a status filter.
  */
 export function ResultsView({
   hasil,
@@ -46,24 +46,15 @@ export function ResultsView({
 
   return (
     <div className={styles.hasil}>
-      <header className={styles.berkas}>
-        <span className={`${styles.sudut} ${styles.kiriAtas}`} aria-hidden="true" />
-        <span className={`${styles.sudut} ${styles.kananAtas}`} aria-hidden="true" />
-        <span className={`${styles.sudut} ${styles.kiriBawah}`} aria-hidden="true" />
-        <span className={`${styles.sudut} ${styles.kananBawah}`} aria-hidden="true" />
-        <Scale className={styles.watermark} aria-hidden="true" strokeWidth={0.75} />
-
-        <div className={styles.berkasKepala}>
-          <span className={styles.segel} aria-hidden="true">
-            <Scale size={22} strokeWidth={1.5} />
-          </span>
+      <header className={styles.lembar}>
+        <div className={styles.kepala}>
           <div className={styles.judulBlok}>
+            <p className={styles.kicker}>Lembar hasil</p>
             <h2 className={styles.judul}>{judul}</h2>
-            <p className={styles.tanggal}>Per {formatTanggal(hasil.tanggal_periksa)}</p>
+            <p className={styles.tanggal}>Diperiksa per {formatTanggal(hasil.tanggal_periksa)}</p>
           </div>
           {aksi && <div className={styles.aksi}>{aksi}</div>}
         </div>
-        <Ornament align="center" />
 
         <p className="visually-hidden">{kalimatRingkasan(hasil.dokumen.length, hasil.ringkasan)}</p>
         <ul className={styles.angka} aria-hidden="true">
