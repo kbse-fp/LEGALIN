@@ -1,10 +1,16 @@
 import type { ButtonHTMLAttributes } from "react";
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "secondary" | "text";
+/**
+ * primary: coffee fill, one per view on light surfaces.
+ * secondary: ink outline on light surfaces.
+ * light: white fill, for the main action on espresso.
+ * outlineLight: light outline, for a second action on espresso.
+ * text: an inline link.
+ */
+export type ButtonVariant = "primary" | "secondary" | "light" | "outlineLight" | "text";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** primary: one per view; secondary: other actions; text: inline links. */
   variant?: ButtonVariant;
 }
 
