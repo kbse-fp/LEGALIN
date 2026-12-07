@@ -1,4 +1,5 @@
-import { AppShell, type NavItem } from "./components";
+import { AppShell, ButtonLink, type FooterKolom, type NavItem } from "./components";
+import { DASAR_HUKUM } from "./features/intro";
 import { useReferensi } from "./features/profile";
 import { usePemeriksaan } from "./hooks/usePemeriksaan";
 import { hrefRute, useRute, type Rute } from "./hooks/useRute";
@@ -8,6 +9,19 @@ const MENU: { rute: Rute; label: string }[] = [
   { rute: "beranda", label: "Beranda" },
   { rute: "periksa", label: "Pemeriksaan" },
   { rute: "bandingkan", label: "Bandingkan" },
+];
+
+const FOOTER: FooterKolom[] = [
+  { judul: "Halaman", item: MENU.map((m) => ({ label: m.label, href: hrefRute(m.rute) })) },
+  { judul: "Dasar hukum", item: DASAR_HUKUM.map((d) => ({ label: d.dokumen })) },
+  {
+    judul: "Tentang",
+    item: [
+      { label: "Sistem berbasis pengetahuan" },
+      { label: "Rekayasa Sistem Berbasis Pengetahuan" },
+      { label: "Institut Teknologi Sepuluh Nopember" },
+    ],
+  },
 ];
 
 /**
@@ -26,7 +40,18 @@ export function App() {
   }));
 
   return (
-    <AppShell nav={nav} homeHref={hrefRute("beranda")}>
+    <AppShell
+      nav={nav}
+      homeHref={hrefRute("beranda")}
+      footer={FOOTER}
+      aksi={
+        rute !== "periksa" && (
+          <ButtonLink variant="light" href={hrefRute("periksa")}>
+            Mulai pemeriksaan
+          </ButtonLink>
+        )
+      }
+    >
       {rute === "beranda" && (
         <HomePage
           referensi={referensi}

@@ -1,287 +1,171 @@
-/* ---------------------------------------------------------------- opening */
+/* ------------------------------------------------------------------ opening */
 
-.pembuka {
+.fakta {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-latte);
+}
+
+/* The picture of the app: wide, centred, rising out of the glow. */
+.layar {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------ how it works */
+
+.dua {
+  display: grid;
+  gap: var(--space-7);
+}
+
+@media (min-width: 960px) {
+  .dua {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.contoh {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contohIsi {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  min-height: 300px;
+  padding: var(--space-3);
 }
 
-.kicker {
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  font-weight: 600;
-  color: var(--color-primary);
+.contohTeks {
+  max-width: 46ch;
+  color: var(--color-ink-muted);
 }
 
-.judul {
-  max-width: 16ch;
-  font-size: var(--text-display);
-  line-height: var(--leading-display);
+.contohTeks strong {
+  color: var(--color-ink);
   font-weight: 600;
 }
 
-/* "wajib" is underlined in ochre, like a word marked by a reviewer's pen. */
-.judul mark {
-  padding: 0;
-  background: linear-gradient(transparent 72%, var(--color-highlight) 72%);
-}
+/* --------------------------------------------------------- three statuses */
 
-.lead {
-  max-width: 52ch;
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-  color: var(--color-ink-muted);
-}
-
-.dasar {
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-line);
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--color-ink-muted);
-}
-
-/* --------------------------------------------------------- shared pieces */
-
-.teks {
-  margin: 0;
-  color: var(--color-ink-muted);
-}
-
-.redup {
-  color: var(--color-ink-muted);
-}
-
-/* ---------------------------------------------------------- how it works */
-
-.cara {
+.tiga {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
+}
+
+@media (min-width: 960px) {
+  .tiga {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tiles are a shade lighter than the band, with no border: tone, not boxes. */
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 15rem;
+  padding: var(--space-6);
+  background: var(--color-roast);
+  border-radius: var(--radius-panel);
+}
+
+.statusJudul {
+  margin-top: auto;
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 400;
+  color: var(--color-on-dark);
+}
+
+.statusTeks {
+  color: var(--color-on-dark-muted);
+}
+
+/* --------------------------------------------------------------- coverage */
+
+.empat {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-7) var(--space-6);
 }
 
 @media (min-width: 640px) {
-  .cara {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-  }
-
-  .caraItem + .caraItem {
-    border-left: 1px solid var(--color-line);
-  }
-
-  .caraItem {
-    padding: 0 var(--space-5);
-  }
-
-  .caraItem:first-child {
-    padding-left: 0;
+  .empat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.caraItem {
+@media (min-width: 960px) {
+  .empat {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kelompok {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
-.angka {
-  font-family: var(--font-serif);
-  font-size: var(--text-3xl);
-  line-height: 1;
-  font-weight: 600;
+.nomor {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--color-primary);
 }
 
-.caraJudul {
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+.kelompokJudul {
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 500;
 }
 
-/* --------------------------------------------------------- three statuses */
-
-.tabel {
-  margin: 0;
-  border-top: 1px solid var(--color-ink);
+.kelompokDok {
+  font-weight: 600;
 }
 
-.baris {
-  display: grid;
-  gap: var(--space-2) var(--space-5);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--color-line);
-}
-
-@media (min-width: 640px) {
-  .baris {
-    grid-template-columns: 15rem minmax(0, 1fr);
-    align-items: baseline;
-  }
-}
-
-.kolomKiri {
-  margin: 0;
-}
-
-.baris dd {
-  margin: 0;
-  max-width: 60ch;
-}
-
-/* ------------------------------------------------------------- coverage */
-
-.gulir {
-  overflow-x: auto;
-}
-
-.tabelDok {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.tabelDok th,
-.tabelDok td {
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
-  border-bottom: 1px solid var(--color-line);
-  vertical-align: top;
-}
-
-.tabelDok thead th {
-  border-top: 1px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-ink);
-  font-size: var(--text-xs);
-  line-height: var(--leading-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.kelompokDasar {
   color: var(--color-ink-muted);
 }
 
-.tabelDok tbody th {
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  white-space: nowrap;
-}
+/* ------------------------------------------- legal basis, numbered like steps */
 
-/* Small screens: each row stacks (group, documents, basis) instead of scrolling. */
-@media (max-width: 639px) {
-  .tabelDok thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-
-  .tabelDok tr {
-    display: block;
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--color-line);
-  }
-
-  .tabelDok tbody tr:first-child {
-    border-top: 1px solid var(--color-ink);
-  }
-
-  .tabelDok th,
-  .tabelDok td {
-    display: block;
-    padding: 0;
-    border: 0;
-  }
-
-  .tabelDok tbody th {
-    white-space: normal;
-  }
-}
-
-/* ---------------------------------------------- legal basis, with leaders */
-
-.daftarIsi {
+.daftar {
   list-style: none;
   padding: 0;
-  border-top: 1px solid var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  color: var(--color-ink);
 }
 
-.entri {
+.butir {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-1);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-line);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
 }
 
-@media (min-width: 640px) {
-  .entri {
-    grid-template-columns: auto minmax(2rem, 1fr) minmax(0, 22rem);
-    align-items: baseline;
-    gap: var(--space-3);
-  }
-}
-
-.entriDok {
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
+.butirDok {
+  display: block;
   font-weight: 600;
 }
 
-/* Dotted leader between the regulation and what it is used for. */
-.titik {
-  display: none;
-  border-bottom: 2px dotted var(--color-line-strong);
-  transform: translateY(-4px);
-}
-
-@media (min-width: 640px) {
-  .titik {
-    display: block;
-  }
-}
-
-.entriUntuk {
+.butirUntuk {
+  display: block;
+  font-size: var(--text-base);
   color: var(--color-ink-muted);
-}
-
-/* -------------------------------------------------------- closing call */
-
-.ajakan {
-  border-top: 1px solid var(--color-ink);
-  background: var(--color-surface);
-}
-
-.ajakanInner {
-  max-width: calc(var(--content-max) + 2 * var(--space-5));
-  margin: 0 auto;
-  padding: var(--space-7) var(--space-5);
-  display: grid;
-  gap: var(--space-4) var(--space-6);
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .ajakanInner {
-    grid-template-columns: var(--margin-col) minmax(0, 1fr) auto;
-  }
-
-  .ajakanJudul {
-    grid-column: 2;
-  }
-
-  .ajakanInner > p {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .ajakanInner > a {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-  }
-}
-
-.ajakanJudul {
-  font-size: var(--text-2xl);
-  line-height: var(--leading-2xl);
-  font-weight: 600;
 }

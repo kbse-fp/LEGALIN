@@ -1,17 +1,6 @@
-/* The opening: the question on the left, the box to start on the right. */
-.atas {
-  max-width: calc(var(--content-max) + 2 * var(--space-5));
+/* The start box sits centred on the closing band. */
+.kotak {
+  width: 100%;
+  max-width: 560px;
   margin: 0 auto;
-  padding: var(--space-7) var(--space-5) var(--space-8);
-  display: grid;
-  gap: var(--space-7);
-  align-items: start;
-}
-
-@media (min-width: 960px) {
-  .atas {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: var(--space-8);
-    padding-top: var(--space-9);
-  }
 }

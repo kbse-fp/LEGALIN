@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./api/client", async (importOriginal) => {
@@ -23,14 +23,19 @@ describe("Beranda", () => {
   it("opens with the question, the numbered sections, and a way into the check", () => {
     render(<App />);
     expect(
-      screen.getByRole("heading", { level: 1, name: /Izin apa yang wajib dimiliki/ }),
+      screen.getByRole("heading", { level: 1, name: /Kepastian izin untuk usaha makanan/ }),
     ).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Tiga status, tanpa tebakan" })).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Dasar hukum yang digunakan" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Mulai pemeriksaan/ }).getAttribute("href")).toBe(
-      "#/periksa",
-    );
-    expect(screen.getByRole("link", { name: "Beranda" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("heading", { name: "Tiga status, tanpa tebakan." })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Dasar hukum yang digunakan." })).toBeTruthy();
+    const mulai = screen.getAllByRole("link", { name: /Mulai pemeriksaan/ });
+    expect(mulai.length).toBeGreaterThan(0);
+    for (const a of mulai) expect(a.getAttribute("href")).toBe("#/periksa");
+    expect(screen.getByRole("contentinfo").textContent).toContain("PP 28/2025");
+    expect(
+      within(screen.getByRole("navigation", { name: "Halaman" }))
+        .getByRole("link", { name: "Beranda" })
+        .getAttribute("aria-current"),
+    ).toBe("page");
   });
 
   it("starts the check from the home page with the activity already chosen", async () => {
@@ -91,8 +96,10 @@ describe("Bandingkan", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Bandingkan profil" })).toBeTruthy();
     const remah = screen.getByRole("navigation", { name: "Remah roti" });
     expect(remah.querySelector("a")?.getAttribute("href")).toBe("#/");
-    expect(screen.getByRole("link", { name: "Bandingkan" }).getAttribute("aria-current")).toBe(
-      "page",
-    );
+    expect(
+      within(screen.getByRole("navigation", { name: "Halaman" }))
+        .getByRole("link", { name: "Bandingkan" })
+        .getAttribute("aria-current"),
+    ).toBe("page");
   });
 });
