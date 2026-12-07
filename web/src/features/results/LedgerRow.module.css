@@ -1,5 +1,5 @@
 .row {
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line-strong);
 }
 
 .kepala {
@@ -8,7 +8,7 @@
   align-items: center;
   gap: var(--space-3);
   width: calc(100% + 2 * var(--space-3));
-  min-height: 56px;
+  min-height: 54px;
   margin: 0 calc(-1 * var(--space-3));
   padding: var(--space-3);
   border: 0;
@@ -24,10 +24,11 @@
 }
 
 .nomor {
+  min-width: 2ch;
   font-family: var(--font-serif);
   font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-accent-strong);
+  font-weight: 700;
+  color: var(--color-ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -38,7 +39,7 @@
 }
 
 .judul {
-  font-weight: 600;
+  font-weight: 650;
   color: var(--color-ink);
 }
 
@@ -70,7 +71,7 @@
   margin: 0 0 var(--space-4) var(--space-6);
   padding: var(--space-4);
   background: var(--color-canvas);
-  border-left: 2px solid var(--color-accent);
+  border-left: 3px solid var(--color-ink);
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
 }
 
@@ -79,9 +80,10 @@
 }
 
 .panelJudul {
-  font-family: var(--font-serif);
-  font-weight: 650;
-  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink);
 }
 
 .catatan {

@@ -1,3 +1,5 @@
+/* Four numbered boxes on a rule, like the tabs of a form. */
+
 .stepper {
   list-style: none;
   padding: 0;
@@ -11,7 +13,6 @@
   min-width: 0;
 }
 
-/* The line that joins one step to the next. */
 .item + .item::before {
   content: "";
   position: absolute;
@@ -19,12 +20,12 @@
   right: calc(50% + 22px);
   left: calc(-50% + 22px);
   height: 2px;
-  background: var(--color-line);
+  background: var(--color-line-strong);
 }
 
 .item.selesai + .item::before,
 .item.aktif::before {
-  background: var(--color-accent);
+  background: var(--color-primary);
 }
 
 .tombol {
@@ -46,14 +47,16 @@ button.tombol {
 .bulat {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 2px solid var(--color-line-strong);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-stamp);
+  border: 1.5px solid var(--color-control-border);
   background: var(--color-paper);
   color: var(--color-ink-muted);
   font-family: var(--font-serif);
+  font-size: var(--text-base);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .label {
@@ -67,7 +70,6 @@ button.tombol {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  box-shadow: 0 0 0 4px var(--status-wajib-tint);
 }
 
 .aktif .label {
@@ -75,9 +77,9 @@ button.tombol {
 }
 
 .selesai .bulat {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+  background: var(--color-paper);
+  color: var(--color-primary);
 }
 
 .selesai .label {

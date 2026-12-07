@@ -1,6 +1,4 @@
-import { Scale } from "lucide-react";
 import type { ReactNode } from "react";
-import { Ornament } from "../Ornament";
 import styles from "./AppShell.module.css";
 
 export interface NavItem {
@@ -21,9 +19,8 @@ export interface AppShellProps {
 }
 
 /**
- * Page frame from docs/DESIGN_SYSTEM.md ("Layout"): a deep maroon header with
- * the views, an optional full-width hero, the page content, and a footer with
- * the disclaimer.
+ * Letterhead frame: a wordmark and a double rule on top, the page between,
+ * and a colophon with the disclaimer at the foot.
  */
 export function AppShell({ nav = [], homeHref = "#/", hero, children }: AppShellProps) {
   return (
@@ -34,13 +31,8 @@ export function AppShell({ nav = [], homeHref = "#/", hero, children }: AppShell
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a href={homeHref} className={styles.brand} aria-label="LEGALIN, ke beranda">
-            <span className={styles.mark} aria-hidden="true">
-              <Scale size={20} strokeWidth={1.75} />
-            </span>
-            <span className={styles.brandText}>
-              <span className={styles.brandName}>LEGALIN</span>
-              <span className={styles.brandTag}>Perizinan usaha makanan dan minuman</span>
-            </span>
+            <span className={styles.brandName}>LEGALIN</span>
+            <span className={styles.brandTag}>Perizinan usaha makanan &amp; minuman</span>
           </a>
           {nav.length > 0 && (
             <nav aria-label="Halaman" className={styles.nav}>
@@ -67,18 +59,13 @@ export function AppShell({ nav = [], homeHref = "#/", hero, children }: AppShell
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <span className={styles.footerMark} aria-hidden="true">
-            <Scale size={22} strokeWidth={1.5} />
-          </span>
           <p className={styles.footerBrand}>LEGALIN</p>
-          <Ornament align="center" tone="onPrimary" />
           <p className={styles.footerText}>
-            LEGALIN membantu memahami kewajiban perizinan. Untuk pengajuan, gunakan OSS atau hubungi
-            DPMPTSP setempat.
+            LEGALIN membantu memahami kewajiban perizinan. Untuk pengajuan, gunakan OSS atau
+            hubungi DPMPTSP setempat.
           </p>
           <p className={styles.footerMeta}>
-            Sistem berbasis pengetahuan · Rekayasa Sistem Berbasis Pengetahuan, Institut Teknologi
-            Sepuluh Nopember
+            Sistem Berbasis Pengetahuan · EF234505 Rekayasa Sistem Berbasis Pengetahuan, ITS
           </p>
         </div>
       </footer>

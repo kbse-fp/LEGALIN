@@ -1,5 +1,15 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
+}
+
+.judul {
+  padding-bottom: var(--space-3);
+  border-bottom: 1.5px solid var(--color-line-strong);
+}
+
+.seksi + .seksi {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
 }

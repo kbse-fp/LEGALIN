@@ -1,7 +1,16 @@
-import { GitCompareArrows, PencilLine } from "lucide-react";
-import { useRef } from "react";
-import { ButtonLink, Button, PageHeader, Stepper } from "../components";
-import { LengkapiData, RingkasanProfil, Wizard, type Referensi } from "../features/profile";
+import { GitCompareArrows, PencilLine, RotateCcw } from "lucide-react";
+import { useRef, useState } from "react";
+import { Button, ButtonLink, PageHeader, Stepper } from "../components";
+import {
+  LengkapiData,
+  PRESET_PERIKSA,
+  profilAwal,
+  RingkasanProfil,
+  Wizard,
+  type PresetPeriksa,
+  type ProfilAction,
+  type Referensi,
+} from "../features/profile";
 import { kumpulkanInfoKurang, ResultsView } from "../features/results";
 import { LANGKAH_HASIL, type Pemeriksaan } from "../hooks/usePemeriksaan";
 import { hrefRute } from "../hooks/useRute";
@@ -21,12 +30,19 @@ export interface CheckPageProps {
 }
 
 /**
- * Pemeriksaan: the step-by-step check. While answering, the current step sits
- * on a sheet with the answers summary beside it; the result takes the full width.
+ * Pemeriksaan: step-by-step check with one-click demo presets so presenters
+ * can jump between standard, incomplete-data, KBLI-2025, and unlisted cases.
  */
 export function CheckPage({ referensi, pemeriksaan: p }: CheckPageProps) {
   const atasRef = useRef<HTMLDivElement>(null);
+  const [presetAktifId, setPresetAktifId] = useState<string | null>(null);
   const diHasil = p.langkah >= LANGKAH_HASIL && p.hasil !== null;
+  const presetAktif = PRESET_PERIKSA.find((x) => x.id === presetAktifId) ?? null;
+
+  function dispatchDanLepasPreset(action: ProfilAction) {
+    setPresetAktifId(null);
+    p.dispatch(action);
+  }
 
   function pindah(l: number) {
     p.setLangkah(l);
@@ -38,6 +54,22 @@ export function CheckPage({ referensi, pemeriksaan: p }: CheckPageProps) {
     if (ok && gulir) gulirKe(atasRef.current);
   }
 
+  async function pakaiPreset(preset: PresetPeriksa) {
+    setPresetAktifId(preset.id);
+    p.muatProfil(preset.profil, 0);
+    if (preset.langsungPeriksa) {
+      const ok = await p.periksaDengan(preset.profil);
+      if (ok) gulirKe(atasRef.current);
+    } else {
+      gulirKe(atasRef.current);
+    }
+  }
+
+  function resetProfil() {
+    setPresetAktifId(null);
+    p.muatProfil(profilAwal(), 0);
+  }
+
   return (
     <>
       <PageHeader
@@ -47,11 +79,49 @@ export function CheckPage({ referensi, pemeriksaan: p }: CheckPageProps) {
       />
 
       <div ref={atasRef} className={styles.wadah}>
+        {referensi.status === "siap" && (
+          <div className={styles.demoBar} role="region" aria-label="Skenario demo">
+            <div className={styles.demoBaris}>
+              <span className={styles.demoLabel}>Skenario demo:</span>
+              <div className={styles.demoDaftar}>
+                {PRESET_PERIKSA.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    className={styles.demoChip}
+                    aria-pressed={presetAktifId === preset.id}
+                    disabled={p.sedangMemuat}
+                    onClick={() => void pakaiPreset(preset)}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+                {p.profil.kegiatan.length > 0 && (
+                  <button
+                    type="button"
+                    className={styles.demoReset}
+                    disabled={p.sedangMemuat}
+                    onClick={resetProfil}
+                  >
+                    <RotateCcw size={14} aria-hidden="true" />
+                    Reset
+                  </button>
+                )}
+              </div>
+            </div>
+            {presetAktif && <p className={styles.demoInfo}>{presetAktif.ringkas}</p>}
+          </div>
+        )}
+
         <div className={styles.stepper}>
           <Stepper
             langkah={LABEL_LANGKAH}
             aktif={diHasil ? LANGKAH_HASIL : Math.min(p.langkah, LANGKAH_HASIL - 1)}
-            onPilih={(i) => (i < p.langkah ? pindah(i) : undefined)}
+            onPilih={(i) => {
+              if (i < p.langkah || (i < LANGKAH_HASIL && p.profil.kegiatan.length > 0)) {
+                pindah(i);
+              }
+            }}
           />
         </div>
 
@@ -63,7 +133,7 @@ export function CheckPage({ referensi, pemeriksaan: p }: CheckPageProps) {
                 langkah={Math.min(p.langkah, LANGKAH_HASIL - 1)}
                 onLangkah={pindah}
                 profil={p.profil}
-                dispatch={p.dispatch}
+                dispatch={dispatchDanLepasPreset}
                 referensi={referensi}
                 kesalahan={p.kesalahan}
                 pesanError={p.apiError?.pesan}
@@ -105,7 +175,7 @@ export function CheckPage({ referensi, pemeriksaan: p }: CheckPageProps) {
                     idPrefix={ID_FORM}
                     items={kumpulkanInfoKurang(p.hasil!)}
                     profil={p.profil}
-                    dispatch={p.dispatch}
+                    dispatch={dispatchDanLepasPreset}
                     kbli={referensi.kbli}
                     pertanyaan={referensi.pertanyaan}
                     onPerbarui={() => void periksa(false)}

@@ -9,6 +9,9 @@ import { ReasonChain } from "./ReasonChain";
 export interface LedgerRowProps {
   dokumen: HasilDokumen;
   nomor: number;
+  /** Optional controlled expansion state; falls back to internal state when omitted. */
+  terbuka?: boolean;
+  onToggle?: () => void;
 }
 
 /**
@@ -16,8 +19,9 @@ export interface LedgerRowProps {
  * number, name, a one-line note, and the stamp; pressing it unfolds the
  * reasons and their articles.
  */
-export function LedgerRow({ dokumen, nomor }: LedgerRowProps) {
-  const [terbuka, setTerbuka] = useState(false);
+export function LedgerRow({ dokumen, nomor, terbuka: terbukaProp, onToggle }: LedgerRowProps) {
+  const [terbukaLokal, setTerbukaLokal] = useState(false);
+  const terbuka = terbukaProp ?? terbukaLokal;
   const panelId = useId();
   const catatan =
     dokumen.status === "belum_dapat_ditentukan" && dokumen.info_kurang.length > 0
@@ -33,7 +37,7 @@ export function LedgerRow({ dokumen, nomor }: LedgerRowProps) {
         className={styles.kepala}
         aria-expanded={terbuka}
         aria-controls={panelId}
-        onClick={() => setTerbuka((t) => !t)}
+        onClick={() => (onToggle ? onToggle() : setTerbukaLokal((t) => !t))}
       >
         <span className={styles.nomor} aria-hidden="true">
           {String(nomor).padStart(2, "0")}

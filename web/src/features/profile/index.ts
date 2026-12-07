@@ -20,6 +20,8 @@ export {
   validasiProfil,
 } from "./profileState";
 export type { ProfilAction, ProfilForm } from "./profileState";
+export { PRESET_BANDINGKAN, PRESET_PERIKSA } from "./demoPresets";
+export type { PresetBandingkan, PresetPeriksa } from "./demoPresets";
 export { labelAtribut } from "./pertanyaanSingkat";
 export { useReferensi } from "./useReferensi";
 export type { Referensi } from "./useReferensi";

@@ -35,9 +35,9 @@ function Tanda({ jenis }: { jenis: StatusLook["tanda"] }) {
 }
 
 /**
- * The status stamp (docs/DESIGN_SYSTEM.md, "Status stamp"): an ink impression
- * with a heavy frame and a hairline inside it, the word in serif small capitals,
- * and a shaped mark, on a faint wash of the ink colour.
+ * The status stamp (docs/DESIGN_SYSTEM.md, "Status stamp"): a crisp
+ * rectangular badge with a 1.5px border, sans-serif bold label, and a distinct
+ * geometric mark on a subtle tint wash.
  */
 export function StatusStamp({ status }: StatusStampProps) {
   const { label, tanda, tone } = STATUS_LOOK[status];

@@ -9,6 +9,7 @@ import {
   profilReducer,
   validasiProfil,
   type KesalahanField,
+  type ProfilForm,
 } from "../features/profile";
 import { useRequest } from "./useRequest";
 
@@ -50,15 +51,28 @@ export function usePemeriksaan() {
     return !k.kegiatan;
   }
 
-  /** Runs the check. Resolves to true when the result is in. */
-  async function periksa(): Promise<boolean> {
-    const akhir = await evaluasi.jalankan(keRequest(profil));
+  /** Runs the check for a specific profile (used by current form and one-click demo presets). */
+  async function periksaDengan(profilTarget: ProfilForm): Promise<boolean> {
+    setKesalahanLokal({});
+    const akhir = await evaluasi.jalankan(keRequest(profilTarget));
     if (akhir?.status === "siap") {
       setLangkah(LANGKAH_HASIL);
       return true;
     }
     if (akhir?.status === "gagal") setLangkah(langkahUntukField(akhir.error.field));
     return false;
+  }
+
+  /** Runs the check for the current profile. Resolves to true when the result is in. */
+  async function periksa(): Promise<boolean> {
+    return periksaDengan(profil);
+  }
+
+  /** Replaces the current profile and jumps to a specific step (e.g. demo preset or reset). */
+  function muatProfil(profilBaru: ProfilForm, keLangkah = 0) {
+    dispatch({ type: "ganti", profil: profilBaru });
+    setKesalahanLokal({});
+    setLangkah(keLangkah);
   }
 
   return {
@@ -72,6 +86,8 @@ export function usePemeriksaan() {
     sedangMemuat: state.status === "memuat",
     bolehLanjut,
     periksa,
+    periksaDengan,
+    muatProfil,
   };
 }
 

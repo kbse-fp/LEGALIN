@@ -6,7 +6,7 @@ export type ButtonVariant = "primary" | "secondary" | "text" | "accent" | "ghost
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /**
    * primary: one per view; secondary: other actions; text: inline links.
-   * accent and ghostLight are for use on maroon (the hero): gold fill, or a light outline.
+   * accent and ghostLight are the same two looks for the home page hero.
    */
   variant?: ButtonVariant;
 }

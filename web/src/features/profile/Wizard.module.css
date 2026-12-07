@@ -9,15 +9,17 @@
   flex-direction: column;
   gap: var(--space-2);
   padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line-strong);
 }
 
 .nomor {
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--color-accent-strong);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .judul {
@@ -39,7 +41,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-line-strong);
 }
 
 /* Mobile: the actions stay reachable at the bottom of the screen. */
@@ -51,6 +53,6 @@
     padding: var(--space-3) var(--space-5);
     background: var(--color-paper);
     box-shadow: var(--shadow-raised);
-    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+    border-top: 1px solid var(--color-ink);
   }
 }

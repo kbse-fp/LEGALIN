@@ -31,16 +31,24 @@ export function ProfileForm(props: ProfileFormProps) {
       onSubmit={(e) => e.preventDefault()}
       noValidate
     >
-      <h2 id={judulId}>{judul}</h2>
+      <h2 id={judulId} className={styles.judul}>
+        {judul}
+      </h2>
       {pesanError && <Callout tone="error">{pesanError}</Callout>}
       <ReferensiGate referensi={referensi}>
         {(kbli, pertanyaan) => {
           const p = { idPrefix, profil, dispatch, kbli, pertanyaan, kesalahan };
           return (
             <>
-              <LangkahKegiatan {...p} />
-              <LangkahSkala {...p} />
-              <LangkahPertanyaan {...p} />
+              <div className={styles.seksi}>
+                <LangkahKegiatan {...p} />
+              </div>
+              <div className={styles.seksi}>
+                <LangkahSkala {...p} />
+              </div>
+              <div className={styles.seksi}>
+                <LangkahPertanyaan {...p} />
+              </div>
             </>
           );
         }}

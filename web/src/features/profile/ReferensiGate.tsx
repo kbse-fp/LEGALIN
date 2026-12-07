@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { KbliItem, Pertanyaan } from "../../api/types";
 import { Button, Callout } from "../../components";
+import styles from "./ReferensiGate.module.css";
 import type { Referensi } from "./useReferensi";
 
 export interface ReferensiGateProps {
@@ -11,7 +12,11 @@ export interface ReferensiGateProps {
 /** Shows loading and error states until the KBLI list and the questions are in. */
 export function ReferensiGate({ referensi, children }: ReferensiGateProps) {
   if (referensi.status === "memuat") {
-    return <p role="status">Memuat daftar KBLI…</p>;
+    return (
+      <p role="status" className={styles.memuat}>
+        Memuat daftar KBLI dan pertanyaan…
+      </p>
+    );
   }
   if (referensi.status === "gagal") {
     return (

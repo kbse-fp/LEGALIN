@@ -42,4 +42,15 @@ describe("CompareView", () => {
     expect(screen.getByRole("heading", { name: "Hasil sebelum" })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Hasil sesudah" })).toBeTruthy();
   });
+
+  it("activates a one-click comparison preset with description", async () => {
+    render(<CompareView referensi={referensi} profilAwal={awal} />);
+    const presetBtn = screen.getByRole("button", { name: "Restoran 56101: Mikro → Kecil" });
+    fireEvent.click(presetBtn);
+    expect(presetBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(
+      screen.getByText("Modal Rp800 jt → Rp3 M: memicu Sertifikat Standar terverifikasi dan SLHS."),
+    ).toBeTruthy();
+    expect(await screen.findByText("Skala usaha berubah dari mikro ke kecil")).toBeTruthy();
+  });
 });

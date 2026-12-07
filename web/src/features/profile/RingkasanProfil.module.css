@@ -2,17 +2,16 @@
   display: flex;
   flex-direction: column;
   background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-primary);
+  border: 1px solid var(--color-line-strong);
+  border-top: var(--rule-heavy);
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-sheet);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
 
 .judul {
   padding: var(--space-4) var(--space-5);
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-ink);
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
 }
@@ -25,14 +24,14 @@
 }
 
 .bagian + .bagian {
-  border-top: 1px dashed var(--color-line-strong);
+  border-top: 1px solid var(--color-line-strong);
 }
 
 .kepala {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--color-accent-strong);
+  color: var(--color-ink-muted);
 }
 
 .kepala h3 {
@@ -41,12 +40,15 @@
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-accent-strong);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
 }
 
 .ubah {
+  min-height: 36px;
   padding: var(--space-1) var(--space-2);
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2));
   border: 0;
   background: none;
   color: var(--color-primary);
@@ -57,7 +59,7 @@
 }
 
 .ubah:hover {
-  background: var(--color-canvas);
+  background: var(--color-surface);
   text-decoration: underline;
 }
 
@@ -98,14 +100,19 @@
 }
 
 .kosong,
-.sub {
+.sub,
+.subAngka {
   color: var(--color-ink-muted);
   font-weight: 400;
 }
 
+.subAngka {
+  font-variant-numeric: tabular-nums;
+}
+
 .meter {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-stamp);
   background: var(--color-surface);
   overflow: hidden;
 }
@@ -113,8 +120,8 @@
 .meterIsi {
   display: block;
   height: 100%;
-  background: var(--color-accent);
-  border-radius: 999px;
+  background: var(--color-primary);
+  border-radius: var(--radius-stamp);
   transition: width 150ms ease;
 }
 

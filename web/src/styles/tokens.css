@@ -1,37 +1,43 @@
 /* Design tokens. Source of truth: docs/DESIGN_SYSTEM.md ("Tokens file").
-   Change a value there first, then here. Components use these variables,
-   never raw hex values. Every text colour meets WCAG AA on its background. */
+   Register Perizinan: warm paper, near-black ink, stamp-ink blue for action,
+   hairline rules, and almost square corners, like a printed government form. */
 
 :root {
-  /* Ink and paper: dark ink on a cream page, white sheets for documents and inputs. */
-  --color-ink: #231a1c;
-  --color-ink-muted: #625759;
-  --color-canvas: #f8f4ec;
-  --color-paper: #ffffff;
-  --color-surface: #f1eadc;
-  --color-line: #e4d9c6;
-  --color-line-strong: #cdbd9f;
+  /* Ink and paper */
+  --color-ink: #16181d;
+  --color-ink-muted: #565a63;
+  --color-canvas: #f3f0e7;
+  --color-paper: #fdfcf8;
+  --color-surface: #ebe7da;
+  --color-line: #d9d4c4;
+  --color-line-strong: #b4ae9a;
+  /* Borders of inputs and buttons: at least 3:1 on paper (WCAG 1.4.11). */
+  --color-control-border: #8a8470;
 
-  /* Maroon: brand, primary actions, headings, focus; also the Wajib stamp. */
-  --color-primary: #6e1a26;
-  --color-primary-strong: #4e111b;
-  --color-primary-deep: #3a0c14;
-  --color-on-primary: #ffffff;
-  --color-on-primary-muted: #eadfd0;
+  /* Stamp-ink blue: primary actions, active states, links, and the Wajib stamp. */
+  --color-primary: #22318f;
+  --color-primary-strong: #16215f;
+  --color-primary-deep: #101320;
+  --color-on-primary: #fdfcf8;
+  --color-on-primary-muted: #cbd5e1;
 
-  /* Gold: ornaments only (rules, dividers, illustration, icons on maroon). Never carries meaning. */
-  --color-accent: #a8823a;
-  --color-accent-strong: #7d5f22;
-  --color-accent-on-primary: #e2c37a;
+  --color-accent: #22318f;
+  --color-accent-strong: #16215f;
+  --color-accent-on-primary: #aab4ec;
 
-  --status-wajib: #6e1a26;
-  --status-wajib-tint: #f5e6e8;
-  --status-tidak: #256641;
-  --status-tidak-tint: #e3f1e8;
-  --status-belum: #874f00;
-  --status-belum-tint: #faebd3;
-  --status-error: #b42318;
-  --status-error-tint: #feeceb;
+  --status-wajib: #22318f;
+  --status-wajib-tint: #eaecf8;
+  --status-wajib-border: #c2c8e9;
+  --status-tidak: #1d6a38;
+  --status-tidak-tint: #e8f2ea;
+  --status-tidak-border: #b7d6c0;
+  --status-belum: #8a4b00;
+  --status-belum-tint: #faf0d9;
+  --status-belum-border: #e4c98f;
+  --status-error: #a4171b;
+  --status-error-tint: #faeaea;
+  --status-error-border: #e6b6b6;
+  --color-on-primary-tint: rgb(253 252 248 / 0.2);
 
   --font-sans: "Plus Jakarta Sans Variable", "Segoe UI", Roboto, Arial, sans-serif;
   --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
@@ -50,8 +56,8 @@
   --leading-2xl: 2.25rem;
   --text-3xl: 2.25rem;
   --leading-3xl: 2.75rem;
-  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
-  --leading-display: 1.05;
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --leading-display: 1.04;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -61,19 +67,23 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
-  --space-9: 6rem;
+  --space-9: 5rem;
 
-  --radius-stamp: 3px;
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  /* Almost square, like a rubber stamp and a printed form. */
+  --radius-stamp: 2px;
+  --radius-control: 3px;
+  --radius-panel: 3px;
 
-  /* Sheets sit on the page like paper on a desk; dialogs and the mobile bar float. */
-  --shadow-sheet: 0 1px 2px rgb(35 26 28 / 0.06), 0 12px 32px rgb(58 12 20 / 0.08);
-  --shadow-raised: 0 4px 16px rgb(35 26 28 / 0.14);
+  /* Structure comes from rules, not shadows. */
+  --rule-heavy: 3px solid var(--color-ink);
+  --rule-double: 3px double var(--color-ink);
+  --shadow-sheet: none;
+  --shadow-raised: 0 -2px 0 var(--color-line);
   --focus-ring: 2px solid var(--color-primary);
 
   --content-max: 1200px;
   --reading-max: 820px;
+  --header-offset: 5rem;
 
   /* Documentation only: @media rules use the literal values 640px and 960px. */
   --bp-sm: 640px;

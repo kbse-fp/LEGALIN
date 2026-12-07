@@ -68,6 +68,13 @@ describe("Pemeriksaan", () => {
     fireEvent.click(screen.getByRole("button", { name: /Ubah jawaban/ }));
     expect(screen.getByText("Langkah 1 dari 4")).toBeTruthy();
   });
+
+  it("lets presenters jump into a one-click demo preset", async () => {
+    render(<App />);
+    const presetBtn = await screen.findByRole("button", { name: "Warung 56102 (Lengkap)" });
+    fireEvent.click(presetBtn);
+    expect(await screen.findByText(/15 dokumen diperiksa/)).toBeTruthy();
+  });
 });
 
 describe("Bandingkan", () => {

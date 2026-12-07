@@ -1,8 +1,7 @@
-import { Scale } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import type { HasilEvaluasi, Status } from "../../api/types";
 import { STATUS_URUTAN } from "../../api/types";
-import { Ornament, statusLabel } from "../../components";
+import { statusLabel } from "../../components";
 import { Citation } from "./Citation";
 import {
   formatTanggal,
@@ -28,8 +27,8 @@ export interface ResultsViewProps {
 type Saring = "semua" | Status;
 
 /**
- * The result as a document: a certificate-style summary (counts, scale,
- * activities), then every document grouped by category, with a status filter.
+ * Clean civic ledger: a crisp summary header (counts, scale, activities),
+ * optional missing-data panel, and documents grouped by category with filter chips.
  */
 export function ResultsView({
   hasil,
@@ -40,30 +39,33 @@ export function ResultsView({
   const { usaha, kemudahan } = hasil.skala;
   const idDasar = useId();
   const [saring, setSaring] = useState<Saring>("semua");
+  const [bawaanTerbuka, setBawaanTerbuka] = useState(false);
+  const [overrideBuka, setOverrideBuka] = useState<Record<string, boolean>>({});
   const tampil =
     saring === "semua" ? hasil.dokumen : hasil.dokumen.filter((d) => d.status === saring);
+  const semuaTerbuka =
+    tampil.length > 0 && tampil.every((d) => overrideBuka[d.id] ?? bawaanTerbuka);
   let nomor = 0;
+
+  function toggleSemua() {
+    setBawaanTerbuka(!semuaTerbuka);
+    setOverrideBuka({});
+  }
+
+  function toggleBaris(id: string) {
+    setOverrideBuka((prev) => ({ ...prev, [id]: !(prev[id] ?? bawaanTerbuka) }));
+  }
 
   return (
     <div className={styles.hasil}>
       <header className={styles.berkas}>
-        <span className={`${styles.sudut} ${styles.kiriAtas}`} aria-hidden="true" />
-        <span className={`${styles.sudut} ${styles.kananAtas}`} aria-hidden="true" />
-        <span className={`${styles.sudut} ${styles.kiriBawah}`} aria-hidden="true" />
-        <span className={`${styles.sudut} ${styles.kananBawah}`} aria-hidden="true" />
-        <Scale className={styles.watermark} aria-hidden="true" strokeWidth={0.75} />
-
         <div className={styles.berkasKepala}>
-          <span className={styles.segel} aria-hidden="true">
-            <Scale size={22} strokeWidth={1.5} />
-          </span>
           <div className={styles.judulBlok}>
             <h2 className={styles.judul}>{judul}</h2>
             <p className={styles.tanggal}>Per {formatTanggal(hasil.tanggal_periksa)}</p>
           </div>
           {aksi && <div className={styles.aksi}>{aksi}</div>}
         </div>
-        <Ornament align="center" />
 
         <p className="visually-hidden">{kalimatRingkasan(hasil.dokumen.length, hasil.ringkasan)}</p>
         <ul className={styles.angka} aria-hidden="true">
@@ -125,22 +127,29 @@ export function ResultsView({
       {lengkapi}
 
       <section aria-label="Daftar dokumen" className={styles.dokumen}>
-        <div className={styles.saring} role="group" aria-label="Saring menurut status">
-          {(["semua", ...STATUS_URUTAN] as Saring[]).map((s) => (
-            <button
-              key={s}
-              type="button"
-              className={styles.chip}
-              data-status={s}
-              aria-pressed={saring === s}
-              onClick={() => setSaring(s)}
-            >
-              {s === "semua" ? "Semua" : statusLabel(s)}
-              <span className={styles.chipJumlah}>
-                {s === "semua" ? hasil.dokumen.length : hasil.ringkasan[s]}
-              </span>
+        <div className={styles.alatBar}>
+          <div className={styles.saring} role="group" aria-label="Saring menurut status">
+            {(["semua", ...STATUS_URUTAN] as Saring[]).map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={styles.chip}
+                data-status={s}
+                aria-pressed={saring === s}
+                onClick={() => setSaring(s)}
+              >
+                {s === "semua" ? "Semua" : statusLabel(s)}
+                <span className={styles.chipJumlah}>
+                  {s === "semua" ? hasil.dokumen.length : hasil.ringkasan[s]}
+                </span>
+              </button>
+            ))}
+          </div>
+          {tampil.length > 0 && (
+            <button type="button" className={styles.toggleSemua} onClick={toggleSemua}>
+              {semuaTerbuka ? "Tutup semua alasan" : "Buka semua alasan"}
             </button>
-          ))}
+          )}
         </div>
 
         {kelompokkan(tampil).map(([kategori, isi]) => (
@@ -155,7 +164,13 @@ export function ResultsView({
             </h3>
             <ul className={styles.ledger}>
               {isi.map((d) => (
-                <LedgerRow key={d.id} dokumen={d} nomor={++nomor} />
+                <LedgerRow
+                  key={d.id}
+                  dokumen={d}
+                  nomor={++nomor}
+                  terbuka={overrideBuka[d.id] ?? bawaanTerbuka}
+                  onToggle={() => toggleBaris(d.id)}
+                />
               ))}
             </ul>
           </section>

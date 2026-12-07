@@ -1,11 +1,94 @@
 .wadah {
-  max-width: calc(1120px + 2 * var(--space-5));
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-7) var(--space-5) var(--space-8);
+  padding: var(--space-5) var(--space-5) var(--space-8);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
   scroll-margin-top: var(--space-2);
+}
+
+/* Demo shortcuts are tooling, not product: a dashed outline keeps them apart from the form. */
+.demoBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-control-border);
+  border-radius: var(--radius-panel);
+}
+
+.demoBaris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.demoLabel {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.demoDaftar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.demoChip,
+.demoReset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-control-border);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.demoChip:hover:not(:disabled),
+.demoReset:hover:not(:disabled) {
+  background: var(--color-surface);
+  border-color: var(--color-ink);
+}
+
+.demoChip[aria-pressed="true"] {
+  background: var(--status-wajib-tint);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.demoReset {
+  border-style: dashed;
+  color: var(--color-ink-muted);
+}
+
+.demoChip:disabled,
+.demoReset:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.demoInfo {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
 }
 
 .stepper {
@@ -16,7 +99,7 @@
 
 .dua {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-5);
   align-items: start;
 }
 
@@ -27,7 +110,7 @@
 
   .samping {
     position: sticky;
-    top: var(--space-4);
+    top: var(--header-offset);
   }
 }
 
@@ -38,18 +121,18 @@
   }
 }
 
+/* The step sheet: a form page with a heavy rule across the top. */
 .lembar {
   background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-accent);
+  border: 1px solid var(--color-line-strong);
+  border-top: var(--rule-heavy);
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-sheet);
   padding: var(--space-5);
 }
 
 @media (min-width: 640px) {
   .lembar {
-    padding: var(--space-7);
+    padding: var(--space-6);
   }
 }
 
@@ -61,7 +144,8 @@
 
 .disclaimer {
   margin-top: var(--space-5);
-  text-align: center;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line-strong);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   color: var(--color-ink-muted);

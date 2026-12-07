@@ -7,9 +7,12 @@
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-control);
   border: 1px solid transparent;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
 }
 
 .button:disabled {
@@ -17,23 +20,32 @@
   opacity: 0.6;
 }
 
-.primary {
+/* One per view: the action the page is for. */
+.primary,
+.accent {
   background: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
 .primary:hover:not(:disabled),
-.primary:active:not(:disabled) {
+.primary:active:not(:disabled),
+.accent:hover:not(:disabled),
+.accent:active:not(:disabled) {
   background: var(--color-primary-strong);
+  border-color: var(--color-primary-strong);
 }
 
-.secondary {
+/* Everything else: ink outline on paper, like a form box. */
+.secondary,
+.ghostLight {
   background: var(--color-paper);
-  border-color: var(--color-line);
+  border-color: var(--color-ink);
   color: var(--color-ink);
 }
 
-.secondary:hover:not(:disabled) {
+.secondary:hover:not(:disabled),
+.ghostLight:hover:not(:disabled) {
   background: var(--color-surface);
 }
 
@@ -49,30 +61,9 @@
   text-decoration: underline;
 }
 
-.accent {
-  background: var(--color-accent-on-primary);
-  color: var(--color-primary-deep);
-  padding-inline: var(--space-5);
-}
-
-.accent:hover:not(:disabled) {
-  background: var(--color-on-primary);
-}
-
+.accent,
 .ghostLight {
-  background: transparent;
-  border-color: rgb(255 255 255 / 0.55);
-  color: var(--color-on-primary);
   padding-inline: var(--space-5);
-}
-
-.ghostLight:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.1);
-}
-
-.accent:focus-visible,
-.ghostLight:focus-visible {
-  outline-color: var(--color-accent-on-primary);
 }
 
 .link {

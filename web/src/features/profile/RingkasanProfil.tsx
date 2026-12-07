@@ -1,4 +1,4 @@
-import { CalendarDays, CircleDashed, ClipboardList, Coins, Store } from "lucide-react";
+import { CircleDashed } from "lucide-react";
 import type { KbliItem, Pertanyaan } from "../../api/types";
 import { formatRupiah } from "../../components";
 import { formatTanggal } from "../results";
@@ -32,7 +32,6 @@ export function RingkasanProfil({ profil, kbli, pertanyaan, onUbah }: RingkasanP
 
       <section className={styles.bagian}>
         <header className={styles.kepala}>
-          <Store size={16} aria-hidden="true" />
           <h3>Kegiatan</h3>
           <button type="button" className={styles.ubah} onClick={() => onUbah(0)}>
             Ubah
@@ -56,7 +55,6 @@ export function RingkasanProfil({ profil, kbli, pertanyaan, onUbah }: RingkasanP
 
       <section className={styles.bagian}>
         <header className={styles.kepala}>
-          <Coins size={16} aria-hidden="true" />
           <h3>Skala usaha</h3>
           <button type="button" className={styles.ubah} onClick={() => onUbah(1)}>
             Ubah
@@ -88,7 +86,6 @@ export function RingkasanProfil({ profil, kbli, pertanyaan, onUbah }: RingkasanP
 
       <section className={styles.bagian}>
         <header className={styles.kepala}>
-          <ClipboardList size={16} aria-hidden="true" />
           <h3>Pertanyaan</h3>
           <button type="button" className={styles.ubah} onClick={() => onUbah(2)}>
             Ubah
@@ -100,7 +97,7 @@ export function RingkasanProfil({ profil, kbli, pertanyaan, onUbah }: RingkasanP
             style={{ width: `${daftar.length ? (dijawab / daftar.length) * 100 : 0}%` }}
           />
         </p>
-        <p className={styles.sub}>
+        <p className={styles.subAngka}>
           {dijawab} dari {daftar.length} dijawab
         </p>
         <ul className={styles.jawaban}>
@@ -125,7 +122,6 @@ export function RingkasanProfil({ profil, kbli, pertanyaan, onUbah }: RingkasanP
 
       <section className={styles.bagian}>
         <header className={styles.kepala}>
-          <CalendarDays size={16} aria-hidden="true" />
           <h3>Tanggal pemeriksaan</h3>
         </header>
         <p>{formatTanggal(profil.tanggal_periksa)}</p>

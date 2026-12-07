@@ -61,4 +61,15 @@ describe("ResultsView", () => {
     expect(within(daftar).getAllByRole("listitem")).toHaveLength(3);
     expect(within(daftar).queryByText("Izin")).toBeNull();
   });
+
+  it("expands and collapses all reason chains in bulk", () => {
+    render(<ResultsView hasil={EVALUASI_FIXTURE} />);
+    const toggle = screen.getByRole("button", { name: "Buka semua alasan" });
+    fireEvent.click(toggle);
+    expect(screen.getByRole("button", { name: "Tutup semua alasan" })).toBeTruthy();
+    const nib = screen.getByRole("button", { name: /Nomor Induk Berusaha/ });
+    expect(nib.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Tutup semua alasan" }));
+    expect(nib.getAttribute("aria-expanded")).toBe("false");
+  });
 });

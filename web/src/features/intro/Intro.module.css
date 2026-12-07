@@ -1,35 +1,141 @@
-/* ------------------------------------------------------------ card grids */
+/* ------------------------------------------------- hero worked example */
 
-.kartu3,
-.kartu4 {
+/* An excerpt of a result, drawn like a page of the register. */
+.contoh {
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-top: var(--rule-heavy);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+.contohKepala {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.contohJudul {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+}
+
+.contohMeta {
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.contohDaftar {
   list-style: none;
   padding: 0;
+  margin: 0;
+}
+
+.contohBaris {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.contohBaris + .contohBaris {
+  border-top: 1px solid var(--color-line);
+}
+
+.contohInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contohNama {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 650;
+  color: var(--color-ink);
+}
+
+.contohSitasi {
+  font-family: var(--font-serif);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  color: var(--color-ink-muted);
+}
+
+.contohKaki {
+  border-top: 1px solid var(--color-ink);
+  background: var(--color-surface);
+}
+
+.contohTautan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 650;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.contohTautan:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------- ruled rows */
+
+/* The sections of the home page are tables, not card grids: one ruled row per item. */
+.baris {
+  list-style: none;
+  padding: 0;
+  border-top: 2px solid var(--color-ink);
+}
+
+.baris > li {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-line-strong);
 }
 
 @media (min-width: 640px) {
-  .kartu3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .kartu4 {
-    grid-template-columns: repeat(2, 1fr);
+  .baris > li {
+    align-items: baseline;
   }
 }
 
-@media (min-width: 960px) {
-  .kartu4 {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.nomor {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-muted);
 }
 
 .kartuJudul {
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
+  font-weight: 650;
+  color: var(--color-ink);
 }
 
 .kartuTeks {
+  max-width: 62ch;
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   color: var(--color-ink-muted);
@@ -37,187 +143,120 @@
 
 /* ---------------------------------------------------------- how it works */
 
-.cara {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-7) var(--space-5) var(--space-6);
-  text-align: center;
-  background: var(--color-canvas);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-panel);
-}
-
-.romawi {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-5);
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  font-weight: 650;
-  color: var(--color-accent-strong);
-}
-
-.ikonBulat {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: var(--color-accent-on-primary);
-  box-shadow:
-    inset 0 0 0 3px var(--color-primary),
-    inset 0 0 0 4px var(--color-accent-on-primary);
+@media (min-width: 640px) {
+  .cara {
+    grid-template-columns: 56px minmax(160px, 240px) minmax(0, 1fr);
+  }
 }
 
 /* ------------------------------------------------------- three statuses */
 
 .status {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding: var(--space-6) var(--space-5);
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-top: 4px solid currentColor;
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-sheet);
+  justify-items: start;
 }
 
-.status_wajib {
-  color: var(--status-wajib);
-}
-
-.status_belum_dapat_ditentukan {
-  color: var(--status-belum);
-}
-
-.status_tidak_wajib {
-  color: var(--status-tidak);
+@media (min-width: 640px) {
+  .status {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+  }
 }
 
 /* ------------------------------------------------------------- coverage */
 
-.cakupan {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--color-canvas);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-panel);
+@media (min-width: 640px) {
+  .cakupan {
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
-.ikonKotak {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-control);
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  color: var(--color-primary);
+.cakupanIsi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .label {
   list-style: none;
   padding: 0;
-  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
 }
 
+@media (min-width: 640px) {
+  .label {
+    justify-content: flex-end;
+  }
+}
+
 .label li {
-  padding: 2px var(--space-2);
-  border-radius: 999px;
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-stamp);
   background: var(--color-paper);
-  border: 1px solid var(--color-line-strong);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-  font-weight: 600;
-  color: var(--color-primary);
+  font-weight: 650;
+  color: var(--color-ink);
 }
 
 /* ---------------------------------------------------------- legal basis */
 
-.dasar {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: var(--space-4);
-}
-
 @media (min-width: 640px) {
-  .dasar {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  .dasarItem {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
   }
-}
-
-.dasarItem {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-5);
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-primary);
-  border-radius: var(--radius-control);
-}
-
-.pasal {
-  position: absolute;
-  right: var(--space-3);
-  top: -6px;
-  font-family: var(--font-serif);
-  font-size: 4.5rem;
-  line-height: 1;
-  color: var(--color-accent);
-  opacity: 0.35;
 }
 
 .dasarDokumen {
   font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
   font-weight: 650;
-  color: var(--color-primary);
-  padding-right: var(--space-6);
+  color: var(--color-ink);
+}
+
+.dasarUntuk {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
 }
 
 /* ------------------------------------------------------- closing call */
 
+/* Set off by a dashed cut line, like the tear-off slip of a form. */
 .ajakan {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.1), transparent 60%),
-    var(--color-primary);
-  color: var(--color-on-primary);
-  border-top: 3px solid var(--color-accent);
+  padding: var(--space-7) var(--space-5);
+  background: var(--color-paper);
+  border-top: 2px dashed var(--color-control-border);
 }
 
 .ajakanInner {
-  max-width: var(--reading-max);
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-8) var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.ajakanTeksBlok {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  text-align: center;
+  gap: var(--space-1);
 }
 
 .ajakanJudul {
-  font-size: var(--text-3xl);
-  line-height: var(--leading-3xl);
-  color: var(--color-on-primary);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 .ajakanTeks {
-  color: var(--color-on-primary-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-ink-muted);
 }
