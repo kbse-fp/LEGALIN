@@ -35,13 +35,13 @@ figure {
   margin: 0;
 }
 
-/* Headings are set in the serif, like the titles of a regulation. */
+/* Headings are set in the serif, in ink, like the titles of a printed regulation. */
 h1,
 h2,
 h3 {
   font-family: var(--font-serif);
-  color: var(--color-primary);
-  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
 }
 
 h1 {
@@ -63,7 +63,7 @@ h3 {
 }
 
 ::selection {
-  background: var(--status-wajib-tint);
+  background: var(--color-highlight);
 }
 
 button,
@@ -76,9 +76,17 @@ textarea {
 
 a {
   color: var(--color-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
-/* Native radios and checkboxes in the brand navy. */
+mark {
+  background: var(--color-highlight);
+  color: inherit;
+  padding: 0 2px;
+}
+
+/* Native radios and checkboxes in the brand green. */
 input[type="radio"],
 input[type="checkbox"] {
   accent-color: var(--color-primary);
