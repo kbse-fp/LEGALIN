@@ -17,13 +17,13 @@
   line-height: var(--leading-xs);
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--color-accent-strong);
+  color: var(--color-primary);
 }
 
 .judul {
-  font-size: var(--text-2xl);
-  line-height: var(--leading-2xl);
-  font-weight: 600;
+  font-size: var(--text-3xl);
+  line-height: var(--leading-3xl);
+  font-weight: 400;
 }
 
 .judul:focus {

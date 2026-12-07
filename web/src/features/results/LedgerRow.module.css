@@ -27,7 +27,7 @@
   font-family: var(--font-serif);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-accent-strong);
+  color: var(--color-primary);
   font-variant-numeric: tabular-nums;
 }
 
