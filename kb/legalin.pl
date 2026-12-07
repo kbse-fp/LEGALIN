@@ -19,5 +19,14 @@
 :- ensure_loaded('domain/halal').
 :- ensure_loaded('domain/ui').
 
-% Rules (owner: B) -- add here, e.g.
-% :- ensure_loaded('rules/skala').
+% Rules (owner: B) 
+:- ensure_loaded('case').
+:- ensure_loaded('rules/skala').
+:- ensure_loaded('rules/kegiatan').
+:- ensure_loaded('rules/risiko').
+:- ensure_loaded('rules/kewajiban').
+:- ensure_loaded('rules/halal').
+:- ensure_loaded('rules/status').
+:- ensure_loaded('rules/bandingkan').
+:- ensure_loaded('explain').
+

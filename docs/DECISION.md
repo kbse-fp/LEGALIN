@@ -11,7 +11,7 @@ Tick your row once you have read this file and agree with every decision. If you
 | Role | Member | Agree | Notes |
 | --- | --- | --- | --- |
 | A, Knowledge engineer | | [x] | |
-| B, Reasoning engineer | | [ ] | |
+| B, Reasoning engineer | | [x] | |
 | C, Integration engineer | | [ ] | |
 | D, QA and report lead | | [ ] | |
 
