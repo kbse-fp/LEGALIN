@@ -146,8 +146,9 @@ Every rule change must ship with its test, and `make test` must pass before a br
 | `make web` | Starts the Vite dev server on port 5173 |
 | `make build` | Builds the frontend into `web/dist` |
 | `make run` | Serves `web/dist` and the API from one Prolog process |
-| `make test` | Runs all plunit test suites (`test-kb` and `test-api`) |
+| `make test` | Runs all plunit test suites (`test-kb`, `test-rules`, and `test-api`) |
 | `make test-kb` | Runs only the knowledge base integrity tests |
+| `make test-rules` | Runs only the reasoning rule regression tests |
 | `make test-api` | Runs only the HTTP API tests (starts the server on a free port) |
 | `make test-web` | Runs the frontend tests |
 | `make lint` | Lints and format-checks the frontend |

@@ -4,14 +4,18 @@ SWIPL ?= swipl
 NPM   ?= npm
 PORT  ?= 8080
 
-.PHONY: test test-kb test-api register web-install web build lint test-web api run
+.PHONY: test test-kb test-rules test-api register web-install web build lint test-web api run
 
 ## Run every Prolog test suite that exists so far.
-test: test-kb test-api
+test: test-kb test-rules test-api
 
 ## Knowledge-base integrity constraints C1 to C14 (plunit).
 test-kb:
 	$(SWIPL) -g run_tests -t halt tests/test_kb_integrity.pl
+
+## Reasoning rule regression tests (plunit).
+test-rules:
+	$(SWIPL) -g run_tests -t halt tests/test_rules.pl
 
 ## HTTP API tests: routing, validation, errors, response shapes (plunit).
 test-api:
