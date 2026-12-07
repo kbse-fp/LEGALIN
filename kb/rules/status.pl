@@ -4,26 +4,36 @@
     Sources: docs/DATABASE.md (butuh_info/2), docs/DECISION.md (D10).
 */
 
-%!  status(+U, +Dokumen, -Status, -Detail) is det.
+%!  status(+U, +Dokumen, ?Status, ?Detail) is semidet.
 %   Status is one of: wajib, belum_dapat_ditentukan, tidak_wajib.
-status(U, D, wajib, Alasan) :-
+%   Steadfast: the status is computed first and compared afterwards, so a
+%   call with Status already bound, such as status(U, nib, tidak_wajib, _),
+%   succeeds only when that really is the status.
+status(U, D, Status, Detail) :-
+    status_(U, D, Status0, Detail0),
+    !,
+    Status = Status0,
+    Detail = Detail0.
+
+% The three statuses in priority order; the first clause that holds wins.
+status_(U, D, wajib, Alasan) :-
     findall(A, wajib_karena(U, D, A), Alasan0),
     Alasan0 \== [],
     !,
     sort(Alasan0, Alasan).
 
-status(U, D, belum_dapat_ditentukan, Kurang) :-
+status_(U, D, belum_dapat_ditentukan, Kurang) :-
     info_kurang(U, D, Kurang),
     Kurang \== [],
     !.
 
-status(U, D, belum_dapat_ditentukan, [kombinasi_tidak_tercantum(Kode, Skala)]) :-
+status_(U, D, belum_dapat_ditentukan, [kombinasi_tidak_tercantum(Kode, Skala)]) :-
     kombinasi_tidak_tercantum(U, Kode, Skala),
     butuh_info(D, Atributs),
     memberchk(skala, Atributs),
     !.
 
-status(U, D, tidak_wajib, Alasan) :-
+status_(U, D, tidak_wajib, Alasan) :-
     (   dikecualikan(U, D, Alasan) -> true
     ;   D == sertifikat_halal,
         belum_berlaku(U, Akhir, Ref) -> Alasan = belum_berlaku(Ref, Akhir)
