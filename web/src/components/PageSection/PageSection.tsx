@@ -1,38 +1,38 @@
 import type { ReactNode } from "react";
-import { Ornament } from "../Ornament";
 import styles from "./PageSection.module.css";
 
 export interface PageSectionProps {
   id?: string;
-  eyebrow?: string;
+  /** Section number shown in the margin, such as "1" (rendered as "§ 1"). */
+  nomor?: string;
+  /** Short label under the number, such as "Cara kerja". */
+  label?: string;
   title: string;
-  /** Heading level; the compare page uses 1 because it has no hero. */
-  level?: 1 | 2;
   intro?: ReactNode;
-  /** canvas: cream page; paper: white band, used to alternate bands. */
-  tone?: "canvas" | "paper";
-  /** reading: about 820 px; wide: the full content width. */
-  width?: "reading" | "wide";
   children: ReactNode;
 }
 
-/** A full-width band of the page with a centred serif title and a gold ornament. */
-export function PageSection(props: PageSectionProps) {
-  const { id, eyebrow, title, level = 2, intro, tone = "canvas", width = "wide", children } = props;
-  const Judul = level === 1 ? "h1" : "h2";
+/**
+ * A numbered section of a page, set like an article in a printed regulation
+ * (docs/DESIGN_SYSTEM.md, "Section"): a rule above, the number and label in
+ * the margin column, the title and content in the text column.
+ */
+export function PageSection({ id, nomor, label, title, intro, children }: PageSectionProps) {
   const judulId = id ? `${id}-judul` : undefined;
   return (
-    <section id={id} aria-labelledby={judulId} className={`${styles.band} ${styles[tone]}`}>
-      <div className={`${styles.inner} ${styles[width]}`}>
-        <header className={styles.kepala}>
-          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-          <Judul id={judulId} className={styles.judul}>
+    <section id={id} aria-labelledby={judulId} className={styles.bagian}>
+      <div className={styles.inner}>
+        <div className={styles.margin}>
+          {nomor && <span className={styles.nomor}>§ {nomor}</span>}
+          {label && <span className={styles.label}>{label}</span>}
+        </div>
+        <div className={styles.isi}>
+          <h2 id={judulId} className={styles.judul}>
             {title}
-          </Judul>
-          <Ornament align="center" />
+          </h2>
           {intro && <div className={styles.intro}>{intro}</div>}
-        </header>
-        {children}
+          {children}
+        </div>
       </div>
     </section>
   );

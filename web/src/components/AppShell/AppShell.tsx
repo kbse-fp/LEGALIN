@@ -1,6 +1,4 @@
-import { Scale } from "lucide-react";
 import type { ReactNode } from "react";
-import { Ornament } from "../Ornament";
 import styles from "./AppShell.module.css";
 
 export interface NavItem {
@@ -13,19 +11,17 @@ export interface NavItem {
 export interface AppShellProps {
   /** Pages in the header: Beranda, Pemeriksaan, Bandingkan. */
   nav?: NavItem[];
-  /** Where the logo leads; the home page. */
+  /** Where the wordmark leads; the home page. */
   homeHref?: string;
-  /** Full-width opening above the page content. */
-  hero?: ReactNode;
   children: ReactNode;
 }
 
 /**
- * Page frame from docs/DESIGN_SYSTEM.md ("Layout"): a deep maroon header with
- * the views, an optional full-width hero, the page content, and a footer with
- * the disclaimer.
+ * Page frame from docs/DESIGN_SYSTEM.md ("Layout"): a masthead like the head
+ * of a printed gazette (wordmark, pages, a double rule), the page, and a
+ * footer with the disclaimer.
  */
-export function AppShell({ nav = [], homeHref = "#/", hero, children }: AppShellProps) {
+export function AppShell({ nav = [], homeHref = "#/", children }: AppShellProps) {
   return (
     <div className={styles.page}>
       <a className={styles.lewati} href="#konten">
@@ -34,13 +30,13 @@ export function AppShell({ nav = [], homeHref = "#/", hero, children }: AppShell
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a href={homeHref} className={styles.brand} aria-label="LEGALIN, ke beranda">
-            <span className={styles.mark} aria-hidden="true">
-              <Scale size={20} strokeWidth={1.75} />
+            <span className={styles.wordmark}>
+              <span className={styles.pasal} aria-hidden="true">
+                §
+              </span>
+              LEGALIN
             </span>
-            <span className={styles.brandText}>
-              <span className={styles.brandName}>LEGALIN</span>
-              <span className={styles.brandTag}>Perizinan usaha makanan dan minuman</span>
-            </span>
+            <span className={styles.tagline}>Perizinan usaha makanan dan minuman</span>
           </a>
           {nav.length > 0 && (
             <nav aria-label="Halaman" className={styles.nav}>
@@ -59,19 +55,13 @@ export function AppShell({ nav = [], homeHref = "#/", hero, children }: AppShell
         </div>
       </header>
 
-      {hero}
-
       <main id="konten" className={styles.main}>
         {children}
       </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <span className={styles.footerMark} aria-hidden="true">
-            <Scale size={22} strokeWidth={1.5} />
-          </span>
           <p className={styles.footerBrand}>LEGALIN</p>
-          <Ornament align="center" tone="onPrimary" />
           <p className={styles.footerText}>
             LEGALIN membantu memahami kewajiban perizinan. Untuk pengajuan, gunakan OSS atau hubungi
             DPMPTSP setempat.

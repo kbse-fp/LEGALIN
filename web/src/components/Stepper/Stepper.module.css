@@ -1,83 +1,71 @@
+/* Progress as a segmented bar: one segment per step, a heavy top rule
+   (green when done, ink when current, light when later), the step number
+   and name beneath. */
 .stepper {
   list-style: none;
   padding: 0;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-2);
 }
 
 .item {
-  position: relative;
   min-width: 0;
+  border-top: 4px solid var(--color-line);
 }
 
-/* The line that joins one step to the next. */
-.item + .item::before {
-  content: "";
-  position: absolute;
-  top: 17px;
-  right: calc(50% + 22px);
-  left: calc(-50% + 22px);
-  height: 2px;
-  background: var(--color-line);
+.selesai {
+  border-top-color: var(--color-primary);
 }
 
-.item.selesai + .item::before,
-.item.aktif::before {
-  background: var(--color-accent);
+.aktif {
+  border-top-color: var(--color-ink);
 }
 
 .tombol {
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0 var(--space-1);
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-2) 0 0;
   border: 0;
   background: none;
-  text-align: center;
+  text-align: left;
 }
 
 button.tombol {
   cursor: pointer;
 }
 
+/* The number: "Langkah 1"; a check mark replaces it when the step is done. */
 .bulat {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 2px solid var(--color-line-strong);
-  background: var(--color-paper);
-  color: var(--color-ink-muted);
-  font-family: var(--font-serif);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
   font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+.bulat::before {
+  content: "Langkah";
+}
+
+.selesai .bulat {
+  color: var(--color-primary);
 }
 
 .label {
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
   font-weight: 600;
   color: var(--color-ink-muted);
 }
 
+.aktif .label,
 .aktif .bulat {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: 0 0 0 4px var(--status-wajib-tint);
-}
-
-.aktif .label {
-  color: var(--color-primary);
-}
-
-.selesai .bulat {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-primary);
+  color: var(--color-ink);
 }
 
 .selesai .label {
@@ -86,11 +74,16 @@ button.tombol {
 
 button.tombol:hover .label {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 639px) {
   .label {
     font-size: var(--text-xs);
     line-height: var(--leading-xs);
+  }
+
+  .bulat::before {
+    content: none;
   }
 }
