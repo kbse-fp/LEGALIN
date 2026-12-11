@@ -8,6 +8,17 @@ Final project for EF234505 Rekayasa Sistem Berbasis Pengetahuan (Knowledge-Based
 
 > LEGALIN is a decision-support tool. It does not replace OSS or an official consultation with the local DPMPTSP.
 
+## Team
+
+| Name | NRP |
+| --- | --- |
+| Acquirell Kriswanto | 5025241035 |
+| Muhammad Quthbi Danish Abqori | 5025241036 |
+| Dimas Setiaji | 5025241056 |
+| Isabella Sienna Sulisthio | 5025241199 |
+
+Lecturer: Shintami Chusnul Hidayati, S.Kom., M.Sc., Ph.D.
+
 ## What it does
 
 Given a business profile (KBLI code, capital, annual sales, a few yes/no answers, and a check date), LEGALIN:
@@ -205,17 +216,7 @@ legalin/
 | PP 7/2021 | Pasal 35 ayat (3)–(5) | Business scale thresholds from capital and annual sales |
 | Tabel Konversi KBLI 2020-2025 (BPS 2026) *(companion to Peraturan BPS 7/2025)* | hlm. 196–197, 326–327, 392–393 | KBLI 2025 titles and mapping (`konversi_kbli/3`) to Lampiran I (KBLI 2020) codes |
 | PP 42/2024 sebagaimana diubah dengan PP 40/2026 | Pasal 160 ayat (1), (1a), dan (2) | Halal certification phase-in by business scale (medium/large ended 17 October 2024; UMK and KBLI 56 food/drink service products end 17 October 2028) |
-| Peraturan BPOM 4/2024 *(revoking Peraturan BPOM 22/2018)* | Pedoman Penerbitan SPP-IRT | SPP-IRT for home-industry processed food |
+| Peraturan BPOM 4/2024 | Pedoman Penerbitan SPP-IRT | SPP-IRT for home-industry processed food |
 
 All 27 source IDs are registered in [`kb/sources.pl`](kb/sources.pl) and [`docs/sources.csv`](docs/sources.csv) with their official URLs and verification dates.
 
-## Team
-
-| Name | NRP |
-| --- | --- |
-| Acquirell Kriswanto | 5025241035 |
-| Muhammad Quthbi Danish Abqori | 5025241036 |
-| Dimas Setiaji | 5025241056 |
-| Isabella Sienna Sulisthio | 5025241199 |
-
-Lecturer: Shintami Chusnul Hidayati, S.Kom., M.Sc., Ph.D.
