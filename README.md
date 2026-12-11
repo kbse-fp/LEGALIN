@@ -199,15 +199,15 @@ legalin/
 
 ## Knowledge sources
 
-| Document | Used for |
-| --- | --- |
-| PP 28/2025 on Penyelenggaraan Perizinan Berusaha Berbasis Risiko, with Lampiran I and II | Risk levels, licensing documents, basic requirements, PB UMKU |
-| PP 7/2021 | Business scale thresholds |
-| Peraturan BPS 7/2025 (KBLI 2025) | KBLI 2025 codes and their mapping to Lampiran I codes |
-| PP 42/2024 and its 2026 amendment | Halal certification phase-in by business scale |
-| Peraturan BPOM 22/2018 | SPP-IRT for home-industry food |
+| Document | Articles / Sections (`kb/sources.pl`) | Used for |
+| --- | --- | --- |
+| PP 28/2025 on Penyelenggaraan Perizinan Berusaha Berbasis Risiko | Pasal 12 dan 13, Pasal 130–133, Lampiran I.L No. 13–19 & 22–24, Lampiran I.F No. 57, 68, 78, Lampiran II | Risk levels, licensing documents, basic requirements & shared-building exemption, PB UMKU |
+| PP 7/2021 | Pasal 35 ayat (3)–(5) | Business scale thresholds from capital and annual sales |
+| Tabel Konversi KBLI 2020-2025 (BPS 2026) *(companion to Peraturan BPS 7/2025)* | hlm. 196–197, 326–327, 392–393 | KBLI 2025 titles and mapping (`konversi_kbli/3`) to Lampiran I (KBLI 2020) codes |
+| PP 42/2024 sebagaimana diubah dengan PP 40/2026 | Pasal 160 ayat (1), (1a), dan (2) | Halal certification phase-in by business scale (medium/large ended 17 October 2024; UMK and KBLI 56 food/drink service products end 17 October 2028) |
+| Peraturan BPOM 4/2024 *(revoking Peraturan BPOM 22/2018)* | Pedoman Penerbitan SPP-IRT | SPP-IRT for home-industry processed food |
 
-The UMK halal phase-in for food and beverages was extended to 17 October 2028 by an amendment to PP 42/2024 in October 2026. Confirm the amendment's number on JDIH before citing it.
+All 27 source IDs are registered in [`kb/sources.pl`](kb/sources.pl) and [`docs/sources.csv`](docs/sources.csv) with their official URLs and verification dates.
 
 ## Team
 
