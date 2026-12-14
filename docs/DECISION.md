@@ -60,7 +60,7 @@ Tick your row once you have read this file and agree with every decision. If you
 
 **Decision.** Cite Peraturan BPOM 4/2024 (*Pedoman Penerbitan Sertifikat Pemenuhan Komitmen Produksi Pangan Olahan Industri Rumah Tangga*).
 
-**Open point.** The article that requires SPP-IRT has not been read yet, because the PDF could not be opened. The register row says so. Whoever reads it updates the `pasal_atau_baris` column of `bpom4_2024`.
+**Open point (closed 2026-12-07).** The article that requires SPP-IRT has been read from the regulation text: Pasal 3 ayat (1) and (2) require SPP-IRT for certain processed food made by a household industry and sold in retail packaging, ayat (3) exempts food with a shelf life under 7 days, ready-to-eat food, and unprocessed food, and Pasal 4 ayat (1) names the Bupati/Wali Kota as issuer. The `pasal_atau_baris` column of `bpom4_2024` now gives these articles.
 
 **Applied in.** Source `bpom4_2024`, proposal Table 1.
 
