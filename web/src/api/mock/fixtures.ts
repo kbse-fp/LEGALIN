@@ -100,8 +100,9 @@ export const PERTANYAAN_FIXTURE: Pertanyaan[] = [
   },
   {
     atribut: "diproduksi_industri_rumah_tangga",
-    teks: "Apakah produk pangan dibuat di rumah (industri rumah tangga) untuk dijual dalam kemasan?",
-    penjelasan: "Pangan olahan produksi rumah tangga memerlukan SPP-IRT.",
+    teks: "Apakah produk pangan olahan dibuat oleh industri rumah tangga (tempat usaha di tempat tinggal) untuk dijual dalam kemasan eceran, dan bukan pangan siap saji atau pangan yang umur simpannya kurang dari 7 hari?",
+    penjelasan:
+      'Menurut Pasal 3 Peraturan BPOM 4/2024, pangan olahan tertentu produksi industri rumah tangga yang dijual dalam kemasan eceran wajib memiliki SPP-IRT. Pangan dengan umur simpan kurang dari 7 hari, pangan siap saji, dan pangan yang belum diolah dikecualikan, sehingga jawab "Tidak" untuk produk seperti itu.',
   },
   {
     atribut: "produk_wajib_halal",

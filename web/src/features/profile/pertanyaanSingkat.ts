@@ -20,8 +20,8 @@ const SINGKAT: Record<string, Singkat> = {
     hint: "Termasuk bir atau minuman beralkohol lain yang diminum di tempat.",
   },
   diproduksi_industri_rumah_tangga: {
-    label: "Apakah produk Anda dibuat di rumah lalu dijual dalam kemasan?",
-    hint: "Misalnya kue atau roti yang dibuat di dapur rumah dan dijual berlabel.",
+    label: "Apakah produk Anda dibuat di rumah lalu dijual dalam kemasan eceran?",
+    hint: "Misalnya roti atau kue kering berlabel. Jawab Tidak untuk pangan siap saji atau yang tahan kurang dari 7 hari.",
   },
   produk_wajib_halal: {
     label: "Apakah produk Anda termasuk yang wajib bersertifikat halal?",
