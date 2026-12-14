@@ -226,3 +226,54 @@ test(bandingkan_skala_berubah, [condition(mode_aturan(aktif))]) :-
     P.ke == "wajib".
 
 :- end_tests(api).
+
+% ------------------------------------------------ static files (demo mode)
+
+% In demo mode (make run) the server also serves the built frontend. A path
+% that is not a file must be a plain 404, not a 500 that shows server paths.
+:- dynamic statis_uji/2.
+
+mulai_statis :-
+    tmp_file(legalin_statis, Dir),
+    make_directory(Dir),
+    directory_file_path(Dir, 'index.html', Index),
+    setup_call_cleanup(open(Index, write, Out), format(Out, "<p>ok</p>~n", []), close(Out)),
+    server_start(Port, Dir),
+    assertz(statis_uji(Port, Dir)).
+
+selesai_statis :-
+    retract(statis_uji(Port, Dir)),
+    server_stop(Port),
+    delete_directory_and_contents(Dir).
+
+statis_get(Path, Status, Body) :-
+    statis_uji(Port, _),
+    format(atom(Url), 'http://localhost:~w~w', [Port, Path]),
+    http_open(Url, In, [status_code(Status)]),
+    call_cleanup(read_string(In, _, Body), close(In)).
+
+:- begin_tests(statis, [setup(mulai_statis), cleanup(selesai_statis)]).
+
+test(index, [true(S == 200)]) :-
+    statis_get('/', S, B),
+    once(sub_string(B, _, _, _, "ok")).
+
+test(file_tidak_ada, [true(S == 404)]) :-
+    statis_get('/periksa', S, B),
+    \+ sub_string(B, _, _, _, "legalin_statis").
+
+test(api_tetap_json, [true(S == 404)]) :-
+    statis_uji(Port, _),
+    format(atom(Url), 'http://localhost:~w/api/tidak_ada', [Port]),
+    http_open(Url, In, [status_code(S)]),
+    call_cleanup(json_read_dict(In, D, [value_string_as(string)]), close(In)),
+    D.error.kode == "tidak_ditemukan".
+
+% A path that climbs out of the static directory is refused with the same 404.
+test(di_luar_folder, [true(S == 404)]) :-
+    statis_uji(Port, _),
+    format(atom(Url), 'http://localhost:~w/../../etc/passwd', [Port]),
+    http_open(Url, In, [status_code(S)]),
+    close(In).
+
+:- end_tests(statis).
