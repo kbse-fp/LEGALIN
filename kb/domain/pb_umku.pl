@@ -17,9 +17,13 @@
 :- dynamic pb_umku_bersyarat/5.
 
 % From proposal Table 3, checked against the Lampiran I.L and I.F PDFs on
-% 2026-11-30: no differences. In I.F the PB UMKU column is a long list
-% (izin edar, SPP-IRT, NKV and more); it is summarised here as
-% pb_umku_pangan_olahan. SKPL in the annex reads "SKPL A atau B dan C".
+% 2026-11-30: no differences; re-checked 2026-12-14 (final fact audit),
+% including the scale cells of SKPL (56101 kecil/menengah/besar, 56303 all
+% scales) and SPP-IRT (10710 kecil/menengah, not besar). In I.F the PB UMKU
+% column is a long list per row (for example izin edar, SPP-IRT and NKV in
+% row 57; NKV, HACCP and Sertifikat Pemenuhan Komitmen Pangan Olahan in
+% row 68); it is summarised here as pb_umku_pangan_olahan. SKPL in the
+% annex reads "SKPL A atau B dan C".
 
 % Lampiran I.L: 32 rows
 pb_umku('56101', mikro,    slhs, lamp_IL_13).
@@ -71,7 +75,9 @@ pb_umku('10792', besar,    pb_umku_pangan_olahan, lamp_IF_78).
 % Conditional rows. Table 6 planned 3 rows with Skala = _, but SKPL on
 % 56101 is listed for kecil, menengah, besar only, and SPP-IRT on 10710
 % for kecil, menengah only, so those get one row per scale (6 rows).
-% TODO(B): the schema key (Kode, Dokumen) assumes one row per code.
+% Key (Kode, Skala, Dokumen), decision D7. The trigger question is asked
+% only when a row exists at the profile's scale (kondisi_relevan/3 in
+% kb/rules/status.pl).
 pb_umku_bersyarat('56101', kecil,    skpl,    menjual_minuman_beralkohol,       lamp_IL_13).
 pb_umku_bersyarat('56101', menengah, skpl,    menjual_minuman_beralkohol,       lamp_IL_13).
 pb_umku_bersyarat('56101', besar,    skpl,    menjual_minuman_beralkohol,       lamp_IL_13).

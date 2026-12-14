@@ -45,7 +45,7 @@ sumber(pp42_ps160_perubahan_2026, 'PP 42/2024 sebagaimana diubah dengan PP 40/20
 sumber(pp42_ps160_1a_2026,        'PP 42/2024 sebagaimana diubah dengan PP 40/2026', 'Pasal 160 ayat (1a)').
 
 % BPS conversion table, source of konversi_kbli and the kbli2025 titles
-sumber(bps_konversi_2026,         'Tabel Konversi KBLI 2020-2025 (BPS 2026)', 'hlm. 196-197, 326-327, 392-393').
+sumber(bps_konversi_2026,         'Tabel Konversi KBLI 2020-2025 (BPS 2026)', 'hlm. 197-198, 327-328, 393-394').
 
 % SPP-IRT guideline. Team decision 2026-11-30: cite BPOM 4/2024, which
 % revoked BPOM 22/2018 (the regulation named in the proposal draft).
