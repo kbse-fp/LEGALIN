@@ -84,6 +84,35 @@ test(gedung_bersama_campuran_belum_dijawab_tetap_wajib, [true(S == wajib)]) :-
     campuran(c, F),
     met(c, F, status(c, kkpr, S, _)).
 
+% ------------------------------- trigger questions per scale (D7, F11)
+
+% SKPL on 56101 is listed for kecil, menengah, besar only. For a micro
+% restaurant the alcohol question cannot change SKPL, so an unanswered
+% question must not make SKPL undetermined.
+restoran(U, Modal, [ kbli_pengguna(U, kbli2020, '56101'),
+                     modal(U, Modal),
+                     tanggal_periksa(date(2026, 12, 14)) ]).
+
+test(skpl_mikro_tidak_bertanya, [true(S-K == tidak_wajib-[])]) :-
+    restoran(r, 500000000, F),
+    met(r, F, ( status(r, skpl, S, _), info_kurang(r, skpl, K) )).
+
+test(skpl_kecil_bertanya, [true(S-K == belum_dapat_ditentukan-[menjual_minuman_beralkohol])]) :-
+    restoran(r, 2000000000, F),
+    met(r, F, ( status(r, skpl, S, K) )).
+
+% While the capital is unknown, any listed scale may apply: the question
+% stays relevant, next to the missing scale.
+test(skpl_skala_kosong_tetap_bertanya, [true(K == [menjual_minuman_beralkohol, skala])]) :-
+    met(r, [kbli_pengguna(r, kbli2020, '56101'), tanggal_periksa(date(2026, 12, 14))],
+        status(r, skpl, belum_dapat_ditentukan, K)).
+
+% SPP-IRT on 10710 is listed for kecil and menengah only, not besar.
+test(spp_irt_besar_tidak_bertanya, [true(S == tidak_wajib)]) :-
+    met(b, [kbli_pengguna(b, kbli2020, '10710'), modal(b, 15000000000),
+            tanggal_periksa(date(2026, 12, 14))],
+        status(b, spp_irt, S, _)).
+
 % ------------------------------------------------ explanation references
 
 % Every reference in an explanation must exist in sumber/3 (constraint C1).

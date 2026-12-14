@@ -64,13 +64,22 @@ atribut_relevan(U, _, gedung_bersama_berizin) :-
     kegiatan_jasa(U).
 atribut_relevan(U, D, diproduksi_industri_rumah_tangga) :-
     !,
-    once(( kegiatan(U, Kode),
-           pb_umku_bersyarat(Kode, _, D, diproduksi_industri_rumah_tangga, _) )).
+    kondisi_relevan(U, D, diproduksi_industri_rumah_tangga).
 atribut_relevan(U, D, menjual_minuman_beralkohol) :-
     !,
-    once(( kegiatan(U, Kode),
-           pb_umku_bersyarat(Kode, _, D, menjual_minuman_beralkohol, _) )).
+    kondisi_relevan(U, D, menjual_minuman_beralkohol).
 atribut_relevan(_, _, _).
+
+%!  kondisi_relevan(+U, +Dokumen, +Kondisi) is semidet.
+%   The trigger question of a conditional PB UMKU matters only when some
+%   activity of U has a pb_umku_bersyarat/5 row for Dokumen at U's scale
+%   (D7: SKPL on 56101 and SPP-IRT on 10710 are listed for some scales
+%   only). While the scale is unknown, any row of the activity counts;
+%   the scale itself is then reported as missing as well.
+kondisi_relevan(U, D, Kondisi) :-
+    once(( kegiatan(U, Kode),
+           (   skala_usaha(U, Skala) -> true ; true ),
+           pb_umku_bersyarat(Kode, Skala, D, Kondisi, _) )).
 
 %!  diketahui(+U, +Atribut) is semidet.
 diketahui(U, kegiatan)        :- !, once(kegiatan(U, _)).

@@ -62,10 +62,10 @@ Each layer only calls the one below it. The frontend never sees predicate names,
 | `kb/rules/risiko.pl` | Risk per activity | `risiko_kegiatan/4` |
 | `kb/rules/kewajiban.pl` | Every obligation rule and every exception | `wajib_karena/3`, `dikecualikan/3`, `bentuk_kkpr/3` |
 | `kb/rules/halal.pl` | Halal obligation by date | `wajib_karena/3` (halal clauses), `belum_berlaku/3` |
-| `kb/rules/status.pl` | The three statuses | `diketahui/2`, `atribut_relevan/3`, `info_kurang/3`, `status/4` |
+| `kb/rules/status.pl` | The three statuses | `diketahui/2`, `atribut_relevan/3`, `kondisi_relevan/3`, `info_kurang/3`, `status/4` |
 | `kb/explain.pl` | Builds the step-by-step reason chain with references | `penjelasan/3` |
 | `server/main.pl` | Entry point, command-line options (`--port`, `--static`), static files in demo mode | `main/0` |
-| `server/api.pl` | One prefix handler on `/api/`: routing, method check, body size limit, JSON errors | `server_start/2`, `layani/2` |
+| `server/api.pl` | One prefix handler on `/api/`: routing, method check, body size limit, JSON errors; static files in demo mode, 404 for anything else | `server_start/2`, `layani/2` |
 | `server/json_io.pl` | Validates a request profile and converts it to case facts | `profil_dari_json/5` |
 | `server/hasil.pl` | Loads the case, calls `status/4` and `penjelasan/3`, builds the result dict; stub answer when the rules are not loaded | `evaluasi_json/4`, `bandingkan_json/3` |
 | `server/referensi.pl` | KBLI list, questions, sources (with URL and access date from `docs/sources.csv`), health, rule mode | `kbli_json/2`, `sumber_json/2`, `mode_aturan/1` |
