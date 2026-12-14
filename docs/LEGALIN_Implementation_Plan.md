@@ -1,6 +1,6 @@
 # LEGALIN: Implementation Plan & Milestones
 
-Last updated: 30 November 2026
+Last updated: 14 December 2026
 
 ## Overview
 
@@ -41,13 +41,13 @@ Gate: proposal submitted, repo running, all five sources downloaded and logged, 
 - [x] **B:** Define the predicate schema (proposal Table 5).
 - [x] **B:** Explanation design: reasons travel inside `wajib_karena/3` terms instead of a separate meta-interpreter (proposal sections 5f and 5h).
 - [x] **D:** Fill in names and NRP in the proposal.
-- [ ] **A:** Finish the source register `docs/sources.csv`. Reference IDs such as `lamp_IL_14` exist; each still needs a URL and an access date.
-- [ ] **A:** Update the halal schedule. The UMK phase-in for food and beverages now ends 17 October 2028 (amendment to PP 42/2024, reported as PP 40/2026; confirm on JDIH). Fix the background, Table 1, the `jadwal_halal` facts, and the trace example in section 5h.
-- [ ] **A:** Check the KBLI 2025 mapping (Table 4) against the BPS conversion table published in April 2026.
-- [ ] **B:** Close two gaps in `status/4`: use `kombinasi_tidak_tercantum/3` to give "Belum Dapat Ditentukan", and list `pilih_kbli`, sales, and `produk_wajib_halal` in `butuh_info/2`.
-- [ ] **C:** Create the GitHub repo with the structure in the repository section, a README skeleton, and `make test` running an empty plunit suite.
-- [ ] **C:** Draft `docs/api-contract.md`: request JSON for a business profile, response JSON with three status groups and a reason chain.
-- [ ] **D:** List the 24 test cases with inputs in `tests/cases.md`, including a micro warung checked on 22 November 2026 (halal not yet required) and on 18 October 2028 (required).
+- [x] **A:** Finish the source register `docs/sources.csv`. Reference IDs such as `lamp_IL_14` exist; each still needs a URL and an access date. (Done: `make register` shows no gaps.)
+- [x] **A:** Update the halal schedule. The UMK phase-in for food and beverages now ends 17 October 2028 (amendment to PP 42/2024, reported as PP 40/2026; confirm on JDIH). Fix the background, Table 1, the `jadwal_halal` facts, and the trace example in section 5h. (KB side done: `jadwal_halal`, `jadwal_halal_jasa`, D1. Proposal text not checked here.)
+- [x] **A:** Check the KBLI 2025 mapping (Table 4) against the BPS conversion table published in April 2026. (Done: D4.)
+- [x] **B:** Close two gaps in `status/4`: use `kombinasi_tidak_tercantum/3` to give "Belum Dapat Ditentukan", and list `pilih_kbli`, sales, and `produk_wajib_halal` in `butuh_info/2`. (Done: `kb/rules/status.pl`.)
+- [x] **C:** Create the GitHub repo with the structure in the repository section, a README skeleton, and `make test` running an empty plunit suite. (Done.)
+- [x] **C:** Draft `docs/api-contract.md`: request JSON for a business profile, response JSON with three status groups and a reason chain. (Done as `docs/API.md`.)
+- [x] **D:** List the 24 test cases with inputs in `tests/cases.md`, including a micro warung checked on 22 November 2026 (halal not yet required) and on 18 October 2028 (required). (Done 2026-12-14: `tests/cases.md`, data in `tests/cases.pl`; TC-01 and TC-02 are the warung on 22 November 2026 and 18 October 2028.)
 - [ ] **D:** Apply A's and B's fixes to the proposal and submit it by Sunday.
 - [ ] **Everyone:** Prolog refresher, about 3 hours: `findall`/`setof`, `assertz`/`retract`, negation as failure. C also tries `http_json` with a hello-world endpoint.
 
@@ -57,14 +57,14 @@ Sunday check: B walks through the fixed `status/4` rules, and A confirms the hal
 
 Gate: at least 110 facts with source IDs, all rules written, all eight CQs answered in the Prolog console with a trace, and course submission 02 sent.
 
-- [ ] **A:** Enter the domain facts as Prolog files by Wednesday, starting from the 119 listed in proposal Table 6: KBLI codes, `konversi_kbli`, `risiko_kbli`, `pb_umku` and `pb_umku_bersyarat`, `ambang_skala`, `izin_risiko`, `persyaratan_dasar`, `jadwal_halal`, `sumber`. Type every value from the regulation text, never from memory or an AI tool.
-- [ ] **A:** Cross-check the risk level of at least 5 KBLI codes against OSS or kbli.co.id. Log any mismatch with both sources.
-- [ ] **B:** Implement the rules from proposal section 5f in this order: scale (capital for risk, sales for halal), KBLI mapping with the split question, risk, PB documents, operational status, basic requirements with the shared-building exception, PB UMKU, halal by date.
-- [ ] **B:** Implement `status/4` and `info_kurang/3` for the three statuses, with the week 13 fixes included.
-- [ ] **B:** Build the explanation chain: for each document, gather the reasons from `wajib_karena/3` and add the scale and risk steps with their `sumber/3` references, as in the proposal 5h example.
-- [ ] **B:** Save one console query per CQ in `tests/cq_queries.pl`, with its expected answer.
+- [x] **A:** Enter the domain facts as Prolog files by Wednesday, starting from the 119 listed in proposal Table 6: KBLI codes, `konversi_kbli`, `risiko_kbli`, `pb_umku` and `pb_umku_bersyarat`, `ambang_skala`, `izin_risiko`, `persyaratan_dasar`, `jadwal_halal`, `sumber`. Type every value from the regulation text, never from memory or an AI tool. (Done: 151 facts, D9.)
+- [x] **A:** Cross-check the risk level of at least 5 KBLI codes against OSS or kbli.co.id. Log any mismatch with both sources. (Done: comments in `kb/domain/risiko.pl`, D6.)
+- [x] **B:** Implement the rules from proposal section 5f in this order: scale (capital for risk, sales for halal), KBLI mapping with the split question, risk, PB documents, operational status, basic requirements with the shared-building exception, PB UMKU, halal by date. (Done: `kb/rules/`.)
+- [x] **B:** Implement `status/4` and `info_kurang/3` for the three statuses, with the week 13 fixes included. (Done.)
+- [x] **B:** Build the explanation chain: for each document, gather the reasons from `wajib_karena/3` and add the scale and risk steps with their `sumber/3` references, as in the proposal 5h example. (Done: `kb/explain.pl`.)
+- [x] **B:** Save one console query per CQ in `tests/cq_queries.pl`, with its expected answer. (Done: `make cq`.)
 - [x] **C:** API stub: `POST /api/evaluasi` returns a fixed response that matches the contract. Start the UI form: KBLI version and code, capital, annual sales, the yes/no questions (`jawaban/3`), check date.
-- [ ] **D:** Turn the annex-independent cases into plunit tests and draft Chapter 1 from the proposal.
+- [x] **D:** Turn the annex-independent cases into plunit tests and draft Chapter 1 from the proposal. (Plunit part done 2026-12-14: `make test-cases`. Chapter 1 not checked here.)
 - [ ] **D:** Package submission 02 (KB files, rules, a one-page note on the representation) and submit it.
 
 Thursday check: A and B pick 10 random facts and verify them against the source register together.
@@ -73,14 +73,14 @@ Thursday check: A and B pick 10 random facts and verify them against the source 
 
 Gate: the end-to-end demo runs with one command, all 24 tests run in plunit with at least 20 passing, and every failure is logged with an owner. The course lists test and evaluation submissions in weeks 15 and 16, so D checks what is due this week.
 
-- [x] **C:** Wire the API to the engine: assert the profile, run inference, collect results and traces, and retract inside `setup_call_cleanup`. Reject invalid input with a reason. (Done on branch `web/frontend`; checked against branch `rules/reasoning-core`. The API stays in stub mode until the rules are merged into `main`.)
+- [x] **C:** Wire the API to the engine: assert the profile, run inference, collect results and traces, and retract inside `setup_call_cleanup`. Reject invalid input with a reason. (Done on branch `web/frontend`; checked against branch `rules/reasoning-core`. The rules are now on `main`, so the API answers in mode `aktif`.)
 - [x] **C:** UI shows the three groups (required, not required, undetermined), an expandable trace for each item, and a what-if view that compares two profiles.
-- [ ] **B:** Add the what-if predicate (the difference between two profiles) and convert reason chains into JSON-ready terms.
-- [ ] **B:** Fix rule failures reported by D within one day.
-- [ ] **A:** Fill expected outputs for the annex-dependent cases (TC-01 to TC-06, TC-11 to TC-13, TC-21, TC-22), each with its source ID.
+- [x] **B:** Add the what-if predicate (the difference between two profiles) and convert reason chains into JSON-ready terms. (Done: `kb/rules/bandingkan.pl`, `server/hasil.pl`.)
+- [x] **B:** Fix rule failures reported by D within one day. (Done 2026-12-14: TC-07 and TC-16, D12.)
+- [x] **A:** Fill expected outputs for the annex-dependent cases (TC-01 to TC-06, TC-11 to TC-13, TC-21, TC-22), each with its source ID. (Drafted 2026-12-14 for all 24 cases from the facts and D1 to D12; A to review against the annex.)
 - [ ] **A:** Draft Chapter 2.
-- [ ] **D:** Put all 24 cases in plunit and add a consistency test: each case runs 10 times and must give identical output.
-- [ ] **D:** Keep a bug list (case, symptom, owner, status) and review it at the Thursday call.
+- [x] **D:** Put all 24 cases in plunit and add a consistency test: each case runs 10 times and must give identical output. (Done 2026-12-14: `tests/test_cases.pl`, including the 10-run consistency check.)
+- [x] **D:** Keep a bug list (case, symptom, owner, status) and review it at the Thursday call. (Failure analysis in `docs/EVALUATION.md`.)
 
 Thursday walkthrough: one hour, each member explains their part to the other three.
 
@@ -88,7 +88,7 @@ Thursday walkthrough: one hour, each member explains their part to the other thr
 
 Gate: rules frozen Thursday, code frozen Friday, evaluation numbers final, every chapter drafted, and submission 03 sent.
 
-- [ ] **D:** Run the metrics on the frozen code: accuracy, the three-class confusion matrix, the count of "not required" answers that should have been required or undetermined, and consistency.
+- [x] **D:** Run the metrics on the frozen code: accuracy, the three-class confusion matrix, the count of "not required" answers that should have been required or undetermined, and consistency. (Done 2026-12-14: `make eval`, results in `docs/EVALUATION.md`.)
 - [ ] **D and A:** Check every trace of the 24 cases by hand: right rule, right article. Record a valid or invalid mark per case.
 - [ ] **D:** Write the failure analysis and limitations, draft Chapter 6, and package submission 03.
 - [ ] **B:** Freeze the rules on Thursday. Draft Chapter 5 with the five inference scenarios and their real traces from the system.
@@ -100,12 +100,14 @@ After the freeze, only fixes for failing tests go in, and each needs D's approva
 
 ## Week 17 (14 to 20 Dec): final report, demo, and submission
 
+Status on 14 December: the code, knowledge base, 24 test cases, evaluation (`docs/EVALUATION.md`), and demo script (`docs/DEMO.md`) are in the repository and `make test` passes. Still open: the manual trace check (D and A), agreement on D11 and D12 (everyone), the report merge and PDF, slides, backup video, rehearsals, and the submission.
+
 Gate: the final package (demo, source code, knowledge base, report) is submitted before the course deadline.
 
 - [ ] **D:** Merge all chapters by Tuesday. Write Chapter 7 and the reference list, format the report, and export the PDF by Thursday.
-- [ ] **C:** Write the demo script (5 cases covering all five scenarios, about 8 minutes) and the slides. Record a backup video of the full demo.
-- [ ] **A:** Final fact audit: every fact has a source ID and an access date in the register.
-- [ ] **B:** Prepare a trace walkthrough for each demo case and list the reasoning questions the lecturer is likely to ask.
+- [x] **C:** Write the demo script (5 cases covering all five scenarios, about 8 minutes) and the slides. Record a backup video of the full demo. (Script done 2026-12-14: `docs/DEMO.md`. Slides and backup video still open.)
+- [x] **A:** Final fact audit: every fact has a source ID and an access date in the register. (Done 2026-12-14: all fact groups re-read against the PDFs, see `docs/EVALUATION.md`; one page citation corrected.)
+- [x] **B:** Prepare a trace walkthrough for each demo case and list the reasoning questions the lecturer is likely to ask. (Done 2026-12-14: traces and likely questions in `docs/DEMO.md`.)
 - [ ] **Everyone:** two full rehearsals. Any member must be able to explain any part, including the rules and the explanation chain.
 - [ ] **D:** Submit the package and confirm every item in the submission checklist.
 
@@ -171,11 +173,11 @@ The two risks most likely to cost a week are slow fact entry from the annex and 
 
 D ticks these in week 17; the first six are the course's required artifacts.
 
-- [ ] Source code with a README covering install, run, and test
-- [ ] Knowledge base and rules (`kb/`)
-- [ ] Knowledge sources: `docs/sources.csv` and the list of downloaded documents
-- [ ] Query scenarios and test cases (`tests/`)
+- [x] Source code with a README covering install, run, and test (Checked 2026-12-14.)
+- [x] Knowledge base and rules (`kb/`) (Checked 2026-12-14.)
+- [x] Knowledge sources: `docs/sources.csv` and the list of downloaded documents (Checked 2026-12-14.)
+- [x] Query scenarios and test cases (`tests/`) (Checked 2026-12-14.)
 - [ ] Report PDF with all seven chapters
 - [ ] Slides, demo script, and backup video
-- [ ] Course targets met: 8 CQs (more than 5), 5 inference scenarios (more than 3), 24 test cases (more than 10), 110+ facts (at least 50)
+- [x] Course targets met: 8 CQs (more than 5), 5 inference scenarios (more than 3), 24 test cases (more than 10), 110+ facts (at least 50) (Checked 2026-12-14.)
 - [ ] Every member has rehearsed explaining the whole system

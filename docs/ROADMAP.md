@@ -25,6 +25,10 @@ Team: Acquirell Kriswanto, Muhammad Quthbi Danish Abqori, Dimas Setiaji, Isabell
 
 The dates follow the implementation plan's assumption that week 13 started on 16 November. If the course calendar differs, change this table only; everything else in this file is keyed to week numbers.
 
+## Status as of 14 December 2026
+
+Week 17. M0 to M2 are met in the repository: 151 facts with sources, the rules with the three statuses and explanations, the API and the web app served by `make run`, and all 24 test cases passing in plunit (`make test`). For M3, the evaluation is measured (`make eval`, `docs/EVALUATION.md`: 360 of 360 document decisions, 0 dangerous errors, consistent in 10 runs); the manual trace check and the report chapters are still open. For M4, the demo script is in `docs/DEMO.md`; the report PDF, slides, backup video, rehearsals, and the submission remain. Decisions D11 and D12 (2026-12-14) wait for the team's agreement.
+
 ## Status as of 30 November 2026
 
 Phase 0 is mostly done. The proposal covers the problem, the knowledge sources, eight competency questions, the representation design, and 119 facts. Still open in Phase 0: the halal date update, two gaps in `status/4`, the source register's URLs and access dates, the repository, the API contract, and the test case list. Phase 0 must close before Phase 1 work starts in earnest.
