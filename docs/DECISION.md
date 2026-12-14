@@ -10,8 +10,8 @@ Tick your row once you have read this file and agree with every decision. If you
 
 | Role | Member | Agree | Notes |
 | --- | --- | --- | --- |
-| A, Knowledge engineer | | [x] | |
-| B, Reasoning engineer | | [x] | |
+| A, Knowledge engineer | | [ ] | Reset 2026-12-14 for D11 and D12 |
+| B, Reasoning engineer | | [ ] | Reset 2026-12-14 for D11 and D12 |
 | C, Integration engineer | | [ ] | |
 | D, QA and report lead | | [ ] | |
 
@@ -29,6 +29,8 @@ Tick your row once you have read this file and agree with every decision. If you
 | D8 | Article references | Sales thresholds cite Pasal 35 ayat (5); the self-declared certificate cites Pasal 131 ayat (2) |
 | D9 | Fact count | 151 facts; proposal Table 6 updated |
 | D10 | Missing information rows | `butuh_info/2` has one row per document (15 rows) |
+| D11 | SPP-IRT exemptions (proposed) | Carried in the wording of the existing question, no new rule |
+| D12 | Trigger questions per scale (proposed) | SKPL and SPP-IRT questions count as missing only at a scale the annex lists |
 
 ## D1. Halal for food and drink services
 
@@ -144,7 +146,29 @@ Tick your row once you have read this file and agree with every decision. If you
 
 **For B.** Check these rows against the status rules when you write them, and change them here if a rule needs a different attribute list.
 
-**Applied in.** `kb/domain/ui.pl`, `docs/DATABASE.md`.
+**Applied in.** `kb/domain/ui.pl`, `docs/DATABASE.md`. D12 narrows when the trigger questions count as missing.
+
+## D11. SPP-IRT exemptions (proposed 2026-12-14, pending agreement)
+
+**Context.** Peraturan BPOM 4/2024 Pasal 3 ayat (1) and (2) require SPP-IRT for *pangan olahan tertentu* made by a household industry (IRTP) and sold in retail packaging. Ayat (3) exempts (a) processed food with a shelf life under 7 days, (b) *pangan siap saji*, and (c) unprocessed food. The rules ask one question, `diproduksi_industri_rumah_tangga`, whose old wording ("dibuat di rumah ... untuk dijual dalam kemasan") did not mention the exemptions, so an exempt bakery that answered "Ya" got SPP-IRT as Wajib.
+
+**Decision.** Keep the rule and the attribute. Reword the question so that "Ya" means the product falls under ayat (1) and is not exempt under ayat (3): made by a household industry, sold in retail packaging, and not ready-to-eat food or food with a shelf life under 7 days. The explanation text names Pasal 3 and the exemptions. The rules are frozen (week 16), and this change needs no rule, predicate, or API change.
+
+**Why.** It models the regulation exactly with one question, and the existing trigger mechanism (`pb_umku_bersyarat/5`) already gives the right status for each answer. A separate exemption question would add a predicate, a `butuh_info/2` change, API and form changes after the code freeze.
+
+**Limitation.** "Pangan olahan tertentu" is not broken down further, and the regulation's text gives no definition of *pangan siap saji*; the owner judges this when answering. Reported in Chapter 6.
+
+**Applied in.** `pertanyaan(diproduksi_industri_rumah_tangga, ...)` in `kb/domain/ui.pl`, the short label in `web/src/features/profile/pertanyaanSingkat.ts`, the mock in `web/src/api/mock/fixtures.ts`. Source `bpom4_2024` (Pasal 3 ayat (1) to (3)), read in the regulation text on 2026-12-14.
+
+## D12. Trigger questions per scale (proposed 2026-12-14, pending agreement)
+
+**Context.** D7 lists SKPL on 56101 for kecil, menengah, and besar only, and SPP-IRT on 10710 for kecil and menengah only. `atribut_relevan/3` counted the trigger question as missing whenever the activity had a conditional row at any scale. A micro restaurant that left the alcohol question empty got SKPL as Belum Dapat Ditentukan, and a large bakery got SPP-IRT as Belum Dapat Ditentukan, although no answer could make either document Wajib. Test cases TC-07 and TC-16 found this.
+
+**Decision.** A trigger question counts as missing only when some activity has a `pb_umku_bersyarat/5` row for that document at the profile's scale (or a row with an open scale). While the capital is unknown, any row counts, and the scale is reported as missing as well.
+
+**Why.** It is what F11 (the relevance filter) and D10 intend: ask only what can change the answer. The change can only turn Belum Dapat Ditentukan into Tidak Wajib where the annex lists no such permit for that scale, so it cannot hide a Wajib.
+
+**Applied in.** `kondisi_relevan/3` in `kb/rules/status.pl`, tests in `tests/test_rules.pl` and cases TC-07 and TC-16. A fix for failing tests after the rule freeze, so D approves it.
 
 ## Changing a decision
 

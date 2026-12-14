@@ -11,10 +11,13 @@
 :- dynamic konversi_kbli/3.
 
 % From the BPS "Tabel Konversi KBLI 2020-2025" (2026), KBLI 2025 -> 2020
-% direction, printed pages 326-327 and 392-393 (sumber bps_konversi_2026),
-% checked 2026-11-30. Only target codes in scope (the 13 Lampiran codes)
-% are listed. Every 56xxx code also maps to the new 56400 (Aktivitas
-% Jasa Intermediasi Penyediaan Makanan dan Minuman), which is out of scope.
+% direction, printed pages 327-328 (KBLI 10) and 393-394 (KBLI 56)
+% (sumber bps_konversi_2026), checked 2026-11-30; page numbers corrected
+% 2026-12-14 against the printed page footers. Only target codes in scope
+% (the 13 Lampiran codes) are listed. The new KBLI 2025 code 56400
+% (Aktivitas Jasa Intermediasi Penyediaan Makanan dan Minuman) maps to
+% every in-scope 56xxx code; it is out of scope and not listed. Checked
+% 2026-12-14: no other KBLI 2025 code maps to an in-scope code.
 %
 % Differs from proposal Table 4: 56101 also maps to 56109, and 56102
 % maps to 56103, 56104 and 56109 (pecah), not only to 56104.

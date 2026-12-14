@@ -5,7 +5,9 @@
     butuh_info(Dokumen, DaftarAtribut)  exactly one row per dokumen/3 row
 
     pertanyaan/3 texts were reviewed for the team on 2026-11-30 (UI copy,
-    not regulation values). butuh_info/2 has one row per dokumen/3 row
+    not regulation values). The SPP-IRT question was reworded on 2026-12-14
+    (decision D11) to carry the exemptions of Peraturan BPOM 4/2024 Pasal 3
+    ayat (3), read in the regulation text that day. butuh_info/2 has one row per dokumen/3 row
     (C10), filled on 2026-11-30 on behalf of B; B checks them against the
     status rules when those are written.
 */
@@ -37,8 +39,8 @@ pertanyaan(menjual_minuman_beralkohol,
     'Apakah usaha menjual minuman beralkohol?',
     'Penjualan langsung minuman beralkohol memerlukan izin tambahan.').
 pertanyaan(diproduksi_industri_rumah_tangga,
-    'Apakah produk pangan dibuat di rumah (industri rumah tangga) untuk dijual dalam kemasan?',
-    'Pangan olahan produksi rumah tangga memerlukan SPP-IRT.').
+    'Apakah produk pangan olahan dibuat oleh industri rumah tangga (tempat usaha di tempat tinggal) untuk dijual dalam kemasan eceran, dan bukan pangan siap saji atau pangan yang umur simpannya kurang dari 7 hari?',
+    'Menurut Pasal 3 Peraturan BPOM 4/2024, pangan olahan tertentu produksi industri rumah tangga yang dijual dalam kemasan eceran wajib memiliki SPP-IRT. Pangan dengan umur simpan kurang dari 7 hari, pangan siap saji, dan pangan yang belum diolah dikecualikan, sehingga jawab "Tidak" untuk produk seperti itu.').
 pertanyaan(produk_wajib_halal,
     'Apakah produk yang dijual termasuk produk yang wajib bersertifikat halal?',
     'Makanan, minuman, dan jasa penyajiannya wajib bersertifikat halal sesuai jadwal penahapan dalam PP 42/2024 sebagaimana diubah dengan PP 40/2026.').

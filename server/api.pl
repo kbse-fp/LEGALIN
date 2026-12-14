@@ -38,10 +38,23 @@ maks_body(16384).   % API.md, "Basics": maximum request body 16 KB
 server_start(Port, Static) :-
     (   Static == none
     ->  true
-    ;   http_handler(root(.), http_reply_from_files(Static, [indexes(['index.html'])]),
-                     [prefix, id(statis)])
+    ;   http_handler(root(.), statis(Static), [prefix, id(statis)])
     ),
     http_server(http_dispatch, [port(Port)]).
+
+%   statis(+Dir, +Request): a file from the built frontend. The app routes
+%   with the URL hash (#/periksa), so any other path that is not a file is
+%   a plain 404. http_reply_from_files/3 fails on a missing file and throws
+%   a permission error on a path outside Dir (such as /../etc/passwd); the
+%   dispatcher would turn both into a 500, the first one showing server
+%   paths. Neither is served, and both get the same 404.
+statis(Dir, Request) :-
+    (   catch(http_reply_from_files(Dir, [indexes(['index.html'])], Request),
+              error(permission_error(_, _, _), _),
+              fail)
+    ->  true
+    ;   http_404([], Request)
+    ).
 
 server_stop(Port) :-
     http_stop_server(Port, []).

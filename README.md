@@ -133,10 +133,17 @@ S = mikro.
 ?- risiko_kbli('56102', mikro, R, Ref).
 R = menengah_rendah, Ref = lamp_IL_14.
 
-?- load_case_file('tests/cases/warung_a.pl'), status(warung_a, nib, Status, Alasan).
+?- load_case(w, [kbli_pengguna(w, kbli2020, '56102'), modal(w, 200000000),
+                 tanggal_periksa(date(2026, 12, 14))]),
+   status(w, nib, Status, Alasan).
+Status = wajib, Alasan = [aturan(lamp_IL_14, via_risiko('56102', menengah_rendah))].
+
+?- penjelasan(w, nib, Langkah).   % the reason chain, step by step, with sources
+
+?- clear_case(w).
 ```
 
-`tests/cq_queries.pl` contains one query per competency question.
+`tests/cq_queries.pl` contains one query per competency question (`make cq`), and `tests/cases.pl` holds the 24 test cases with their expected outputs (`tests/cases.md`).
 
 ## Testing
 
@@ -157,10 +164,14 @@ Every rule change must ship with its test, and `make test` must pass before a br
 | `make web` | Starts the Vite dev server on port 5173 |
 | `make build` | Builds the frontend into `web/dist` |
 | `make run` | Serves `web/dist` and the API from one Prolog process |
-| `make test` | Runs all plunit test suites (`test-kb`, `test-rules`, and `test-api`) |
+| `make test` | Runs every Prolog check: `test-kb`, `test-rules`, `test-cases`, `test-api`, and `cq` |
 | `make test-kb` | Runs only the knowledge base integrity tests |
 | `make test-rules` | Runs only the reasoning rule regression tests |
+| `make test-cases` | Runs only the 24 test cases (TC-01 to TC-24): statuses, API path, citations, consistency |
 | `make test-api` | Runs only the HTTP API tests (starts the server on a free port) |
+| `make cq` | Runs the eight competency question queries |
+| `make eval` | Prints the evaluation report (accuracy, confusion matrix, error types, explanations, consistency, time) |
+| `make register` | Prints source register gaps and fact counts |
 | `make test-web` | Runs the frontend tests |
 | `make lint` | Lints and format-checks the frontend |
 
@@ -185,9 +196,8 @@ legalin/
 │   ├── errors.pl          # the API error term and its JSON body
 │   └── stub/              # example answer used until kb/rules/ is loaded
 ├── web/                   # React + Vite frontend
-├── tests/                 # plunit suites, case files, cq_queries.pl, cases.md
+├── tests/                 # plunit suites, cases.pl and cases.md, cq_queries.pl, evaluate.pl
 ├── docs/                  # project documentation and sources.csv
-├── report/                # final report drafts and figures
 ├── Makefile
 └── README.md
 ```
@@ -196,7 +206,9 @@ legalin/
 
 | File | Contents |
 | --- | --- |
-| [SPECIFICATION.md](docs/SPECIFICATION.md) | Functional and non-functional requirements |
+| [DECISION.md](docs/DECISION.md) | Team decisions on how the regulations are read (D1 to D12) |
+| [LEGALIN_Implementation_Plan.md](docs/LEGALIN_Implementation_Plan.md) | Weekly tasks per member and the submission checklist |
+| [DEMO.md](docs/DEMO.md) | Demo script: five cases, what to click, what to say, and the traces |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, layers, modules, and how they communicate |
 | [TECH_STACK.md](docs/TECH_STACK.md) | Technologies, versions, and technical decisions |
 | [DATABASE.md](docs/DATABASE.md) | Knowledge base schema, relationships, constraints, and indexing |
@@ -214,9 +226,9 @@ legalin/
 | --- | --- | --- |
 | PP 28/2025 on Penyelenggaraan Perizinan Berusaha Berbasis Risiko | Pasal 12 dan 13, Pasal 130–133, Lampiran I.L No. 13–19 & 22–24, Lampiran I.F No. 57, 68, 78, Lampiran II | Risk levels, licensing documents, basic requirements & shared-building exemption, PB UMKU |
 | PP 7/2021 | Pasal 35 ayat (3)–(5) | Business scale thresholds from capital and annual sales |
-| Tabel Konversi KBLI 2020-2025 (BPS 2026) *(companion to Peraturan BPS 7/2025)* | hlm. 196–197, 326–327, 392–393 | KBLI 2025 titles and mapping (`konversi_kbli/3`) to Lampiran I (KBLI 2020) codes |
+| Tabel Konversi KBLI 2020-2025 (BPS 2026) *(companion to Peraturan BPS 7/2025)* | hlm. 197–198, 327–328, 393–394 | KBLI 2025 titles and mapping (`konversi_kbli/3`) to Lampiran I (KBLI 2020) codes |
 | PP 42/2024 sebagaimana diubah dengan PP 40/2026 | Pasal 160 ayat (1), (1a), dan (2) | Halal certification phase-in by business scale (medium/large ended 17 October 2024; UMK and KBLI 56 food/drink service products end 17 October 2028) |
-| Peraturan BPOM 4/2024 | Pedoman Penerbitan SPP-IRT | SPP-IRT for home-industry processed food |
+| Peraturan BPOM 4/2024 | Pasal 3 ayat (1)–(3), Pasal 4 ayat (1) | SPP-IRT for home-industry processed food, and its exemptions (decision D11) |
 
 All 27 source IDs are registered in [`kb/sources.pl`](kb/sources.pl) and [`docs/sources.csv`](docs/sources.csv) with their official URLs and verification dates.
 

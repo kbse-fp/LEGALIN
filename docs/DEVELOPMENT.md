@@ -12,7 +12,7 @@ How to change LEGALIN without breaking it. This guide gives a recipe for each co
 
 ```bash
 make web-install     # frontend dependencies, exact versions (npm ci)
-make test            # Prolog: KB integrity, rules, API
+make test            # Prolog: KB integrity, rules, 24 cases, API, CQs
 make test-web        # frontend tests
 make lint            # ESLint + Prettier
 ```
@@ -83,8 +83,10 @@ Change, in the same branch: `docs/API.md`, `server/`, `web/src/api/types.ts`, th
 | --- | --- | --- |
 | KB integrity | `tests/test_kb_integrity.pl` | Constraints C1 to C14 on the facts |
 | Rules | `tests/test_rules.pl` | Regression cases for the reasoning rules: steadfast `status/4`, halal and shared-building per activity, explanation sources and wording |
-| Competency questions | `tests/cq_queries.pl` | One query per CQ (owner B) |
-| API | `tests/test_api.pl` | Routing, validation, error codes, response shapes, and (with rules loaded) the API.md example |
+| Competency questions | `tests/cq_queries.pl` | One query per CQ (owner B); `make cq` |
+| Test cases | `tests/test_cases.pl`, data in `tests/cases.pl` | The 24 cases TC-01 to TC-24: status of all 15 documents, API path equal to `status/4`, expected citations, complete explanations, 10 identical runs, clean working memory; `make test-cases` |
+| Evaluation | `tests/evaluate.pl` | Not a test: prints accuracy, confusion matrix, error types, explanation checks, consistency, and time (`make eval`, results in `docs/EVALUATION.md`) |
+| API | `tests/test_api.pl` | Routing, validation, error codes, response shapes, (with rules loaded) the API.md example, and static files in demo mode |
 | Frontend | `web/src/**/*.test.ts(x)` | Components, form state, client error handling, the main flows with mock data |
 
 `tests/test_api.pl` runs in both rule modes. Tests marked `condition(mode_aturan(aktif))` only run when `kb/rules/` is loaded.

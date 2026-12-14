@@ -4,10 +4,10 @@ SWIPL ?= swipl
 NPM   ?= npm
 PORT  ?= 8080
 
-.PHONY: test test-kb test-rules test-api register web-install web build lint test-web api run
+.PHONY: test test-kb test-rules test-cases test-api cq eval register web-install web build lint test-web api run
 
-## Run every Prolog test suite that exists so far.
-test: test-kb test-rules test-api
+## Run every Prolog check: integrity, rules, the 24 cases, API, and the CQs.
+test: test-kb test-rules test-cases test-api cq
 
 ## Knowledge-base integrity constraints C1 to C14 (plunit).
 test-kb:
@@ -16,6 +16,18 @@ test-kb:
 ## Reasoning rule regression tests (plunit).
 test-rules:
 	$(SWIPL) -g run_tests -t halt tests/test_rules.pl
+
+## The 24 test cases TC-01 to TC-24 (plunit; cases in tests/cases.pl).
+test-cases:
+	$(SWIPL) -g run_tests -t halt tests/test_cases.pl
+
+## The eight competency question queries; fails if one gives a wrong answer.
+cq:
+	$(SWIPL) -g run_all_cq -t halt tests/cq_queries.pl
+
+## Evaluation report for Chapter 6 (Markdown on stdout; never fails).
+eval:
+	$(SWIPL) tests/evaluate.pl
 
 ## HTTP API tests: routing, validation, errors, response shapes (plunit).
 test-api:
