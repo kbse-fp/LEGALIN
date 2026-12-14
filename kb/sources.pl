@@ -49,4 +49,7 @@ sumber(bps_konversi_2026,         'Tabel Konversi KBLI 2020-2025 (BPS 2026)', 'h
 
 % SPP-IRT guideline. Team decision 2026-11-30: cite BPOM 4/2024, which
 % revoked BPOM 22/2018 (the regulation named in the proposal draft).
-sumber(bpom4_2024,                'Peraturan BPOM 4/2024',         'Pedoman Penerbitan SPP-IRT (seluruh peraturan)').
+% Article checked against the regulation text 2026-12-07: Pasal 3 sets the
+% SPP-IRT duty and its exemptions (including pangan siap saji), Pasal 4
+% ayat (1) names the issuer (Bupati/Wali Kota).
+sumber(bpom4_2024,                'Peraturan BPOM 4/2024',         'Pasal 3 ayat (1) sampai (3), Pasal 4 ayat (1)').
